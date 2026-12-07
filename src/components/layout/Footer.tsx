@@ -39,7 +39,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 lg:flex-col lg:items-start">
               <Link
                 href="/"
                 tabIndex={-1}
@@ -56,8 +56,9 @@ export function Footer() {
               </div>
             </div>
             <p className="text-cream/80 text-sm leading-relaxed">
-              A premier nature-based event venue nestled in the heart of Meru
-              County. Where beautiful moments meet breathtaking landscapes.
+              A riverside garden venue with eight cottages in Nkubu, Meru
+              County. We host weddings, picnics, corporate events and
+              photoshoots.
             </p>
             <div className="flex gap-4">
               <a
@@ -163,7 +164,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-cream/10">
-        <div className="container mx-auto px-4 md:px-8 py-6">
+        <div className="container mx-auto px-4 md:px-8 pt-6 pb-24">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-cream/70 text-sm">
               Developed & Maintained by{" "}
