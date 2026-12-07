@@ -196,8 +196,8 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
       </section>
 
       {/* Booking Form Section */}
-      <section className="section-padding bg-cream">
-        <div className="container mx-auto max-w-6xl">
+      <section className="section-padding px-3 sm:px-4 bg-cream">
+        <div className="container mx-auto max-w-6xl px-0 sm:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Form */}
             <motion.div
@@ -206,7 +206,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               viewport={{ once: true }}
               className="lg:col-span-2"
             >
-              <div className="bg-background rounded-2xl p-8 md:p-10 shadow-soft">
+              <div className="bg-background rounded-2xl p-4 sm:p-8 md:p-10 shadow-soft">
                 <h2 className="font-heading text-2xl text-forest mb-2">
                   Booking Enquiry Form
                 </h2>
@@ -500,7 +500,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               className="space-y-8"
             >
               {/* Quick Contact */}
-              <div className="bg-forest rounded-2xl p-8 text-cream">
+              <div className="bg-forest rounded-2xl p-5 sm:p-8 text-cream">
                 <h3 className="font-heading text-xl mb-6">Quick Contact</h3>
                 <ul className="space-y-5">
                   <li className="flex items-center gap-4">
@@ -556,7 +556,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               </div>
 
               {/* Operating Hours */}
-              <div className="bg-secondary rounded-2xl p-8">
+              <div className="bg-secondary rounded-2xl p-5 sm:p-8">
                 <div className="flex items-center gap-3 mb-6">
                   <LuClock className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">
@@ -581,7 +581,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               </div>
 
               {/* Location */}
-              <div className="bg-secondary rounded-2xl p-8">
+              <div className="bg-secondary rounded-2xl p-5 sm:p-8">
                 <div className="flex items-center gap-3 mb-6">
                   <LuMapPin className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">Location</h3>

@@ -43,8 +43,8 @@ export default function FAQs() {
       </section>
 
       {/* FAQs Section */}
-      <section className="section-padding bg-cream">
-        <div className="container mx-auto max-w-4xl">
+      <section className="section-padding px-3 sm:px-4 bg-cream">
+        <div className="container mx-auto max-w-4xl px-0 sm:px-8">
           {faqCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
@@ -57,7 +57,7 @@ export default function FAQs() {
               <h2 className="font-heading text-2xl text-forest mb-6">
                 {category.title}
               </h2>
-              <div className="bg-background rounded-2xl p-6 md:p-8">
+              <div className="bg-background rounded-2xl px-4 py-2 sm:p-6 md:p-8">
                 {category.questions.map((faq) => (
                   <FAQItem
                     key={faq.question}
