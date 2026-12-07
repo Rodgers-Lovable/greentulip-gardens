@@ -2,11 +2,8 @@ import { FaWhatsapp } from "react-icons/fa";
 import { LuClock, LuPhone } from "react-icons/lu";
 import { umamiEvents } from "@/config/umami";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { formatPhone } from "@/lib/phone";
 import companyData from "@/data/company.json";
-
-// +254781289226 -> +254 781 289 226
-const formatPhone = (phone: string) =>
-  phone.replace(/^(\+\d{3})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
 
 const linkClass =
   "flex h-9 items-center gap-1.5 transition-colors hover:text-gold-on-dark focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-on-dark";

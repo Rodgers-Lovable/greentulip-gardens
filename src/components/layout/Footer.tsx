@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
 import companyLogo from "@/assets/logo-trimmed.png";
+import { formatPhone } from "@/lib/phone";
 import companyData from "@/data/company.json";
 
 const quickLinks = [
@@ -124,21 +125,19 @@ export function Footer() {
                   {company.address.country}
                 </span>
               </li>
-              <li className="flex items-end">
-                <LuPhone className="h-5 w-5 text-gold-on-dark shrink-0 mr-2" />
-                <a
-                  href={`tel:${company.contact.phone}`}
-                  className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
-                >
-                  {company.contact.phone}
-                </a>
-                <p className="mx-1 text-xs">{"or"}</p>
-                <a
-                  href={`tel:${company.contact.phone1}`}
-                  className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
-                >
-                  {company.contact.phone1}
-                </a>
+              <li className="flex items-start gap-3">
+                <LuPhone className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  {[company.contact.phone, company.contact.phone1].map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone}`}
+                      className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
+                    >
+                      {formatPhone(phone)}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li>
                 <a
@@ -146,7 +145,7 @@ export function Footer() {
                   className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
                   <LuMail className="h-5 w-5 text-gold-on-dark shrink-0" />
-                  {company.contact.email}
+                  <span className="min-w-0 break-all">{company.contact.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
