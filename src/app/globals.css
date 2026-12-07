@@ -75,48 +75,6 @@
     --sidebar-border: 150 40% 30%;
     --sidebar-ring: 38 70% 50%;
   }
-
-  .dark {
-    --background: 150 30% 8%;
-    --foreground: 40 33% 95%;
-
-    --card: 150 25% 12%;
-    --card-foreground: 40 33% 95%;
-
-    --popover: 150 25% 12%;
-    --popover-foreground: 40 33% 95%;
-
-    --primary: 120 35% 65%;
-    --primary-foreground: 150 30% 8%;
-
-    --secondary: 150 20% 18%;
-    --secondary-foreground: 40 33% 95%;
-
-    --muted: 150 20% 18%;
-    --muted-foreground: 120 15% 60%;
-
-    --accent: 38 70% 55%;
-    --accent-foreground: 150 30% 8%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 150 20% 20%;
-    --input: 150 20% 20%;
-    --ring: 120 35% 65%;
-
-    --forest: 120 35% 65%;
-    --forest-light: 120 30% 75%;
-    --forest-dark: 150 40% 50%;
-    --cream: 40 20% 90%;
-    --cream-dark: 38 15% 80%;
-    --gold: 38 70% 55%;
-    --gold-light: 40 75% 65%;
-    --gold-text: 38 70% 60%;
-    --gold-on-dark: 38 85% 18%;
-    --sage: 120 15% 40%;
-    --sage-dark: 120 10% 30%;
-  }
 }
 
 @layer base {
