@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
-import companyLogo from "@/assets/logo.png";
+import companyLogo from "@/assets/logo-trimmed.png";
 import companyData from "@/data/company.json";
 
 const quickLinks = [
@@ -44,9 +44,9 @@ export function Footer() {
                 href="/"
                 tabIndex={-1}
                 aria-hidden="true"
-                className="size-14 shrink-0 overflow-hidden rounded-full bg-cream"
+                className="size-20 shrink-0 rounded-xl bg-cream p-2"
               >
-                <Image src={companyLogo} alt="" className="size-full scale-[2]" />
+                <Image src={companyLogo} alt="" className="size-full object-contain" />
               </Link>
               <div>
                 <h3 className="font-heading text-2xl font-semibold">
