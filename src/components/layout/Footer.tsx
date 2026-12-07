@@ -155,7 +155,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container mx-auto px-4 md:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-cream/60 text-sm">
+            <p className="text-cream/70 text-sm">
               Developed & Maintained by{" "}
               <a
                 className="underline text-secondary"
@@ -165,7 +165,7 @@ export function Footer() {
               </a>
             </p>
 
-            <p className="text-cream/60 text-sm">
+            <p className="text-cream/70 text-sm">
               © {new Date().getFullYear()} {company.name}. All rights reserved.
             </p>
 
@@ -174,7 +174,7 @@ export function Footer() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-cream/60 hover:text-gold transition-colors text-sm"
+                  className="text-cream/70 hover:text-gold transition-colors text-sm"
                 >
                   {link.name}
                 </Link>

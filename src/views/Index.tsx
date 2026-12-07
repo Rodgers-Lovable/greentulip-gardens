@@ -177,7 +177,7 @@ export default function Index() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               What We Offer
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
@@ -207,7 +207,7 @@ export default function Index() {
                   <p className="text-muted-foreground mb-4">
                     {experience.description}
                   </p>
-                  <span className="inline-flex items-center text-gold font-medium text-sm group-hover:gap-2 transition-all">
+                  <span className="inline-flex items-center text-gold-text font-medium text-sm group-hover:gap-2 transition-all">
                     Learn More
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </span>
@@ -265,7 +265,7 @@ export default function Index() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Testimonials
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
@@ -283,7 +283,7 @@ export default function Index() {
                 transition={{ delay: index * 0.1 }}
                 className="bg-secondary rounded-2xl p-8"
               >
-                <div className="text-gold text-4xl font-heading mb-4">"</div>
+                <div className="text-gold-text text-4xl font-heading mb-4">"</div>
                 <p className="text-foreground mb-6 italic">
                   {testimonial.quote}
                 </p>

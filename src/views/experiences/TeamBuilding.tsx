@@ -100,7 +100,7 @@ export default function TeamBuilding() {
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-gold shrink-0 mt-0.5" />
+                    <Check className="h-5 w-5 text-gold-text shrink-0 mt-0.5" />
                     <span className="text-foreground text-sm">{feature}</span>
                   </li>
                 ))}

@@ -76,9 +76,12 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors duration-300 hover:text-gold",
+                  "text-sm font-medium transition-colors duration-300",
+                  isScrolled ? "hover:text-gold-text" : "hover:text-gold",
                   pathname === item.href
-                    ? "text-gold"
+                    ? isScrolled
+                      ? "text-gold-text"
+                      : "text-gold"
                     : isScrolled
                     ? "text-foreground"
                     : "text-cream/90"
@@ -96,7 +99,7 @@ export function Header() {
               className={cn(
                 "flex items-center gap-2 text-sm font-medium transition-colors",
                 isScrolled
-                  ? "text-forest hover:text-gold"
+                  ? "text-forest hover:text-gold-text"
                   : "text-cream hover:text-gold"
               )}
             >
@@ -142,8 +145,8 @@ export function Header() {
               className={cn(
                 "block py-3 text-lg font-medium border-b border-sage/30 transition-colors",
                 pathname === item.href
-                  ? "text-gold"
-                  : "text-forest hover:text-gold"
+                  ? "text-gold-text"
+                  : "text-forest hover:text-gold-text"
               )}
             >
               {item.name}

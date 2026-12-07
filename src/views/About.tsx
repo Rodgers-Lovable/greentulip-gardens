@@ -229,7 +229,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Explore Our Space
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest mb-4">
@@ -321,7 +321,7 @@ export default function About() {
               viewport={{ once: true }}
               className="order-1 lg:order-2"
             >
-              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+              <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
                 Prime Location
               </p>
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
@@ -348,11 +348,11 @@ export default function About() {
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 text-forest">
-                  <MapPin className="h-5 w-5 text-gold" />
+                  <MapPin className="h-5 w-5 text-gold-text" />
                   <span className="text-sm font-medium">Nkubu, Meru County</span>
                 </div>
                 <div className="flex items-center gap-2 text-forest">
-                  <Mountain className="h-5 w-5 text-gold" />
+                  <Mountain className="h-5 w-5 text-gold-text" />
                   <span className="text-sm font-medium">Mt. Kenya Views</span>
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               What We Stand For
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
@@ -458,7 +458,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Guest Experiences
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest mb-4">
@@ -495,7 +495,7 @@ export default function About() {
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Sparkles key={i} className="h-4 w-4 text-gold fill-gold" />
+                    <Sparkles key={i} className="h-4 w-4 text-gold-text fill-gold" />
                   ))}
                 </div>
                 <p className="text-muted-foreground text-sm mb-6 italic">
@@ -505,7 +505,7 @@ export default function About() {
                   <p className="font-heading font-semibold text-forest">
                     {testimonial.name}
                   </p>
-                  <p className="text-sm text-gold">
+                  <p className="text-sm text-gold-text">
                     {testimonial.role}
                   </p>
                 </div>

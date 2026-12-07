@@ -178,7 +178,7 @@ export function QuoteModal({ isOpen, onClose, eventType }: QuoteModalProps) {
           {/* Full Name */}
           <div className="space-y-2">
             <Label htmlFor="fullName" className="text-forest font-medium">
-              Full Name <span className="text-gold">*</span>
+              Full Name <span className="text-gold-text">*</span>
             </Label>
             <Input
               id="fullName"
@@ -195,7 +195,7 @@ export function QuoteModal({ isOpen, onClose, eventType }: QuoteModalProps) {
           {/* Phone */}
           <div className="space-y-2">
             <Label htmlFor="phone" className="text-forest font-medium">
-              Phone Number <span className="text-gold">*</span>
+              Phone Number <span className="text-gold-text">*</span>
             </Label>
             <Input
               id="phone"
@@ -213,7 +213,7 @@ export function QuoteModal({ isOpen, onClose, eventType }: QuoteModalProps) {
           {/* Event Type */}
           <div className="space-y-2">
             <Label htmlFor="eventType" className="text-forest font-medium">
-              Event Type <span className="text-gold">*</span>
+              Event Type <span className="text-gold-text">*</span>
             </Label>
             <Select
               value={formData.eventType}
@@ -241,7 +241,7 @@ export function QuoteModal({ isOpen, onClose, eventType }: QuoteModalProps) {
                 htmlFor="preferredDate"
                 className="text-forest font-medium"
               >
-                Preferred Date <span className="text-gold">*</span>
+                Preferred Date <span className="text-gold-text">*</span>
               </Label>
               <Input
                 id="preferredDate"
@@ -256,7 +256,7 @@ export function QuoteModal({ isOpen, onClose, eventType }: QuoteModalProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="guests" className="text-forest font-medium">
-                Est. Guests <span className="text-gold">*</span>
+                Est. Guests <span className="text-gold-text">*</span>
               </Label>
               <Input
                 id="guests"

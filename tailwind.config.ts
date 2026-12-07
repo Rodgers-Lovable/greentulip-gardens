@@ -65,6 +65,7 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           light: "hsl(var(--gold-light))",
+          text: "hsl(var(--gold-text))",
         },
         sage: {
           DEFAULT: "hsl(var(--sage))",

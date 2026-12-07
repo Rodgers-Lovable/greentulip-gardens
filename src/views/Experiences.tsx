@@ -88,7 +88,7 @@ export default function Experiences() {
                     <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center">
                       {/* {<experience.icon className="h-6 w-6 text-forest" />} */}
                     </div>
-                    <span className="text-gold text-sm font-medium">
+                    <span className="text-gold-text text-sm font-medium">
                       {experience.capacity}
                     </span>
                   </div>

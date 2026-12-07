@@ -156,7 +156,7 @@ export default function Packages() {
                   {pkg.ideal}
                 </p>
                 <p className={`font-semibold mb-6 ${
-                  pkg.featured ? 'text-gold' : 'text-gold'
+                  pkg.featured ? 'text-gold' : 'text-gold-text'
                 }`}>
                   {pkg.capacity}
                 </p>

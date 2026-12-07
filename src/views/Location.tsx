@@ -134,14 +134,14 @@ export default function Location() {
                     <div className="flex">
                       <a
                         href={`tel:${company.contact.phone}`}
-                        className="text-gold text-sm hover:underline"
+                        className="text-gold-text text-sm hover:underline"
                       >
                         Call {company.contact.phone}
                       </a>
                       <p>{", "}</p>
                       <a
                         href={`tel:${company.contact.phone}`}
-                        className="text-gold text-sm hover:underline"
+                        className="text-gold-text text-sm hover:underline"
                       >
                         Call {company.contact.phone1}
                       </a>
@@ -216,11 +216,11 @@ export default function Location() {
                 <div className="flex gap-6 mb-4">
                   <div>
                     <p className="text-muted-foreground text-sm">Distance</p>
-                    <p className="text-gold font-semibold">{route.distance}</p>
+                    <p className="text-gold-text font-semibold">{route.distance}</p>
                   </div>
                   <div>
                     <p className="text-muted-foreground text-sm">Drive Time</p>
-                    <p className="text-gold font-semibold">{route.time}</p>
+                    <p className="text-gold-text font-semibold">{route.time}</p>
                   </div>
                 </div>
                 <p className="text-muted-foreground text-sm">

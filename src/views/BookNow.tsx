@@ -226,7 +226,7 @@ export default function BookNow() {
                         htmlFor="fullName"
                         className="text-forest font-medium"
                       >
-                        Full Name <span className="text-gold">*</span>
+                        Full Name <span className="text-gold-text">*</span>
                       </Label>
                       <Input
                         id="fullName"
@@ -243,7 +243,7 @@ export default function BookNow() {
                         htmlFor="phone"
                         className="text-forest font-medium"
                       >
-                        Phone Number <span className="text-gold">*</span>
+                        Phone Number <span className="text-gold-text">*</span>
                       </Label>
                       <Input
                         id="phone"
@@ -259,7 +259,7 @@ export default function BookNow() {
 
                   <div className="space-y-2">
                     <Label htmlFor="email" className="text-forest font-medium">
-                      Email Address <span className="text-gold">*</span>
+                      Email Address <span className="text-gold-text">*</span>
                     </Label>
                     <Input
                       id="email"
@@ -279,7 +279,7 @@ export default function BookNow() {
                       htmlFor="eventType"
                       className="text-forest font-medium"
                     >
-                      Event Type <span className="text-gold">*</span>
+                      Event Type <span className="text-gold-text">*</span>
                     </Label>
                     <Select
                       value={formData.eventType}
@@ -307,7 +307,7 @@ export default function BookNow() {
                           htmlFor="checkInDate"
                           className="text-forest font-medium"
                         >
-                          Check-in Date <span className="text-gold">*</span>
+                          Check-in Date <span className="text-gold-text">*</span>
                         </Label>
                         <Input
                           id="checkInDate"
@@ -334,7 +334,7 @@ export default function BookNow() {
                           htmlFor="checkOutDate"
                           className="text-forest font-medium"
                         >
-                          Check-out Date <span className="text-gold">*</span>
+                          Check-out Date <span className="text-gold-text">*</span>
                         </Label>
                         <Input
                           id="checkOutDate"
@@ -364,7 +364,7 @@ export default function BookNow() {
                           htmlFor="preferredDate"
                           className="text-forest font-medium"
                         >
-                          Preferred Date <span className="text-gold">*</span>
+                          Preferred Date <span className="text-gold-text">*</span>
                         </Label>
                         <Input
                           id="preferredDate"
@@ -409,7 +409,7 @@ export default function BookNow() {
                         htmlFor="guests"
                         className="text-forest font-medium"
                       >
-                        Estimated Guests <span className="text-gold">*</span>
+                        Estimated Guests <span className="text-gold-text">*</span>
                       </Label>
                       <Input
                         id="guests"
@@ -550,7 +550,7 @@ export default function BookNow() {
               {/* Operating Hours */}
               <div className="bg-secondary rounded-2xl p-8">
                 <div className="flex items-center gap-3 mb-6">
-                  <Clock className="h-5 w-5 text-gold" />
+                  <Clock className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">
                     Operating Hours
                   </h3>
@@ -587,7 +587,7 @@ export default function BookNow() {
               {/* Location */}
               <div className="bg-secondary rounded-2xl p-8">
                 <div className="flex items-center gap-3 mb-6">
-                  <MapPin className="h-5 w-5 text-gold" />
+                  <MapPin className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">Location</h3>
                 </div>
                 <p className="text-muted-foreground text-sm mb-4">
@@ -612,7 +612,7 @@ export default function BookNow() {
               <div className="bg-gold/10 border border-gold/30 rounded-2xl p-6 text-center">
                 <p className="text-forest font-medium">
                   We typically respond to enquiries within{" "}
-                  <span className="text-gold font-semibold">24 hours</span>
+                  <span className="text-gold-text font-semibold">24 hours</span>
                 </p>
               </div>
             </motion.div>
