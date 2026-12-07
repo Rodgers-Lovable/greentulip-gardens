@@ -5,6 +5,7 @@ import companyData from "@/data/company.json";
 const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Experiences", href: "/experiences" },
+  { name: "Packages", href: "/packages" },
   { name: "Gallery", href: "/gallery" },
   { name: "Book Now", href: "/book" },
 ];

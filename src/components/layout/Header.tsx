@@ -14,6 +14,7 @@ const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Experiences", href: "/experiences" },
+  { name: "Packages", href: "/packages" },
   { name: "Gallery", href: "/gallery" },
   { name: "Location", href: "/location" },
   { name: "FAQs", href: "/faqs" },
@@ -62,7 +63,7 @@ export function Header() {
             </span>
             <span
               className={cn(
-                "hidden sm:inline font-heading text-lg transition-colors duration-300",
+                "hidden sm:inline lg:hidden xl:inline font-heading text-lg transition-colors duration-300",
                 isScrolled ? "text-forest-light" : "text-cream/80"
               )}
             >
@@ -71,7 +72,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
@@ -94,7 +95,7 @@ export function Header() {
           </div>
 
           {/* Desktop CTAs */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <a
               href={`tel:${company.contact.phone}`}
               className={cn(
