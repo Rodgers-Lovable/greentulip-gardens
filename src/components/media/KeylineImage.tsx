@@ -14,7 +14,7 @@ export function KeylineImage({
   alt,
   sizes,
   className,
-  aspectClassName = "aspect-[10/7]",
+  aspectClassName = "aspect-10/7",
 }: KeylineImageProps) {
   return (
     <div className={cn("relative pb-5 pr-5 md:pb-6 md:pr-6", className)}>

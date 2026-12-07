@@ -218,7 +218,7 @@ export default function About() {
                   src={image.src}
                   alt={image.alt}
                   sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 100vw"
-                  aspectClassName="aspect-[4/5]"
+                  aspectClassName="aspect-4/5"
                   className="mx-auto max-w-xs md:max-w-none"
                 />
               </Reveal>
@@ -379,7 +379,7 @@ export default function About() {
             {[...testimonials, ...testimonials].map((testimonial, index) => (
               <div
                 key={index}
-                className="shrink-0 w-[350px] bg-secondary rounded-2xl p-6 border border-forest/10"
+                className="shrink-0 w-87.5 bg-secondary rounded-2xl p-6 border border-forest/10"
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (

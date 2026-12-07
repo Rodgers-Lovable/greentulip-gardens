@@ -40,7 +40,7 @@ const NotFound = () => {
           {/* CTAs */}
           <Reveal eager delay={0.4} duration={0.5} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {/* Primary CTA */}
-            <Button asChild variant="gold" size="lg" className="min-w-[180px]">
+            <Button asChild variant="gold" size="lg" className="min-w-45">
               <Link href="/">
                 <LuHouse className="w-4 h-4 mr-2" />
                 Back to Home
@@ -48,7 +48,7 @@ const NotFound = () => {
             </Button>
 
             {/* Secondary CTAs */}
-            <Button asChild variant="forest-outline" size="lg" className="min-w-[180px]">
+            <Button asChild variant="forest-outline" size="lg" className="min-w-45">
               <Link href="/book">
                 <LuCalendar className="w-4 h-4 mr-2" />
                 Check Availability

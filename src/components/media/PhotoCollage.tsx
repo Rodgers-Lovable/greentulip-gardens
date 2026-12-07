@@ -15,7 +15,7 @@ interface PhotoCollageProps {
 
 export function PhotoCollage({ large, wide, detail, className }: PhotoCollageProps) {
   return (
-    <div className={cn("relative mx-auto aspect-[4/5] w-full max-w-xl md:aspect-square", className)}>
+    <div className={cn("relative mx-auto aspect-4/5 w-full max-w-xl md:aspect-square", className)}>
       <div className="absolute left-0 top-0 h-[84%] w-[78%] overflow-hidden rounded-md md:top-[6.7%] md:h-[86.7%] md:w-[63.3%]">
         <Image
           src={large.src}
@@ -25,7 +25,7 @@ export function PhotoCollage({ large, wide, detail, className }: PhotoCollagePro
           className="object-cover"
         />
       </div>
-      <div className="absolute bottom-0 right-0 aspect-[6/5] w-[58%] overflow-hidden rounded-md border-4 border-cream shadow-large md:w-1/2 md:border-8">
+      <div className="absolute bottom-0 right-0 aspect-6/5 w-[58%] overflow-hidden rounded-md border-4 border-cream shadow-large md:w-1/2 md:border-8">
         <Image
           src={wide.src}
           alt={wide.alt}

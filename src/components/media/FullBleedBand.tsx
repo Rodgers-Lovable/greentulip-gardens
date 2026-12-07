@@ -9,7 +9,7 @@ interface FullBleedBandProps {
 
 export function FullBleedBand({ src, alt, eyebrow, line }: FullBleedBandProps) {
   return (
-    <section className="relative h-[360px] overflow-hidden md:h-[540px]">
+    <section className="relative h-90 overflow-hidden md:h-135">
       <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-linear-to-t from-forest-dark/90 via-forest-dark/40 via-50% to-transparent" />
       <div className="absolute inset-x-0 bottom-0">

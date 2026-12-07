@@ -79,7 +79,7 @@ export default function Experiences() {
                         sizes="(min-width: 1024px) 400px, 100vw"
                         keyline
                         className="mx-auto w-full max-w-sm"
-                        aspectClassName="aspect-[4/5]"
+                        aspectClassName="aspect-4/5"
                       />
                     ) : (
                       <KeylineImage

@@ -17,7 +17,7 @@ export function Polaroid({ src, alt, caption, sizes, tilt = -2, className }: Pol
       style={{ transform: `rotate(${tilt}deg)` }}
       className={cn("bg-white p-3 pb-5 shadow-large", className)}
     >
-      <div className="relative aspect-[23/20] overflow-hidden">
+      <div className="relative aspect-23/20 overflow-hidden">
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       </div>
       <figcaption className="mt-3 font-handwriting text-2xl text-forest">{caption}</figcaption>

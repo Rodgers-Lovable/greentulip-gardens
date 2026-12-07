@@ -254,7 +254,7 @@ export function GalleryBrowser() {
                 >
                   <button
                     type="button"
-                    className={`relative block w-full md:aspect-square rounded-xl overflow-hidden text-left cursor-pointer ${isFeature ? 'aspect-[4/3]' : 'aspect-square'}`}
+                    className={`relative block w-full md:aspect-square rounded-xl overflow-hidden text-left cursor-pointer ${isFeature ? 'aspect-4/3' : 'aspect-square'}`}
                     aria-label={`View larger: ${item.title}`}
                     aria-haspopup="dialog"
                     onClick={(e) => openLightbox(item, e.currentTarget)}

@@ -20,7 +20,7 @@ export function ArchImage({
   preload = false,
   keyline = false,
   className,
-  aspectClassName = "aspect-[3/4]",
+  aspectClassName = "aspect-3/4",
 }: ArchImageProps) {
   return (
     <div className={cn("relative", keyline && "md:pb-7 md:pr-7", className)}>

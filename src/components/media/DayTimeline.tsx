@@ -23,7 +23,7 @@ export function DayTimeline({ steps }: DayTimelineProps) {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute -left-[9px] top-0.5 size-4 rounded-full border-[3px] border-cream md:top-1/2 md:-translate-y-1/2",
+                "absolute -left-2.25 top-0.5 size-4 rounded-full border-3 border-cream md:top-1/2 md:-translate-y-1/2",
                 isLast ? "bg-gold" : "bg-forest"
               )}
             />
@@ -31,7 +31,7 @@ export function DayTimeline({ steps }: DayTimelineProps) {
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-text md:absolute md:right-full md:top-1/2 md:mb-0 md:mr-12 md:w-32 md:-translate-y-1/2 md:text-right md:text-[13px] md:leading-4">
                 {step.label}
               </p>
-              <div className="relative mb-4 aspect-[5/3] overflow-hidden rounded-md md:mb-0 md:h-44 md:w-72 md:shrink-0 md:aspect-auto">
+              <div className="relative mb-4 aspect-5/3 overflow-hidden rounded-md md:mb-0 md:h-44 md:w-72 md:shrink-0 md:aspect-auto">
                 <Image
                   src={step.image}
                   alt={step.alt}

@@ -36,8 +36,8 @@ export function ArchHero({ eyebrow, title, text, image, imageAlt, actions }: Arc
           sizes="(min-width: 1024px) 480px, (min-width: 768px) 60vw, 100vw"
           preload
           keyline
-          className="order-first mx-auto w-full max-w-md lg:order-last lg:ml-auto lg:mr-0 lg:max-w-[480px]"
-          aspectClassName="aspect-[5/6] md:aspect-[23/30]"
+          className="order-first mx-auto w-full max-w-md lg:order-last lg:ml-auto lg:mr-0 lg:max-w-120"
+          aspectClassName="aspect-5/6 md:aspect-23/30"
         />
       </div>
     </section>

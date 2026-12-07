@@ -174,7 +174,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
-            className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            className="absolute -left-2499.75 h-0 w-0 opacity-0"
           />
           {/* Personal Details */}
           <div className="grid md:grid-cols-2 gap-6">
