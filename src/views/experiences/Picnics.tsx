@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
 import { TreePine, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { QuoteModal } from '@/components/QuoteModal';
+import { WhatsAppCta } from '@/components/WhatsAppCta';
+import { bookHref } from '@/lib/event-types';
 import heroImage from '@/assets/images/grounds1.jpeg';
 import introImage from '@/assets/images/refreshment-bar.jpg';
 import picnicImg1 from '@/assets/images/refreshment-bar.jpg';
@@ -53,8 +53,6 @@ const faqs = [
 ];
 
 export default function Picnics() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
   return (
     <>
 
@@ -76,12 +74,10 @@ export default function Picnics() {
               gatherings, birthday celebrations, or a peaceful day with friends.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" onClick={() => setIsQuoteModalOpen(true)}>
-                Request a Quote
+              <Button variant="hero" size="xl" asChild>
+                <Link href={bookHref("picnics")}>Check Availability</Link>
               </Button>
-              <Button variant="hero-outline" size="xl" asChild>
-                <Link href="/book">Book Now</Link>
-              </Button>
+              <WhatsAppCta />
             </div>
           </motion.div>
         </div>
@@ -165,14 +161,12 @@ export default function Picnics() {
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
               Book your visit to GreenTulip Gardens today.
             </p>
-            <Button variant="gold" size="xl" onClick={() => setIsQuoteModalOpen(true)}>
-              Request a Quote
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("picnics")}>Check Availability</Link>
             </Button>
           </motion.div>
         </div>
       </section>
-
-      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} eventType="Picnic & Day Out" />
     </>
   );
 }

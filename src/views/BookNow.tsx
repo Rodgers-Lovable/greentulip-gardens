@@ -3,7 +3,8 @@
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { addDays, format, parseISO } from "date-fns";
-import { Phone, Mail, Clock, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 
@@ -22,16 +23,9 @@ import { useToast } from "@/hooks/use-toast";
 import heroImage from "@/assets/images/cottages-front-lawn.jpg";
 import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
 import { umami } from "@/config/umami";
+import { eventTypes, type EventType } from "@/lib/event-types";
+import { whatsappUrl } from "@/lib/whatsapp";
 import Image from 'next/image';
-
-const eventTypes = [
-  "Wedding & Ceremony",
-  "Picnic & Day Out",
-  "Accommodation",
-  "Team Building & Retreat",
-  "Photoshoot & Filming",
-  "Other",
-];
 
 const budgetRanges = [
   "Below KSh 10,000",
@@ -47,7 +41,7 @@ const getToday = () => toInputDate(new Date());
 const getServerToday = () => "";
 const dayAfter = (value: string) => toInputDate(addDays(parseISO(value), 1));
 
-export default function BookNow() {
+export default function BookNow({ initialEventType = "" }: { initialEventType?: EventType | "" }) {
   const { company } = companyData;
 
   const { toast } = useToast();
@@ -56,7 +50,7 @@ export default function BookNow() {
     fullName: "",
     phone: "",
     email: "",
-    eventType: "",
+    eventType: initialEventType as string,
     preferredDate: "",
     alternativeDate: "",
     checkInDate: "",
@@ -478,6 +472,9 @@ export default function BookNow() {
                   >
                     {isSubmitting ? "Submitting..." : "Submit Booking Enquiry"}
                   </Button>
+                  <p className="text-center text-sm text-muted-foreground">
+                    We reply within 24 hours. Want to see the grounds first? Ask for a site visit.
+                  </p>
                 </form>
               </div>
             </motion.div>
@@ -511,14 +508,14 @@ export default function BookNow() {
                   </li>
                   <li>
                     <a
-                      href={`https://wa.me/${company.contact.phone.replace(/\D/g, '')}`}
+                      href={whatsappUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 hover:text-gold-on-dark transition-colors"
                       onClick={() => umami.trackContactInteraction('whatsapp')}
                     >
                       <div className="w-10 h-10 bg-cream/10 rounded-full flex items-center justify-center">
-                        <MessageCircle className="h-5 w-5" />
+                        <FaWhatsapp className="h-5 w-5" />
                       </div>
                       <div>
                         <p className="text-cream/70 text-sm">WhatsApp</p>

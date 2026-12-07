@@ -1,18 +1,11 @@
-import Image from "next/image";
+import { FaWhatsapp } from "react-icons/fa";
 import { cn } from "@/lib/utils";
-import companyData from "@/data/company.json";
-import WhatsappLogo from "@/assets/whatsapp.webp";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export function WhatsAppButton() {
-  const { company } = companyData;
-  const phoneNumber = company.contact.phone.replace(/\D/g, "");
-  const message = "Hello! I would like to enquire about GreenTulip Gardens.";
-
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-
   return (
     <a
-      href={whatsappUrl}
+      href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -25,12 +18,9 @@ export function WhatsAppButton() {
       )}
       aria-label="Chat on WhatsApp"
     >
-      <Image
-        width={50}
-        className="h-auto md:w-16"
-        src={WhatsappLogo}
-        alt=""
-      />
+      <span className="flex size-12 md:size-16 items-center justify-center rounded-full bg-[#25D366] text-white">
+        <FaWhatsapp className="size-7 md:size-9" aria-hidden="true" />
+      </span>
     </a>
   );
 }

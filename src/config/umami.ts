@@ -13,11 +13,6 @@ const umamiConfig = {
   events: {
     PAGE_VIEW: 'page-view',
 
-    QUOTE_MODAL_OPEN: 'quote-modal-open',
-    QUOTE_FORM_START: 'quote-form-start',
-    QUOTE_FORM_SUBMIT: 'quote-form-submit',
-    QUOTE_FORM_SUCCESS: 'quote-form-success',
-    QUOTE_FORM_ERROR: 'quote-form-error',
 
     BOOKING_FORM_START: 'booking-form-start',
     BOOKING_FORM_SUBMIT: 'booking-form-submit',
@@ -35,7 +30,6 @@ const umamiConfig = {
     FAQ_EXPAND: 'faq-expand',
     TESTIMONIAL_VIEW: 'testimonial-view',
 
-    CONVERSION_QUOTE_REQUEST: 'conversion-quote-request',
     CONVERSION_BOOKING_ENQUIRY: 'conversion-booking-enquiry',
   }
 } as const
@@ -87,19 +81,6 @@ class UmamiService {
     } catch (error) {
       console.warn('Failed to track Umami page view:', error)
     }
-  }
-
-  public trackQuoteModalOpen(eventType?: string): void {
-    this.trackEvent(umamiConfig.events.QUOTE_MODAL_OPEN, { event_type: eventType || 'unknown' })
-  }
-
-  public trackQuoteSubmission(eventType: string, guests: number): void {
-    this.trackEvent(umamiConfig.events.QUOTE_FORM_SUBMIT, { event_type: eventType, guest_count: guests })
-  }
-
-  public trackQuoteSuccess(eventType: string): void {
-    this.trackEvent(umamiConfig.events.QUOTE_FORM_SUCCESS, { event_type: eventType })
-    this.trackEvent(umamiConfig.events.CONVERSION_QUOTE_REQUEST, { event_type: eventType })
   }
 
   public trackBookingSubmission(eventType: string, guests: number, budget?: string): void {

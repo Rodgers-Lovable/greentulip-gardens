@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { QuoteModal } from '@/components/QuoteModal';
+import { bookHref, type EventTypeSlug } from '@/lib/event-types';
 
 import heroImage from '@/assets/images/reception-tent-table.jpg';
 import Image from 'next/image';
@@ -22,7 +22,7 @@ const packages = [
       'Parking for all guests',
       'Basic amenities and restrooms',
     ],
-    eventType: 'Picnic & Day Out',
+    type: 'picnics' as EventTypeSlug,
   },
   {
     name: 'Intimate Celebration',
@@ -36,7 +36,7 @@ const packages = [
       'Dedicated event coordinator',
       'Extended hours available',
     ],
-    eventType: 'Wedding & Ceremony',
+    type: 'weddings' as EventTypeSlug,
     featured: true,
   },
   {
@@ -52,7 +52,7 @@ const packages = [
       'Extended hours and flexibility',
       'Security personnel',
     ],
-    eventType: 'Wedding & Ceremony',
+    type: 'weddings' as EventTypeSlug,
   },
   {
     name: 'Corporate Retreat',
@@ -66,7 +66,7 @@ const packages = [
       'AV equipment support',
       'Accommodation options available',
     ],
-    eventType: 'Team Building & Retreat',
+    type: 'team-building' as EventTypeSlug,
   },
   {
     name: 'Creative Shoot',
@@ -80,19 +80,11 @@ const packages = [
       'Power supply access',
       'Vehicle access for equipment',
     ],
-    eventType: 'Photoshoot & Filming',
+    type: 'photoshoots' as EventTypeSlug,
   },
 ];
 
 export default function Packages() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [selectedEventType, setSelectedEventType] = useState('');
-
-  const handleRequestQuote = (eventType: string) => {
-    setSelectedEventType(eventType);
-    setIsQuoteModalOpen(true);
-  };
-
   return (
     <>
 
@@ -176,9 +168,9 @@ export default function Packages() {
                 <Button
                   variant={pkg.featured ? 'gold' : 'forest-outline'}
                   className="w-full"
-                  onClick={() => handleRequestQuote(pkg.eventType)}
+                  asChild
                 >
-                  Request a Quote
+                  <Link href={bookHref(pkg.type)}>Check Availability</Link>
                 </Button>
               </motion.div>
             ))}
@@ -202,22 +194,12 @@ export default function Packages() {
               All our packages are fully customizable. Tell us about your vision 
               and we'll create a tailored experience just for you.
             </p>
-            <Button
-              variant="gold"
-              size="xl"
-              onClick={() => handleRequestQuote('Other')}
-            >
-              Request Custom Quote
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref('other')}>Check Availability</Link>
             </Button>
           </motion.div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-        eventType={selectedEventType}
-      />
     </>
   );
 }

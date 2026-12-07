@@ -1,17 +1,6 @@
 // Form submissions go to /api/send-enquiry, which sends the email through
 // Resend on the server. No email credentials live in the browser.
 
-export interface QuoteRequestData {
-  fullName: string;
-  phone: string;
-  email: string;
-  eventType: string;
-  preferredDate: string;
-  guests: string;
-  message: string;
-  website?: string;
-}
-
 export interface BookingEnquiryData {
   fullName: string;
   phone: string;
@@ -27,9 +16,7 @@ export interface BookingEnquiryData {
   website?: string;
 }
 
-type EnquiryPayload =
-  | ({ type: "quote" } & QuoteRequestData)
-  | ({ type: "booking" } & BookingEnquiryData);
+type EnquiryPayload = { type: "booking" } & BookingEnquiryData;
 
 const sendEnquiry = async (payload: EnquiryPayload): Promise<boolean> => {
   try {
@@ -51,9 +38,6 @@ const sendEnquiry = async (payload: EnquiryPayload): Promise<boolean> => {
     return false;
   }
 };
-
-export const sendQuoteRequest = (data: QuoteRequestData) =>
-  sendEnquiry({ type: "quote", ...data });
 
 export const sendBookingEnquiry = (data: BookingEnquiryData) =>
   sendEnquiry({ type: "booking", ...data });

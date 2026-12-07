@@ -99,7 +99,6 @@ VITE_UMAMI_WEBSITE_ID=your-website-id-from-umami-dashboard
 ## 4. Key Metrics Being Tracked
 
 ### Conversion Events
-- **Quote Requests**: Modal opens, form submissions, success/failure
 - **Booking Enquiries**: Full booking form submissions with event details
 - **Contact Interactions**: Phone calls, emails, WhatsApp, directions
 
@@ -120,9 +119,6 @@ The implementation includes these predefined events:
 
 ```javascript
 // Booking funnel
-'quote-modal-open'          // When quote modal is opened
-'quote-form-submit'         // Quote form submission attempt
-'quote-form-success'        // Successful quote submission
 'booking-form-submit'       // Booking form submission attempt
 'booking-form-success'      // Successful booking submission
 
@@ -133,7 +129,6 @@ The implementation includes these predefined events:
 'directions-click'         // Get directions clicked
 
 // Conversion goals
-'conversion-quote-request'  // Quote request completed
 'conversion-booking-enquiry' // Booking enquiry completed
 ```
 
@@ -142,7 +137,6 @@ The implementation includes these predefined events:
 1. Go to your website dashboard in Umami
 2. Click on "Goals"
 3. Add these conversion goals:
-   - **Quote Requests**: Event = "conversion-quote-request"
    - **Booking Enquiries**: Event = "conversion-booking-enquiry"
    - **Contact Engagement**: Event = "phone-click" OR "email-click" OR "whatsapp-click"
 
@@ -180,7 +174,7 @@ Events are logged to console in development mode for testing:
 
 ```javascript
 // Check browser console for:
-[Umami Dev] Event: quote-modal-open { event_type: 'wedding' }
+[Umami Dev] Event: booking-form-submit { event_type: 'Wedding & Ceremony' }
 ```
 
 ### Production Issues

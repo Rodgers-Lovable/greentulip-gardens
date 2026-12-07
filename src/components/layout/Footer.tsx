@@ -7,7 +7,7 @@ const quickLinks = [
   { name: "Experiences", href: "/experiences" },
   { name: "Packages", href: "/packages" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Book Now", href: "/book" },
+  { name: "Check Availability", href: "/book" },
 ];
 
 const experiences = [

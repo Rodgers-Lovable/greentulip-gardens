@@ -79,7 +79,7 @@ const NotFound = () => {
             <Button asChild variant="forest-outline" size="lg" className="min-w-[180px]">
               <Link href="/book">
                 <Calendar className="w-4 h-4 mr-2" />
-                Book Now
+                Check Availability
               </Link>
             </Button>
 

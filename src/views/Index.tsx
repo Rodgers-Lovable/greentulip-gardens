@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -12,7 +11,8 @@ import {
   TreePine,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { QuoteModal } from "@/components/QuoteModal";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { bookHref } from "@/lib/event-types";
 import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
 import hero1Image from "@/assets/images/cottages-front-lawn.jpg";
 import companyData from "@/data/company.json";
@@ -80,8 +80,6 @@ const testimonials = [
 export default function Index() {
   const { company } = companyData;
 
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
   return (
     <>
       {/* Hero Section */}
@@ -114,7 +112,7 @@ export default function Index() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
-                <Link href="/book">Book Your Event</Link>
+                <Link href={bookHref()}>Check Availability</Link>
               </Button>
               <Button variant="hero-outline" size="xl" asChild>
                 <Link href="/experiences">
@@ -238,16 +236,10 @@ export default function Index() {
               today for a personalized quote tailored to your needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                variant="hero"
-                size="xl"
-                onClick={() => setIsQuoteModalOpen(true)}
-              >
-                Request a Quote
+              <Button variant="hero" size="xl" asChild>
+                <Link href={bookHref()}>Check Availability</Link>
               </Button>
-              <Button variant="hero-outline" size="xl" asChild>
-                <Link href="/book">Book Now</Link>
-              </Button>
+              <WhatsAppCta />
             </div>
           </motion.div>
         </div>
@@ -345,11 +337,6 @@ export default function Index() {
           </div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-      />
     </>
   );
 }

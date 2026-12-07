@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
 import { Heart, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { QuoteModal } from '@/components/QuoteModal';
+import { WhatsAppCta } from '@/components/WhatsAppCta';
+import { bookHref } from '@/lib/event-types';
 import { cn } from '@/lib/utils';
 import heroImage from '@/assets/images/ceremony-tent-hedge.jpg';
 import introImage from '@/assets/images/ceremony-tent-palms.jpg';
@@ -62,8 +62,6 @@ const faqs = [
 ];
 
 export default function Weddings() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
   return (
     <>
 
@@ -86,12 +84,10 @@ export default function Weddings() {
               surrounded by natural beauty and the majestic landscapes of Meru County.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" onClick={() => setIsQuoteModalOpen(true)}>
-                Request a Quote
+              <Button variant="hero" size="xl" asChild>
+                <Link href={bookHref("weddings")}>Check Availability</Link>
               </Button>
-              <Button variant="hero-outline" size="xl" asChild>
-                <Link href="/book">Book Now</Link>
-              </Button>
+              <WhatsAppCta />
             </div>
           </motion.div>
         </div>
@@ -186,14 +182,12 @@ export default function Weddings() {
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
               Let's create the wedding of your dreams. Contact us today for a personalized consultation.
             </p>
-            <Button variant="gold" size="xl" onClick={() => setIsQuoteModalOpen(true)}>
-              Request a Quote
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("weddings")}>Check Availability</Link>
             </Button>
           </motion.div>
         </div>
       </section>
-
-      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} eventType="Wedding & Ceremony" />
     </>
   );
 }

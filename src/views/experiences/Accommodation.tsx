@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
 import { Building, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { QuoteModal } from '@/components/QuoteModal';
+import { WhatsAppCta } from '@/components/WhatsAppCta';
+import { bookHref } from '@/lib/event-types';
 import { cn } from '@/lib/utils';
 import heroImage from '@/assets/images/cottages-front-lawn.jpg';
 import introImage from '@/assets/images/room-safari-painting.jpg';
@@ -84,8 +84,6 @@ const faqs = [
 ];
 
 export default function Accommodation() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
   return (
     <>
 
@@ -111,16 +109,10 @@ export default function Accommodation() {
               cottages offer comfort and tranquility in the heart of Meru.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                variant="hero"
-                size="xl"
-                onClick={() => setIsQuoteModalOpen(true)}
-              >
-                Request a Quote
+              <Button variant="hero" size="xl" asChild>
+                <Link href={bookHref("accommodation")}>Check Availability</Link>
               </Button>
-              <Button variant="hero-outline" size="xl" asChild>
-                <Link href="/book">Book Now</Link>
-              </Button>
+              <WhatsAppCta />
             </div>
           </motion.div>
         </div>
@@ -241,22 +233,12 @@ export default function Accommodation() {
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
               Experience the serenity of GreenTulip Gardens.
             </p>
-            <Button
-              variant="gold"
-              size="xl"
-              onClick={() => setIsQuoteModalOpen(true)}
-            >
-              Request a Quote
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("accommodation")}>Check Availability</Link>
             </Button>
           </motion.div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-        eventType="Accommodation"
-      />
     </>
   );
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from "react";
 
 import { motion } from "framer-motion";
 import {
@@ -14,7 +13,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { QuoteModal } from "@/components/QuoteModal";
+import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { bookHref, type EventTypeSlug } from "@/lib/event-types";
 
 import heroImage from "@/assets/images/ceremony-tent-hedge.jpg";
 import weddingsCardImage from "@/assets/images/ceremony-tent-palms.jpg";
@@ -43,8 +43,6 @@ const cardImageAlts: Record<string, string> = {
 
 export default function Experiences() {
   const { experiences } = experiencesData;
-
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
 
   return (
     <>
@@ -123,11 +121,10 @@ export default function Experiences() {
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
-                    <Button
-                      variant="forest-outline"
-                      onClick={() => setIsQuoteModalOpen(true)}
-                    >
-                      Request Quote
+                    <Button variant="forest-outline" asChild>
+                      <Link href={bookHref(experience.href.split("/").pop() as EventTypeSlug)}>
+                        Check Availability
+                      </Link>
                     </Button>
                   </div>
                 </div>
@@ -165,24 +162,13 @@ export default function Experiences() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" size="xl" asChild>
-                <Link href="/book">Book Now</Link>
+                <Link href={bookHref()}>Check Availability</Link>
               </Button>
-              <Button
-                variant="hero-outline"
-                size="xl"
-                onClick={() => setIsQuoteModalOpen(true)}
-              >
-                Request a Quote
-              </Button>
+              <WhatsAppCta />
             </div>
           </motion.div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-      />
     </>
   );
 }

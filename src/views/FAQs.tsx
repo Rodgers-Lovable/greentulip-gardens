@@ -7,8 +7,8 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 
 import heroImage from "@/assets/images/tulip.jpg";
-import companyData from "@/data/company.json";
 import { FAQItem } from '@/components/FAQItem';
+import { WhatsAppCta } from '@/components/WhatsAppCta';
 import Image from 'next/image';
 
 const faqCategories = [
@@ -95,9 +95,6 @@ const faqCategories = [
 ];
 
 export default function FAQs() {
-  const { company } = companyData;
-  const whatsappNumber = company.contact.phone.replace('+', '');
-
   return (
     <>
 
@@ -173,13 +170,9 @@ export default function FAQs() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" size="lg" asChild>
-                <Link href="/book">Contact Us</Link>
+                <Link href="/book">Check Availability</Link>
               </Button>
-              <Button variant="hero-outline" size="lg" asChild>
-                <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">
-                  WhatsApp Us
-                </a>
-              </Button>
+              <WhatsAppCta size="lg" />
             </div>
           </motion.div>
         </div>

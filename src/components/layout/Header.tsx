@@ -109,7 +109,7 @@ export function Header() {
               <span className="hidden xl:inline">{company.contact.phone}</span>
             </a>
             <Button variant="gold" size="default" asChild>
-              <Link href="/book">Book Now</Link>
+              <Link href="/book">Check Availability</Link>
             </Button>
           </div>
 
@@ -163,7 +163,7 @@ export function Header() {
               {company.contact.phone}
             </a>
             <Button variant="gold" size="lg" className="w-full" asChild>
-              <Link href="/book">Book Now</Link>
+              <Link href="/book">Check Availability</Link>
             </Button>
           </div>
         </div>
