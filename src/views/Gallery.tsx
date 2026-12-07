@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -59,23 +60,165 @@ const galleryItems = [
   { id: 20, category: 'Nature & Grounds', title: 'Open Lawn', image: image5, alt: 'Open lawn beside a tall hedge' },
 ];
 
+type GalleryItem = (typeof galleryItems)[number];
+
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+interface LightboxProps {
+  item: GalleryItem;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  canNavigate: boolean;
+}
+
+function Lightbox({ item, onClose, onPrev, onNext, canNavigate }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+  const handlers = useRef({ onClose, onPrev, onNext, canNavigate });
+
+  useEffect(() => {
+    handlers.current = { onClose, onPrev, onNext, canNavigate };
+  });
+
+  const trapTab = useCallback((e: KeyboardEvent) => {
+    const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+    if (!nodes || nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last?.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first?.focus();
+    } else if (!dialogRef.current?.contains(document.activeElement)) {
+      e.preventDefault();
+      first?.focus();
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handlers.current.onClose();
+      else if (e.key === 'ArrowLeft' && handlers.current.canNavigate) handlers.current.onPrev();
+      else if (e.key === 'ArrowRight' && handlers.current.canNavigate) handlers.current.onNext();
+      else if (e.key === 'Tab') trapTab(e);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [trapTab]);
+
+  return (
+    <motion.div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 bg-forest-dark/95 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        aria-label="Close image viewer"
+        className="absolute top-6 right-6 p-2 bg-cream/10 rounded-full hover:bg-cream/20 transition-colors"
+        onClick={onClose}
+      >
+        <X className="h-6 w-6 text-cream" aria-hidden="true" />
+      </button>
+      {canNavigate && (
+        <>
+          <button
+            type="button"
+            aria-label="Previous image"
+            className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-cream/10 rounded-full hover:bg-cream/20 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrev();
+            }}
+          >
+            <ChevronLeft className="h-6 w-6 text-cream" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next image"
+            className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-cream/10 rounded-full hover:bg-cream/20 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+          >
+            <ChevronRight className="h-6 w-6 text-cream" aria-hidden="true" />
+          </button>
+        </>
+      )}
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        className="max-w-4xl w-full"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Image
+          src={item.image}
+          alt={item.alt}
+          sizes="(min-width: 896px) 896px, 100vw"
+          className="w-full h-auto rounded-2xl"
+        />
+        <div className="mt-4 text-center">
+          <p className="text-gold font-medium">{item.category}</p>
+          <p id={titleId} className="text-cream font-heading text-2xl">{item.title}</p>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedImage, setSelectedImage] = useState<typeof galleryItems[0] | null>(null);
+  const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const filteredItems = activeCategory === 'All'
     ? galleryItems
     : galleryItems.filter((item) => item.category === activeCategory);
+
+  const openLightbox = (item: GalleryItem, trigger: HTMLElement) => {
+    triggerRef.current = trigger;
+    setSelectedImage(item);
+  };
+
+  const closeLightbox = () => {
+    setSelectedImage(null);
+    triggerRef.current?.focus();
+  };
+
+  const step = (direction: 1 | -1) => {
+    if (!selectedImage) return;
+    const index = filteredItems.findIndex((item) => item.id === selectedImage.id);
+    const next = filteredItems[(index + direction + filteredItems.length) % filteredItems.length];
+    if (next) setSelectedImage(next);
+  };
 
   return (
     <>
 
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -108,6 +251,7 @@ export default function Gallery() {
                 key={category}
                 variant={activeCategory === category ? 'gold' : 'secondary'}
                 size="sm"
+                aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
               >
                 {category}
@@ -129,13 +273,19 @@ export default function Gallery() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="group cursor-pointer"
-                  onClick={() => setSelectedImage(item)}
+                  className="group"
                 >
-                  <div className="relative aspect-square rounded-xl overflow-hidden">
-                    <img
-                      src={item.image.src}
+                  <button
+                    type="button"
+                    className="relative block w-full aspect-square rounded-xl overflow-hidden text-left cursor-pointer"
+                    aria-label={`View larger: ${item.title}`}
+                    aria-haspopup="dialog"
+                    onClick={(e) => openLightbox(item, e.currentTarget)}
+                  >
+                    <Image
+                      src={item.image}
                       alt={item.alt}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-forest-dark/0 group-hover:bg-forest-dark/60 transition-colors duration-300 flex items-end">
@@ -144,7 +294,7 @@ export default function Gallery() {
                         <p className="text-cream font-heading text-lg">{item.title}</p>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -155,37 +305,13 @@ export default function Gallery() {
       {/* Lightbox */}
       <AnimatePresence>
         {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-forest-dark/95 flex items-center justify-center p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            <button
-              className="absolute top-6 right-6 p-2 bg-cream/10 rounded-full hover:bg-cream/20 transition-colors"
-              onClick={() => setSelectedImage(null)}
-            >
-              <X className="h-6 w-6 text-cream" />
-            </button>
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="max-w-4xl w-full"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img
-                src={selectedImage.image.src}
-                alt={selectedImage.alt}
-                className="w-full rounded-2xl"
-              />
-              <div className="mt-4 text-center">
-                <p className="text-gold font-medium">{selectedImage.category}</p>
-                <p className="text-cream font-heading text-2xl">{selectedImage.title}</p>
-              </div>
-            </motion.div>
-          </motion.div>
+          <Lightbox
+            item={selectedImage}
+            onClose={closeLightbox}
+            onPrev={() => step(-1)}
+            onNext={() => step(1)}
+            canNavigate={filteredItems.length > 1}
+          />
         )}
       </AnimatePresence>
     </>
