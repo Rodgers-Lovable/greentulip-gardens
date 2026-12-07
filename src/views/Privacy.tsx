@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <>
 
-      <div className="pt-28 pb-16 bg-cream">
+      <div className="pt-33 pb-16 bg-cream">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <Reveal eager>
             <h1 className="font-heading text-4xl md:text-5xl text-forest mb-6">

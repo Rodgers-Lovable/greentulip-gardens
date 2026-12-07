@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { LuMenu, LuX, LuPhone } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import companyLogo from "@/assets/logo.png";
+import companyLogo from "@/assets/logo-trimmed.png";
+import { TopBar } from "./TopBar";
 import companyData from "../../data/company.json";
 
 const navigation = [
@@ -32,24 +33,17 @@ export function Header() {
     <header
       className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md shadow-soft"
     >
+      <TopBar />
       <nav className="container mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" aria-hidden="true" tabIndex={-1}>
-            <Image src={companyLogo} width={110} alt="" className="h-auto" />
-          </Link>
-
-          <Link href="/" className="flex items-center gap-2">
-            <span
-              className="font-heading text-2xl font-semibold text-forest"
-            >
-              {company.firstName}
-            </span>
-            <span
-              className="hidden sm:inline lg:hidden xl:inline font-heading text-lg text-forest-light"
-            >
-              {company.lastName}
-            </span>
+          <Link href="/" className="shrink-0 py-1">
+            <Image
+              src={companyLogo}
+              alt="GreenTulip Gardens home"
+              priority
+              className="h-11 w-auto md:h-14"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -70,13 +64,6 @@ export function Header() {
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
-            <a
-              href={`tel:${company.contact.phone}`}
-              className="flex items-center gap-2 text-sm font-medium text-forest transition-colors hover:text-gold-text"
-            >
-              <LuPhone className="h-4 w-4" />
-              <span className="hidden xl:inline">{company.contact.phone}</span>
-            </a>
             <Button variant="gold" size="default" asChild>
               <Link href="/book">Check Availability</Link>
             </Button>
@@ -104,8 +91,8 @@ export function Header() {
         id="mobile-menu"
         inert={!isMobileMenuOpen}
         className={cn(
-          "lg:hidden absolute top-full left-0 right-0 bg-cream shadow-large transition-all duration-300 overflow-hidden",
-          isMobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+          "lg:hidden absolute top-full left-0 right-0 bg-cream shadow-large transition-all duration-300 overflow-y-auto",
+          isMobileMenuOpen ? "max-h-[calc(100dvh-6.25rem)] opacity-100" : "max-h-0 opacity-0"
         )}
       >
         <div className="container mx-auto px-4 py-6 space-y-4">

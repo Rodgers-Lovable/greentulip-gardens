@@ -8,7 +8,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, text }: PageHeaderProps) {
   return (
-    <header className="bg-cream px-5 pb-8 pt-32 text-center md:px-8 md:pb-10 md:pt-40">
+    <header className="bg-cream px-5 pb-8 pt-37 text-center md:px-8 md:pb-10 md:pt-49">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
         {eyebrow}
       </p>
