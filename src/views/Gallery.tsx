@@ -242,8 +242,8 @@ export default function Gallery() {
       </section>
 
       {/* Gallery Section */}
-      <section className="section-padding bg-cream">
-        <div className="container mx-auto">
+      <section className="section-padding px-3 sm:px-4 bg-cream">
+        <div className="container mx-auto px-0 sm:px-8">
           {/* Category Filter */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             {categories.map((category) => (
@@ -262,10 +262,12 @@ export default function Gallery() {
           {/* Gallery Grid */}
           <motion.div
             layout
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4"
           >
             <AnimatePresence>
-              {filteredItems.map((item) => (
+              {filteredItems.map((item, index) => {
+                const isFeature = index % 3 === 0;
+                return (
                 <motion.div
                   key={item.id}
                   layout
@@ -273,11 +275,11 @@ export default function Gallery() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="group"
+                  className={isFeature ? 'group col-span-2 md:col-span-1' : 'group'}
                 >
                   <button
                     type="button"
-                    className="relative block w-full aspect-square rounded-xl overflow-hidden text-left cursor-pointer"
+                    className={`relative block w-full md:aspect-square rounded-xl overflow-hidden text-left cursor-pointer ${isFeature ? 'aspect-[4/3]' : 'aspect-square'}`}
                     aria-label={`View larger: ${item.title}`}
                     aria-haspopup="dialog"
                     onClick={(e) => openLightbox(item, e.currentTarget)}
@@ -285,7 +287,7 @@ export default function Gallery() {
                     <Image
                       src={item.image}
                       alt={item.alt}
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                      sizes={`(min-width: 1024px) 25vw, (min-width: 768px) 33vw, ${isFeature ? '100vw' : '50vw'}`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-forest-dark/0 group-hover:bg-forest-dark/60 transition-colors duration-300 flex items-end">
@@ -296,7 +298,8 @@ export default function Gallery() {
                     </div>
                   </button>
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </motion.div>
         </div>
