@@ -5,14 +5,35 @@ import { EnquiryConfirmation } from "@/emails/EnquiryConfirmation";
 import { EnquiryNotification } from "@/emails/EnquiryNotification";
 import { confirmationText, notificationText } from "@/emails/plainText";
 import { enquiryLabel, enquirySchema, formatDate } from "@/lib/enquiry";
+import { SlidingWindowRateLimiter, clientIp, type RateLimiter } from "@/lib/rate-limit";
 
 // Server-only. RESEND_API_KEY never reaches the browser.
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+const rateLimiter: RateLimiter = new SlidingWindowRateLimiter(5, 10 * 60 * 1000);
 
 export async function POST(request: Request): Promise<Response> {
+  // Runs first so rejected callers never reach validation or Resend.
+  const limit = rateLimiter.check(clientIp(request.headers));
+  if (!limit.allowed) {
+    return Response.json(
+      {
+        message: "Too many requests. Please try again later.",
+        issues: [],
+        code: "rate_limited",
+      },
+      {
+        status: 429,
+        headers: {
+          "Cache-Control": "no-store",
+          "Retry-After": String(limit.retryAfterSeconds),
+        },
+      },
+    );
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
   const to = process.env.ENQUIRY_TO_EMAIL;

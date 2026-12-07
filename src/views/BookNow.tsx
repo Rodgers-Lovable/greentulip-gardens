@@ -96,9 +96,21 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
         website: new FormData(e.currentTarget as HTMLFormElement).get("website")?.toString() ?? "",
       };
 
-      const success = await sendBookingEnquiry(emailData);
+      const result = await sendBookingEnquiry(emailData);
 
-      if (success) {
+      if (result === "rate_limited") {
+        umami.trackEvent('booking-form-error', {
+          event_type: formData.eventType,
+          error_type: 'rate_limited'
+        });
+
+        toast({
+          title: "Too Many Attempts",
+          description:
+            "You've sent a few enquiries in a short time. Please wait about 10 minutes and try again, or call or WhatsApp us.",
+          variant: "destructive",
+        });
+      } else if (result === "sent") {
         // Track successful booking submission
         umami.trackBookingSuccess(formData.eventType);
 

@@ -18,7 +18,9 @@ export interface BookingEnquiryData {
 
 type EnquiryPayload = { type: "booking" } & BookingEnquiryData;
 
-const sendEnquiry = async (payload: EnquiryPayload): Promise<boolean> => {
+export type SendResult = "sent" | "rate_limited" | "failed";
+
+const sendEnquiry = async (payload: EnquiryPayload): Promise<SendResult> => {
   try {
     const response = await fetch("/api/send-enquiry", {
       method: "POST",
@@ -26,16 +28,18 @@ const sendEnquiry = async (payload: EnquiryPayload): Promise<boolean> => {
       body: JSON.stringify(payload),
     });
 
+    if (response.status === 429) return "rate_limited";
+
     if (!response.ok) {
       const error = await response.json().catch(() => null);
       console.error(`Failed to send ${payload.type} enquiry:`, error ?? response.status);
-      return false;
+      return "failed";
     }
 
-    return true;
+    return "sent";
   } catch (error) {
     console.error(`Failed to send ${payload.type} enquiry:`, error);
-    return false;
+    return "failed";
   }
 };
 
