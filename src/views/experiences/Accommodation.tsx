@@ -30,11 +30,14 @@ const galleryImages = [
 const features = [
   "Comfortable cottages",
   "En-suite bathrooms",
-  "Garden and mountain views",
-  "Breakfast included",
+  "Garden views",
+  "Bed only or bed and breakfast",
   "Free Wi-Fi",
   "24-hour security",
-  "Room service available",
+  "Hot shower and TV",
+  "Mosquito nets",
+  "Tea and coffee in the room",
+  "Parking on site",
   "Wake up to birdsong",
 ];
 
@@ -42,21 +45,41 @@ const faqs = [
   {
     question: "What types of accommodation do you offer?",
     answer:
-      "We offer cozy cottages with various room configurations to suit couples, families, and groups. Each unit has private facilities and garden views.",
+      "We have 8 cottages, numbered 1 to 8. They are all the same. Each has a double bed, a single bed and a private bathroom.",
   },
-  // {
-  //   question: 'Is breakfast included?',
-  //   answer: 'Yes, a complimentary breakfast is included with all accommodation bookings. Additional meals can be arranged upon request.',
-  // },
+  {
+    question: "What is in the cottages?",
+    answer:
+      "Each cottage has a hot shower, Wi-Fi, a TV and mosquito nets. There is a water heater (kettle) with tea and coffee sachets. Parking is available on site.",
+  },
+  {
+    question: "Are children and pets allowed?",
+    answer:
+      "Yes. Children of any age are welcome, and pets are allowed too.",
+  },
+  {
+    question: "Is smoking allowed?",
+    answer: "We have a designated smoking area. Please smoke there.",
+  },
   {
     question: "What are the check-in and check-out times?",
     answer:
-      "Standard check-in is from 2:00 PM and check-out is at or before 10:00 AM. Early check-in or late check-out may be available upon request.",
+      "Check-in is from 12:00 noon and check-out is by 10:00 AM. There is no minimum stay.",
+  },
+  {
+    question: "Is breakfast included?",
+    answer:
+      "You can choose bed only or bed and breakfast when you book.",
+  },
+  {
+    question: "How much is a cottage per night?",
+    answer:
+      "We do not publish rates. Call or WhatsApp us and we will confirm the price for your dates and the bed only or bed and breakfast option.",
   },
   {
     question: "Can I book accommodation for my wedding guests?",
     answer:
-      "Absolutely! We offer special rates for wedding parties. Contact us to discuss group bookings and packages.",
+      "Yes. Your guests can stay in our cottages. Contact us to arrange the bookings.",
   },
 ];
 
@@ -150,7 +173,7 @@ export default function Accommodation() {
         <div className="container mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Accommodation Gallery</h2>
-            <p className="text-muted-foreground">View our comfortable cottages and guest rooms</p>
+            <p className="text-muted-foreground">View our comfortable cottages</p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {galleryImages.map((image, index) => (

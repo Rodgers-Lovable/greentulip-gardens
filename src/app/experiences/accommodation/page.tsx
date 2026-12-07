@@ -3,7 +3,7 @@ import Accommodation from '@/views/experiences/Accommodation'
 
 export const metadata: Metadata = {
   title: 'Accommodation',
-  description: 'Stay overnight at GreenTulip Gardens in Nkubu, Meru County. Comfortable cottages, breakfast included, and stunning garden views to wake up to.',
+  description: 'Stay overnight at GreenTulip Gardens in Nkubu, Meru County. Eight cottages with private bathrooms, bed only or bed and breakfast, and garden views.',
   keywords: 'accommodation Nkubu, garden cottages Meru Kenya, overnight stay Meru County, bed and breakfast Kenya, nature lodge Meru',
   alternates: { canonical: 'https://greentulip.co.ke/experiences/accommodation' },
 }
