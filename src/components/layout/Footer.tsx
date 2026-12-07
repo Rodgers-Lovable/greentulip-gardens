@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram } from "lucide-react";
+import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
 import companyData from "@/data/company.json";
 
 const quickLinks = [
@@ -53,7 +53,7 @@ export function Footer() {
                 className="p-2 bg-cream/10 rounded-full hover:bg-gold hover:text-forest-dark transition-colors"
                 aria-label="Facebook"
               >
-                <Facebook className="h-5 w-5" />
+                <LuFacebook className="h-5 w-5" />
               </a>
               <a
                 href={company.social.instagram}
@@ -62,7 +62,7 @@ export function Footer() {
                 className="p-2 bg-cream/10 rounded-full hover:bg-gold hover:text-forest-dark transition-colors"
                 aria-label="Instagram"
               >
-                <Instagram className="h-5 w-5" />
+                <LuInstagram className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -100,7 +100,7 @@ export function Footer() {
             <h4 className="font-heading text-lg font-semibold mb-6">Contact Us</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
+                <LuMapPin className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <span className="text-cream/80 text-sm">
                   {company.name}
                   <br />
@@ -110,7 +110,7 @@ export function Footer() {
                 </span>
               </li>
               <li className="flex items-end">
-                <Phone className="h-5 w-5 text-gold-on-dark shrink-0 mr-2" />
+                <LuPhone className="h-5 w-5 text-gold-on-dark shrink-0 mr-2" />
                 <a
                   href={`tel:${company.contact.phone}`}
                   className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
@@ -130,12 +130,12 @@ export function Footer() {
                   href={`mailto:${company.contact.email}`}
                   className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
-                  <Mail className="h-5 w-5 text-gold-on-dark shrink-0" />
+                  <LuMail className="h-5 w-5 text-gold-on-dark shrink-0" />
                   {company.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
+                <LuClock className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <span className="text-cream/80 text-sm">
                   Weekday: 7:00 AM - 10:00 PM
                   <br />

@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { LuChevronDown } from 'react-icons/lu';
 import { cn } from '@/lib/utils'
 
 interface FAQItemProps {
@@ -28,7 +28,7 @@ export function FAQItem({ question, answer, spacious = false }: FAQItemProps) {
         aria-controls={panelId}
       >
         <span className="font-medium text-forest pr-4">{question}</span>
-        <ChevronDown
+        <LuChevronDown
           aria-hidden="true"
           className={cn('h-5 w-5 text-gold-text shrink-0 transition-transform', isOpen && 'rotate-180')}
         />

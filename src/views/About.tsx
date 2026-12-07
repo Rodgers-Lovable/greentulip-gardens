@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion';
-import { Leaf, Bird, Award, Heart, Users, MapPin, Trees, Sun, Sparkles, Camera, PartyPopper, Home, UsersRound } from 'lucide-react';
+import { LuLeaf, LuBird, LuAward, LuHeart, LuUsers, LuMapPin, LuTrees, LuSun, LuSparkles, LuCamera, LuPartyPopper, LuHouse, LuUsersRound } from 'react-icons/lu';
 
 import heroImage from '@/assets/images/image_1.jpg';
 import hero1Image from '@/assets/images/cottage-garden-wall.jpg';
@@ -13,22 +13,22 @@ import Image from 'next/image';
 
 const values = [
   {
-    icon: Leaf,
+    icon: LuLeaf,
     title: 'Nature First',
     description: 'We preserve and enhance our natural environment, ensuring our gardens remain a sanctuary for both guests and wildlife.',
   },
   {
-    icon: Heart,
+    icon: LuHeart,
     title: 'Heartfelt Service',
     description: 'Every guest is treated like family. We go above and beyond to ensure your experience exceeds expectations.',
   },
   {
-    icon: Award,
+    icon: LuAward,
     title: 'Excellence Always',
     description: 'From our manicured lawns to our attentive service, we maintain the highest standards in everything we do.',
   },
   {
-    icon: Users,
+    icon: LuUsers,
     title: 'Community Focused',
     description: 'We proudly support local suppliers and contribute to the growth of Meru County\'s hospitality sector.',
   },
@@ -36,22 +36,22 @@ const values = [
 
 const groundsFeatures = [
   {
-    icon: Trees,
+    icon: LuTrees,
     title: 'Manicured Gardens',
     description: 'Over 5 acres of carefully maintained gardens featuring indigenous trees, flowering shrubs, and lush green lawns perfect for any outdoor event.',
   },
   {
-    icon: Sun,
+    icon: LuSun,
     title: 'Open Meadows',
     description: 'Expansive open spaces bathed in natural sunlight, ideal for large gatherings, outdoor ceremonies, and picnic setups.',
   },
   {
-    icon: Bird,
+    icon: LuBird,
     title: 'Birdsong and Shade',
     description: 'Mature trees fill the grounds with shade and birdsong, so the gardens stay calm and green through the day.',
   },
   {
-    icon: MapPin,
+    icon: LuMapPin,
     title: 'Riverside Location',
     description: 'A serene river runs through our property, adding a peaceful ambiance and unique photo opportunities for your events.',
   },
@@ -59,32 +59,32 @@ const groundsFeatures = [
 
 const experiences = [
   {
-    icon: Heart,
+    icon: LuHeart,
     title: 'Weddings & Ceremonies',
     description: 'Say "I do" surrounded by nature\'s beauty. Our gardens provide the perfect romantic setting for your dream wedding.',
   },
   {
-    icon: PartyPopper,
+    icon: LuPartyPopper,
     title: 'Picnics & Day Outs',
     description: 'Escape the city and enjoy a refreshing day in nature with family and friends. Perfect for birthdays and celebrations.',
   },
   {
-    icon: Home,
+    icon: LuHouse,
     title: 'Accommodation',
     description: 'Stay overnight in our comfortable cottages and wake up to birdsong and garden views.',
   },
   {
-    icon: UsersRound,
+    icon: LuUsersRound,
     title: 'Team Building',
     description: 'Strengthen your team bonds with outdoor activities and retreats in an inspiring natural environment.',
   },
   {
-    icon: Camera,
+    icon: LuCamera,
     title: 'Photoshoots',
     description: 'Capture stunning images with our diverse natural backdrops—from gardens to meadows to riverside settings.',
   },
   {
-    icon: Sparkles,
+    icon: LuSparkles,
     title: 'Private Events',
     description: 'Host exclusive gatherings, anniversaries, or intimate celebrations in a serene and private garden setting.',
   },
@@ -349,11 +349,11 @@ export default function About() {
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 text-forest">
-                  <MapPin className="h-5 w-5 text-gold-text" />
+                  <LuMapPin className="h-5 w-5 text-gold-text" />
                   <span className="text-sm font-medium">Nkubu, Meru County</span>
                 </div>
                 <div className="flex items-center gap-2 text-forest">
-                  <Trees className="h-5 w-5 text-gold-text" />
+                  <LuTrees className="h-5 w-5 text-gold-text" />
                   <span className="text-sm font-medium">Riverside Gardens</span>
                 </div>
               </div>
@@ -496,7 +496,7 @@ export default function About() {
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Sparkles key={i} className="h-4 w-4 text-gold-text fill-gold" />
+                    <LuSparkles key={i} className="h-4 w-4 text-gold-text fill-gold" />
                   ))}
                 </div>
                 <p className="text-muted-foreground text-sm mb-6 italic">

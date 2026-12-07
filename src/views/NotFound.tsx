@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, Calendar, Compass } from "lucide-react";
+import { LuHouse, LuCalendar, LuCompass } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
@@ -70,7 +70,7 @@ const NotFound = () => {
             {/* Primary CTA */}
             <Button asChild variant="gold" size="lg" className="min-w-[180px]">
               <Link href="/">
-                <Home className="w-4 h-4 mr-2" />
+                <LuHouse className="w-4 h-4 mr-2" />
                 Back to Home
               </Link>
             </Button>
@@ -78,14 +78,14 @@ const NotFound = () => {
             {/* Secondary CTAs */}
             <Button asChild variant="forest-outline" size="lg" className="min-w-[180px]">
               <Link href="/book">
-                <Calendar className="w-4 h-4 mr-2" />
+                <LuCalendar className="w-4 h-4 mr-2" />
                 Check Availability
               </Link>
             </Button>
 
             <Button asChild variant="ghost" size="lg" className="text-primary hover:text-primary/80">
               <Link href="/experiences">
-                <Compass className="w-4 h-4 mr-2" />
+                <LuCompass className="w-4 h-4 mr-2" />
                 Explore Experiences
               </Link>
             </Button>

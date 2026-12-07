@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone } from "lucide-react";
+import { LuMenu, LuX, LuPhone } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import companyLogo from "@/assets/logo.png";
@@ -105,7 +105,7 @@ export function Header() {
                   : "text-cream hover:text-gold"
               )}
             >
-              <Phone className="h-4 w-4" />
+              <LuPhone className="h-4 w-4" />
               <span className="hidden xl:inline">{company.contact.phone}</span>
             </a>
             <Button variant="gold" size="default" asChild>
@@ -122,9 +122,9 @@ export function Header() {
             aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? (
-              <X className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
+              <LuX className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
             ) : (
-              <Menu className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
+              <LuMenu className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
             )}
           </button>
         </div>
@@ -159,7 +159,7 @@ export function Header() {
               href={`tel:${company.contact.phone}`}
               className="flex items-center gap-2 text-forest font-medium"
             >
-              <Phone className="h-5 w-5" />
+              <LuPhone className="h-5 w-5" />
               {company.contact.phone}
             </a>
             <Button variant="gold" size="lg" className="w-full" asChild>

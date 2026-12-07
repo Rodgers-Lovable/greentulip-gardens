@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { Building, Check } from 'lucide-react';
+import { LuBuilding, LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { bookHref } from '@/lib/event-types';
@@ -99,7 +99,7 @@ export default function Accommodation() {
             transition={{ duration: 0.8 }}
           >
             <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Building className="h-8 w-8 text-gold" />
+              <LuBuilding className="h-8 w-8 text-gold" />
             </div>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
               Accommodation
@@ -138,7 +138,7 @@ export default function Accommodation() {
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-gold-text shrink-0 mt-0.5" />
+                    <LuCheck className="h-5 w-5 text-gold-text shrink-0 mt-0.5" />
                     <span className="text-foreground text-sm">{feature}</span>
                   </li>
                 ))}

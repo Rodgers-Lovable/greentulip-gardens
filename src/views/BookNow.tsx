@@ -3,7 +3,7 @@
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { addDays, format, parseISO } from "date-fns";
-import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { LuPhone, LuMail, LuClock, LuMapPin } from 'react-icons/lu';
 import { FaWhatsapp } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
@@ -493,7 +493,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
                 <ul className="space-y-5">
                   <li className="flex items-center gap-4">
                     <div className="w-10 h-10 bg-cream/10 rounded-full flex items-center justify-center">
-                      <Phone className="h-5 w-5" />
+                      <LuPhone className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-cream/70 text-sm">Call Us</p>
@@ -530,7 +530,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
                       onClick={() => umami.trackContactInteraction('email')}
                     >
                       <div className="w-10 h-10 bg-cream/10 rounded-full flex items-center justify-center">
-                        <Mail className="h-5 w-5" />
+                        <LuMail className="h-5 w-5" />
                       </div>
                       <div>
                         <p className="text-cream/70 text-sm">Email</p>
@@ -546,7 +546,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               {/* Operating Hours */}
               <div className="bg-secondary rounded-2xl p-8">
                 <div className="flex items-center gap-3 mb-6">
-                  <Clock className="h-5 w-5 text-gold-text" />
+                  <LuClock className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">
                     Operating Hours
                   </h3>
@@ -583,7 +583,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               {/* Location */}
               <div className="bg-secondary rounded-2xl p-8">
                 <div className="flex items-center gap-3 mb-6">
-                  <MapPin className="h-5 w-5 text-gold-text" />
+                  <LuMapPin className="h-5 w-5 text-gold-text" />
                   <h3 className="font-heading text-xl text-forest">Location</h3>
                 </div>
                 <p className="text-muted-foreground text-sm mb-4">

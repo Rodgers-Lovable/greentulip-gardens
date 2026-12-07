@@ -3,14 +3,7 @@
 import Link from 'next/link'
 
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Heart,
-  TreePine,
-  Building,
-  Users,
-  Camera,
-} from "lucide-react";
+import { LuArrowRight, LuHeart, LuTreePine, LuBuilding, LuUsers, LuCamera } from 'react-icons/lu';
 
 import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
@@ -118,7 +111,7 @@ export default function Experiences() {
                     <Button variant="gold" asChild>
                       <Link href={experience.href}>
                         Learn More
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <LuArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
                     <Button variant="forest-outline" asChild>

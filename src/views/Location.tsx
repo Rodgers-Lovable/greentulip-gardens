@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from "framer-motion";
-import { MapPin, Car, Clock, Phone } from "lucide-react";
+import { LuMapPin, LuCar, LuClock, LuPhone } from 'react-icons/lu';
 
 import { Button } from "@/components/ui/button";
 
@@ -79,7 +79,7 @@ export default function Location() {
               </h2>
               <div className="flex items-start gap-4 mb-8">
                 <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center shrink-0">
-                  <MapPin className="h-6 w-6 text-forest" />
+                  <LuMapPin className="h-6 w-6 text-forest" />
                 </div>
                 <div>
                   <p className="text-lg text-forest font-medium">
@@ -95,7 +95,7 @@ export default function Location() {
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center">
-                    <Car className="h-6 w-6 text-forest" />
+                    <LuCar className="h-6 w-6 text-forest" />
                   </div>
                   <div>
                     <p className="text-forest font-medium">Ample Parking</p>
@@ -106,7 +106,7 @@ export default function Location() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center">
-                    <Clock className="h-6 w-6 text-forest" />
+                    <LuClock className="h-6 w-6 text-forest" />
                   </div>
                   <div>
                     <p className="text-forest font-medium">Operating Hours</p>
@@ -123,7 +123,7 @@ export default function Location() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center">
-                    <Phone className="h-6 w-6 text-forest" />
+                    <LuPhone className="h-6 w-6 text-forest" />
                   </div>
 
                   <div>

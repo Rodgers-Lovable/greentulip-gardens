@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Heart,
-  Users,
-  Camera,
-  Building,
-  TreePine,
-} from "lucide-react";
+import { LuArrowRight, LuHeart, LuUsers, LuCamera, LuBuilding, LuTreePine } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { bookHref } from "@/lib/event-types";
@@ -20,35 +13,35 @@ import Image from 'next/image';
 
 const experiences = [
   {
-    icon: Heart,
+    icon: LuHeart,
     title: "Weddings & Ceremonies",
     description:
       "Create unforgettable moments in our stunning garden setting, perfect for your dream wedding.",
     href: "/experiences/weddings",
   },
   {
-    icon: TreePine,
+    icon: LuTreePine,
     title: "Picnics & Day Outs",
     description:
       "Escape the city and enjoy a peaceful day surrounded by lush greenery and natural beauty.",
     href: "/experiences/picnics",
   },
   {
-    icon: Building,
+    icon: LuBuilding,
     title: "Accommodation",
     description:
       "Stay overnight in our comfortable cottages and wake up to birdsong and garden views.",
     href: "/experiences/accommodation",
   },
   {
-    icon: Users,
+    icon: LuUsers,
     title: "Team Building & Retreats",
     description:
       "Bond with your team in an inspiring environment that fosters creativity and connection.",
     href: "/experiences/team-building",
   },
   {
-    icon: Camera,
+    icon: LuCamera,
     title: "Photoshoots & Filming",
     description:
       "Capture stunning visuals with our diverse natural backdrops and golden hour lighting.",
@@ -117,7 +110,7 @@ export default function Index() {
               <Button variant="hero-outline" size="xl" asChild>
                 <Link href="/experiences">
                   Explore Experiences
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <LuArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             </div>
@@ -206,7 +199,7 @@ export default function Index() {
                   </p>
                   <span className="inline-flex items-center text-gold-text font-medium text-sm group-hover:gap-2 transition-all">
                     Learn More
-                    <ArrowRight className="h-4 w-4 ml-1" />
+                    <LuArrowRight className="h-4 w-4 ml-1" />
                   </span>
                 </Link>
               </motion.div>

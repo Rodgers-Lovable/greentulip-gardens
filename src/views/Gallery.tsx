@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { LuChevronLeft, LuChevronRight, LuX } from 'react-icons/lu';
 
 import { Button } from '@/components/ui/button';
 
@@ -135,7 +135,7 @@ function Lightbox({ item, onClose, onPrev, onNext, canNavigate }: LightboxProps)
         className="absolute top-6 right-6 p-2 bg-cream/10 rounded-full hover:bg-cream/20 transition-colors"
         onClick={onClose}
       >
-        <X className="h-6 w-6 text-cream" aria-hidden="true" />
+        <LuX className="h-6 w-6 text-cream" aria-hidden="true" />
       </button>
       {canNavigate && (
         <>
@@ -148,7 +148,7 @@ function Lightbox({ item, onClose, onPrev, onNext, canNavigate }: LightboxProps)
               onPrev();
             }}
           >
-            <ChevronLeft className="h-6 w-6 text-cream" aria-hidden="true" />
+            <LuChevronLeft className="h-6 w-6 text-cream" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -159,7 +159,7 @@ function Lightbox({ item, onClose, onPrev, onNext, canNavigate }: LightboxProps)
               onNext();
             }}
           >
-            <ChevronRight className="h-6 w-6 text-cream" aria-hidden="true" />
+            <LuChevronRight className="h-6 w-6 text-cream" aria-hidden="true" />
           </button>
         </>
       )}

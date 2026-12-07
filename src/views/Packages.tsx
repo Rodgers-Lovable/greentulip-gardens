@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { LuCheck } from 'react-icons/lu';
 
 import { Button } from '@/components/ui/button';
 import { bookHref, type EventTypeSlug } from '@/lib/event-types';
@@ -154,7 +154,7 @@ export default function Packages() {
                 <ul className="space-y-3 mb-8">
                   {pkg.includes.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <Check className={`h-5 w-5 shrink-0 mt-0.5 ${
+                      <LuCheck className={`h-5 w-5 shrink-0 mt-0.5 ${
                         pkg.featured ? 'text-gold-on-dark' : 'text-forest'
                       }`} />
                       <span className={`text-sm ${
