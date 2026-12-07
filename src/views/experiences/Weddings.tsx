@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { Heart, Check, ChevronDown } from 'lucide-react';
+import { Heart, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,7 @@ import weddingImg3 from '@/assets/images/ceremony-tent-palms.jpg';
 import weddingImg4 from '@/assets/images/refreshment-bar.jpg';
 import weddingImg5 from '@/assets/images/image_2.jpg';
 import weddingImg6 from '@/assets/images/tulip.jpg';
+import { FAQItem } from '@/components/FAQItem';
 
 const galleryImages = [
   { src: weddingImg1, alt: 'Garden ceremony tent with white chairs beside a hedge' },
@@ -58,24 +59,6 @@ const faqs = [
     answer: 'Absolutely! We encourage couples to schedule a site visit. This helps you visualize your big day and allows us to understand your vision better.',
   },
 ];
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="border-b border-sage/30">
-      <button
-        className="w-full py-4 flex items-center justify-between text-left"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <span className="font-medium text-forest pr-4">{question}</span>
-        <ChevronDown className={cn('h-5 w-5 text-gold shrink-0 transition-transform', isOpen && 'rotate-180')} />
-      </button>
-      <div className={cn('overflow-hidden transition-all duration-300', isOpen ? 'max-h-96 pb-4' : 'max-h-0')}>
-        <p className="text-muted-foreground">{answer}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function Weddings() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);

@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { Users, Check, ChevronDown } from 'lucide-react';
+import { Users, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
-import { cn } from '@/lib/utils';
 import heroImage from '@/assets/images/handshake.jpg';
 import introImage from '@/assets/images/lounge.jpeg';
 import teamImg1 from '@/assets/images/image_4.jpg';
 import teamImg2 from '@/assets/images/image_5.jpg';
 import teamImg3 from '@/assets/images/grounds.jpeg';
 import teamImg4 from '@/assets/images/lounge.jpeg';
+import { FAQItem } from '@/components/FAQItem';
 
 const galleryImages = [
   { src: teamImg1, alt: 'Cycad and trimmed hedges in the garden' },
@@ -50,21 +50,6 @@ const faqs = [
     answer: 'We can accommodate groups from 10 to 200 participants depending on the event format. Contact us to discuss your specific requirements.',
   },
 ];
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="border-b border-sage/30">
-      <button className="w-full py-4 flex items-center justify-between text-left" onClick={() => setIsOpen(!isOpen)}>
-        <span className="font-medium text-forest pr-4">{question}</span>
-        <ChevronDown className={cn('h-5 w-5 text-gold shrink-0 transition-transform', isOpen && 'rotate-180')} />
-      </button>
-      <div className={cn('overflow-hidden transition-all duration-300', isOpen ? 'max-h-96 pb-4' : 'max-h-0')}>
-        <p className="text-muted-foreground">{answer}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function TeamBuilding() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);

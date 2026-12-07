@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { Camera, Check, ChevronDown } from 'lucide-react';
+import { Camera, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
-import { cn } from '@/lib/utils';
 import heroImage from '@/assets/images/tulip.jpg';
 import introImage from '@/assets/images/driveway-terraced-garden.jpg';
 import photoImg1 from '@/assets/images/image_6.jpg';
 import photoImg2 from '@/assets/images/image_7.jpg';
 import photoImg3 from '@/assets/images/grounds2.jpeg';
 import photoImg4 from '@/assets/images/driveway-terraced-garden.jpg';
+import { FAQItem } from '@/components/FAQItem';
 
 const galleryImages = [
   { src: photoImg1, alt: 'Red foliage among golden and green hedges' },
@@ -50,21 +50,6 @@ const faqs = [
     answer: 'The golden hours (early morning and late afternoon) offer beautiful lighting. We can help you plan your shoot for optimal natural light.',
   },
 ];
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="border-b border-sage/30">
-      <button className="w-full py-4 flex items-center justify-between text-left" onClick={() => setIsOpen(!isOpen)}>
-        <span className="font-medium text-forest pr-4">{question}</span>
-        <ChevronDown className={cn('h-5 w-5 text-gold shrink-0 transition-transform', isOpen && 'rotate-180')} />
-      </button>
-      <div className={cn('overflow-hidden transition-all duration-300', isOpen ? 'max-h-96 pb-4' : 'max-h-0')}>
-        <p className="text-muted-foreground">{answer}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function Photoshoots() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
