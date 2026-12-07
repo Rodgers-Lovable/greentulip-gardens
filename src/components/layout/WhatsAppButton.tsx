@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import companyData from "@/data/company.json";
 import WhatsappLogo from "@/assets/whatsapp.webp";
@@ -25,11 +25,11 @@ export function WhatsAppButton() {
       )}
       aria-label="Chat on WhatsApp"
     >
-      <img
+      <Image
         width={50}
-        className="md:w-16"
-        src={WhatsappLogo.src}
-        alt="Chat with us on WhatsApp"
+        className="h-auto md:w-16"
+        src={WhatsappLogo}
+        alt=""
       />
     </a>
   );

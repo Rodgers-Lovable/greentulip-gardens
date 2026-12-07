@@ -23,13 +23,22 @@ import accommodationCardImage from "@/assets/images/cottages-front-lawn.jpg";
 import teamBuildingCardImage from "@/assets/images/handshake.jpg";
 import photoshootsCardImage from "@/assets/images/tulip.jpg";
 import experiencesData from "@/data/experiences.json";
+import Image, { type StaticImageData } from 'next/image';
 
-const cardImages: Record<string, { src: string }> = {
+const cardImages: Record<string, StaticImageData> = {
   "/experiences/weddings": weddingsCardImage,
   "/experiences/picnics": picnicsCardImage,
   "/experiences/accommodation": accommodationCardImage,
   "/experiences/team-building": teamBuildingCardImage,
   "/experiences/photoshoots": photoshootsCardImage,
+};
+
+const cardImageAlts: Record<string, string> = {
+  "/experiences/weddings": "Ceremony chairs under the palm trees",
+  "/experiences/picnics": "Refreshment bar with juice and fruit cups on a red carpet",
+  "/experiences/accommodation": "Row of cottages with a stepping-stone lawn",
+  "/experiences/team-building": "Two people shaking hands",
+  "/experiences/photoshoots": "Tulip gardens in bloom",
 };
 
 export default function Experiences() {
@@ -42,10 +51,8 @@ export default function Experiences() {
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -126,9 +133,10 @@ export default function Experiences() {
                 </div>
                 <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                   <div className="bg-secondary rounded-2xl aspect-[4/3] overflow-hidden">
-                    <img
-                      src={(cardImages[experience.href] ?? heroImage).src}
-                      alt={experience.title}
+                    <Image
+                      src={cardImages[experience.href] ?? heroImage}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      alt={cardImageAlts[experience.href] ?? experience.title}
                       className="w-full h-full object-cover"
                     />
                   </div>

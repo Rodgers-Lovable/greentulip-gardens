@@ -16,6 +16,7 @@ import weddingImg4 from '@/assets/images/refreshment-bar.jpg';
 import weddingImg5 from '@/assets/images/image_2.jpg';
 import weddingImg6 from '@/assets/images/tulip.jpg';
 import { FAQItem } from '@/components/FAQItem';
+import Image from 'next/image';
 
 const galleryImages = [
   { src: weddingImg1, alt: 'Garden ceremony tent with white chairs beside a hedge' },
@@ -23,7 +24,7 @@ const galleryImages = [
   { src: weddingImg3, alt: 'Ceremony setup under the palm trees' },
   { src: weddingImg4, alt: 'Refreshment bar with juice and fruit cups' },
   { src: weddingImg5, alt: 'Formal garden with flower beds and trimmed hedges' },
-  { src: weddingImg6, alt: 'Beautiful tulip gardens for photos' },
+  { src: weddingImg6, alt: 'Tulip gardens in bloom' },
 ];
 
 const features = [
@@ -68,7 +69,8 @@ export default function Weddings() {
 
       {/* Hero */}
       <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage.src})` }}>
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -118,7 +120,7 @@ export default function Weddings() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src={introImage.src} alt="Ceremony chairs under the palm trees" className="rounded-2xl shadow-large" />
+              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Ceremony chairs under the palm trees" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -144,8 +146,9 @@ export default function Weddings() {
                   index === 0 && 'md:col-span-2 md:row-span-2'
                 )}
               >
-                <img
-                  src={image.src.src}
+                <Image
+                  src={image.src}
+                  sizes={index === 0 ? '(min-width: 768px) 67vw, 50vw' : '(min-width: 768px) 33vw, 50vw'}
                   alt={image.alt}
                   className={cn(
                     'w-full object-cover hover:scale-105 transition-transform duration-500',

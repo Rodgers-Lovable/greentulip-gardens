@@ -16,9 +16,10 @@ import accomImg4 from '@/assets/images/accomodation1.jpeg';
 import accomImg5 from '@/assets/images/accomodation2.jpeg';
 import accomImg6 from '@/assets/images/room.jpeg';
 import { FAQItem } from '@/components/FAQItem';
+import Image from 'next/image';
 
 const galleryImages = [
-  { src: accomImg1, alt: 'cottage exterior' },
+  { src: accomImg1, alt: 'Row of cottages with a stepping-stone lawn' },
   { src: accomImg2, alt: 'Bedroom with a double bed and safari painting' },
   { src: accomImg3, alt: 'Cottage behind a carved stone garden wall' },
   { src: accomImg4, alt: 'Cottage front with stepping-stone lawn' },
@@ -66,10 +67,8 @@ export default function Accommodation() {
     <>
 
       <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -135,8 +134,9 @@ export default function Accommodation() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <img
-                src={introImage.src}
+              <Image
+                src={introImage}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Guest bedroom with a safari painting"
                 className="rounded-2xl shadow-large"
               />
@@ -165,8 +165,9 @@ export default function Accommodation() {
                   index === 0 && 'md:col-span-2 md:row-span-2'
                 )}
               >
-                <img
-                  src={image.src.src}
+                <Image
+                  src={image.src}
+                  sizes={index === 0 ? '(min-width: 768px) 67vw, 50vw' : '(min-width: 768px) 33vw, 50vw'}
                   alt={image.alt}
                   className={cn(
                     'w-full object-cover hover:scale-105 transition-transform duration-500',

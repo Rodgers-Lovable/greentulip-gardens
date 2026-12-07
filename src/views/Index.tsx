@@ -16,6 +16,7 @@ import { QuoteModal } from "@/components/QuoteModal";
 import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
 import hero1Image from "@/assets/images/cottages-front-lawn.jpg";
 import companyData from "@/data/company.json";
+import Image from 'next/image';
 
 const experiences = [
   {
@@ -86,10 +87,8 @@ export default function Index() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/50 via-forest-dark/60 to-forest-dark/80" />
         </div>
 
@@ -220,10 +219,8 @@ export default function Index() {
 
       {/* CTA Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${hero1Image.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={hero1Image} alt="" fill sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-forest-dark/85" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center">

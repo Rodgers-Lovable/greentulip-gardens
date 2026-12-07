@@ -1,10 +1,5 @@
 import type { NextConfig } from 'next'
 
-const nextConfig: NextConfig = {
-  images: {
-    // existing pages use <img> tags with local asset imports; unoptimized keeps parity
-    unoptimized: true,
-  },
-}
+const nextConfig: NextConfig = {}
 
 export default nextConfig

@@ -13,6 +13,7 @@ import photoImg2 from '@/assets/images/image_7.jpg';
 import photoImg3 from '@/assets/images/grounds2.jpeg';
 import photoImg4 from '@/assets/images/driveway-terraced-garden.jpg';
 import { FAQItem } from '@/components/FAQItem';
+import Image from 'next/image';
 
 const galleryImages = [
   { src: photoImg1, alt: 'Red foliage among golden and green hedges' },
@@ -58,7 +59,8 @@ export default function Photoshoots() {
     <>
 
       <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage.src})` }}>
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -107,7 +109,7 @@ export default function Photoshoots() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src={introImage.src} alt="Manicured hedges and terraced formal garden" className="rounded-2xl shadow-large" />
+              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Manicured hedges and terraced formal garden" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -130,8 +132,9 @@ export default function Photoshoots() {
                 transition={{ delay: index * 0.1 }}
                 className="overflow-hidden rounded-xl"
               >
-                <img
-                  src={image.src.src}
+                <Image
+                  src={image.src}
+                  sizes="(min-width: 768px) 25vw, 50vw"
                   alt={image.alt}
                   className="w-full object-cover hover:scale-105 transition-transform duration-500 h-48 md:h-64"
                 />

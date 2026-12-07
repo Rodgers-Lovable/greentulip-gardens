@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,8 +47,8 @@ export function Header() {
       <nav className="container mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/">
-            <img width={110} src={companyLogo.src} alt={company.name} />
+          <Link href="/" aria-hidden="true" tabIndex={-1}>
+            <Image src={companyLogo} width={110} alt="" className="h-auto" />
           </Link>
 
           <Link href="/" className="flex items-center gap-2">

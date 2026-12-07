@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 
 import heroImage from '@/assets/images/reception-tent-table.jpg';
+import Image from 'next/image';
 
 const packages = [
   {
@@ -97,10 +98,8 @@ export default function Packages() {
 
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">

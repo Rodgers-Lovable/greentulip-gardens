@@ -9,6 +9,7 @@ import groundsImage from '@/assets/images/driveway-terraced-garden.jpg';
 import grounds1Image from '@/assets/images/grounds1.jpeg';
 import grounds2Image from '@/assets/images/grounds2.jpeg';
 import riverImage from '@/assets/images/river.jpg';
+import Image from 'next/image';
 
 const values = [
   {
@@ -146,10 +147,8 @@ export default function About() {
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage.src})` }}
-        >
+        <div className="absolute inset-0">
+          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
           <div className="absolute inset-0 bg-forest-dark/70" />
         </div>
         <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
@@ -210,8 +209,9 @@ export default function About() {
               viewport={{ once: true }}
               className="bg-forest/10 rounded-2xl aspect-[4/3] overflow-hidden"
             >
-              <img
-                src={hero1Image.src}
+              <Image
+                src={hero1Image}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Cottage behind a carved stone garden wall"
                 className="w-full h-full object-cover"
               />
@@ -249,7 +249,7 @@ export default function About() {
               viewport={{ once: true }}
               className="rounded-2xl overflow-hidden aspect-[4/3]"
             >
-              <img src={groundsImage.src} alt="Driveway and terraced formal garden" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <Image src={groundsImage} sizes="(min-width: 768px) 33vw, 100vw" alt="Driveway and terraced formal garden" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -258,7 +258,7 @@ export default function About() {
               transition={{ delay: 0.1 }}
               className="rounded-2xl overflow-hidden aspect-[4/3]"
             >
-              <img src={grounds1Image.src} alt="Garden lawns and pathways" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <Image src={grounds1Image} sizes="(min-width: 768px) 33vw, 100vw" alt="Garden lawns and pathways" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -267,7 +267,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="rounded-2xl overflow-hidden aspect-[4/3]"
             >
-              <img src={grounds2Image.src} alt="Natural Landscapes" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <Image src={grounds2Image} sizes="(min-width: 768px) 33vw, 100vw" alt="Curved lawn path between trimmed hedges" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </motion.div>
           </div>
 
@@ -308,9 +308,10 @@ export default function About() {
               className="order-2 lg:order-1"
             >
               <div className="rounded-2xl overflow-hidden aspect-video">
-                <img 
-                  src={riverImage.src}
-                  alt="Riverside at GreenTulip Gardens" 
+                <Image
+                  src={riverImage}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt="Rocky stream running through the woods" 
                   className="w-full h-full object-cover"
                 />
               </div>
