@@ -70,8 +70,8 @@ export default function Picnics() {
               Picnics & Day Outs
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Escape the everyday and reconnect with nature. Perfect for family 
-              gatherings, birthday celebrations, or a peaceful day with friends.
+              A day on the lawns, under the trees and near the river. Families,
+              birthday groups and friends are all welcome.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -88,12 +88,12 @@ export default function Picnics() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                A Perfect Day in Nature
+                A Day Out in the Gardens
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                Leave the hustle behind and spend quality time in our beautiful gardens. 
-                Whether you're celebrating a special occasion or simply seeking peace, 
-                our grounds offer the ideal setting for a memorable day out.
+                Bring a blanket, your own food and drinks, and settle anywhere on the
+                lawns. There are walking paths, shaded seating, a children's play area
+                and clean toilets, with parking on site.
               </p>
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
@@ -116,7 +116,7 @@ export default function Picnics() {
         <div className="container mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Picnic Spaces Gallery</h2>
-            <p className="text-muted-foreground">Discover our beautiful outdoor areas perfect for day outs</p>
+            <p className="text-muted-foreground">Lawns, hedged gardens and the river</p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (

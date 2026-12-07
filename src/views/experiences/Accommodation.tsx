@@ -105,8 +105,8 @@ export default function Accommodation() {
               Accommodation
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Extend your stay and wake up surrounded by nature. Our charming
-              cottages offer comfort and tranquility in the heart of Meru.
+              Eight cottages in the gardens, for event guests and anyone who needs a
+              night or two in Nkubu.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -127,13 +127,13 @@ export default function Accommodation() {
               viewport={{ once: true }}
             >
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                Stay in Nature's Embrace
+                Cottages in the Garden
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                Our cottages offer a peaceful retreat where you can unwind after
-                your event or simply enjoy a getaway. Each accommodation is
-                designed to blend comfort with the natural beauty of our
-                surroundings.
+                The cottages are identical and numbered 1 to 8. Each has a double bed, a
+                single bed, a private bathroom with hot shower, Wi-Fi, a TV and mosquito
+                nets. Check-in is from noon and check-out is by 10 AM. Children and pets
+                are welcome. Rates on request.
               </p>
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
@@ -165,7 +165,7 @@ export default function Accommodation() {
         <div className="container mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Accommodation Gallery</h2>
-            <p className="text-muted-foreground">View our comfortable cottages</p>
+            <p className="text-muted-foreground">The cottages, inside and out</p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {galleryImages.map((image, index) => (
@@ -231,7 +231,7 @@ export default function Accommodation() {
               Book Your Stay
             </h2>
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
-              Experience the serenity of GreenTulip Gardens.
+              Tell us your dates and we'll reply within 24 hours.
             </p>
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref("accommodation")}>Check Availability</Link>

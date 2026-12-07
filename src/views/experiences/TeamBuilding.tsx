@@ -19,7 +19,7 @@ const galleryImages = [
   { src: teamImg1, alt: 'Cycad and trimmed hedges in the garden' },
   { src: teamImg2, alt: 'Open lawn beside a tall hedge' },
   { src: teamImg3, alt: 'Terraced lawns with trimmed hedges' },
-  { src: teamImg4, alt: 'Dining lounge with stone walls and wooden chairs' },
+  { src: teamImg4, alt: 'Indoor dining room with stone walls and wooden chairs' },
 ];
 
 const features = [
@@ -70,8 +70,8 @@ export default function TeamBuilding() {
               Team Building & Retreats
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Inspire your team in an environment that fosters creativity, 
-              collaboration, and meaningful connections away from the office.
+              Meetings, workshops and team days at a riverside garden venue, for groups
+              of up to 200.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -88,12 +88,13 @@ export default function TeamBuilding() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                Where Teams Thrive
+                Meetings and Team Days in Nkubu
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                Step away from the ordinary and bring your team to a space where 
-                nature inspires innovation. Our venue provides the perfect blend of 
-                professional facilities and refreshing outdoor environments.
+                Run sessions in the indoor hall, which has projectors and sound, then
+                take the group out to the lawns. Security is on site around the clock and
+                there is parking for everyone. Guests who need a bed can stay in our
+                cottages.
               </p>
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
@@ -105,7 +106,7 @@ export default function TeamBuilding() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Dining lounge with stone walls and wooden chairs" className="rounded-2xl shadow-large" />
+              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Indoor dining room with stone walls and wooden chairs" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -116,7 +117,7 @@ export default function TeamBuilding() {
         <div className="container mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Team Building Spaces</h2>
-            <p className="text-muted-foreground">See our facilities for corporate retreats and team events</p>
+            <p className="text-muted-foreground">The grounds and indoor spaces</p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
@@ -159,7 +160,7 @@ export default function TeamBuilding() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">Plan Your Retreat</h2>
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
-              Let us help you create an inspiring corporate experience.
+              Tell us your group size and dates. We reply within 24 hours.
             </p>
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref("team-building")}>Check Availability</Link>

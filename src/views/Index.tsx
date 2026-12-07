@@ -9,45 +9,22 @@ import { bookHref } from "@/lib/event-types";
 import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
 import hero1Image from "@/assets/images/cottages-front-lawn.jpg";
 import companyData from "@/data/company.json";
+import experiencesData from "@/data/experiences.json";
+import type { IconType } from "react-icons";
 import Image from 'next/image';
 
-const experiences = [
-  {
-    icon: LuHeart,
-    title: "Weddings & Ceremonies",
-    description:
-      "Create unforgettable moments in our stunning garden setting, perfect for your dream wedding.",
-    href: "/experiences/weddings",
-  },
-  {
-    icon: LuTreePine,
-    title: "Picnics & Day Outs",
-    description:
-      "Escape the city and enjoy a peaceful day surrounded by lush greenery and natural beauty.",
-    href: "/experiences/picnics",
-  },
-  {
-    icon: LuBuilding,
-    title: "Accommodation",
-    description:
-      "Stay overnight in our comfortable cottages and wake up to birdsong and garden views.",
-    href: "/experiences/accommodation",
-  },
-  {
-    icon: LuUsers,
-    title: "Team Building & Retreats",
-    description:
-      "Bond with your team in an inspiring environment that fosters creativity and connection.",
-    href: "/experiences/team-building",
-  },
-  {
-    icon: LuCamera,
-    title: "Photoshoots & Filming",
-    description:
-      "Capture stunning visuals with our diverse natural backdrops and golden hour lighting.",
-    href: "/experiences/photoshoots",
-  },
-];
+const experienceIcons: Record<string, IconType> = {
+  heart: LuHeart,
+  tree: LuTreePine,
+  building: LuBuilding,
+  users: LuUsers,
+  camera: LuCamera,
+};
+
+const experiences = experiencesData.experiences.map((experience) => ({
+  ...experience,
+  icon: experienceIcons[experience.icon] ?? LuTreePine,
+}));
 
 const testimonials = [
   {
@@ -92,16 +69,16 @@ export default function Index() {
             className="max-w-4xl mx-auto"
           >
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Premier Garden Venue in Meru, Kenya
+              Garden Venue in Meru, Kenya
             </p>
             <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-semibold text-cream mb-6 leading-tight">
-              Where Beautiful Moments
-              <span className="block italic text-gold-light">Meet Nature</span>
+              A Riverside Garden
+              <span className="block italic text-gold-light">Venue in Meru</span>
             </h1>
             <p className="text-cream/90 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              Nestled in the heart of Nkubu, Meru County, GreenTulip Gardens
-              offers a breathtaking natural setting for weddings, events, and
-              memorable experiences.
+              GreenTulip Gardens is in Nkubu, Meru County. Lawns, hedged
+              gardens and mature trees beside a river, for weddings, picnics,
+              meetings and overnight stays.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -148,11 +125,10 @@ export default function Index() {
               Welcome to GreenTulip Gardens
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Set among lawns, trees and a quiet river, our gardens
-              offer a serene escape where nature enhances every
-              celebration. Whether you're planning an intimate gathering or a
-              grand celebration, our team is dedicated to making your vision a
-              reality.
+              Over 5 acres of lawns, hedged gardens and tall trees, with a
+              river along the property and plenty of birdsong. Host up to 500
+              guests outdoors, stay overnight in one of eight cottages, or
+              just come for the day.
             </p>
           </motion.div>
         </div>
@@ -171,7 +147,7 @@ export default function Index() {
               What We Offer
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
-              Unforgettable Experiences
+              What You Can Do Here
             </h2>
           </motion.div>
 
@@ -195,7 +171,7 @@ export default function Index() {
                     {experience.title}
                   </h3>
                   <p className="text-muted-foreground mb-4">
-                    {experience.description}
+                    {experience.blurb}
                   </p>
                   <span className="inline-flex items-center text-gold-text font-medium text-sm group-hover:gap-2 transition-all">
                     Learn More
@@ -222,11 +198,10 @@ export default function Index() {
             className="max-w-2xl mx-auto"
           >
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream mb-6">
-              Ready to Create Your Perfect Event?
+              Planning an Event or a Stay?
             </h2>
             <p className="text-cream/80 text-lg mb-8">
-              Let us help you plan an unforgettable experience. Get in touch
-              today for a personalized quote tailored to your needs.
+              Tell us the date and how many guests. We reply within 24 hours.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -296,13 +271,11 @@ export default function Index() {
                 Find Us
               </p>
               <h2 className="font-heading text-3xl md:text-4xl text-cream mb-6">
-                Located in the Heart of Meru County
+                Find Us in Nkubu
               </h2>
               <p className="text-cream/80 text-lg mb-6">
-                GreenTulip Gardens is conveniently located in Nkubu, Meru
-                County, with easy access from major towns. Just a scenic drive
-                from Meru Town, our venue offers ample parking and is
-                well-connected to main roads.
+                GreenTulip Gardens is in Nkubu, a short drive from Meru Town.
+                There is parking on site for guests.
               </p>
               <Button variant="gold" size="lg" asChild>
                 <a href={company.address.location} target="_blank" rel="noopener noreferrer">Get Directions</a>

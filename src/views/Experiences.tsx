@@ -31,7 +31,7 @@ const cardImageAlts: Record<string, string> = {
   "/experiences/picnics": "Refreshment bar with juice and fruit cups on a red carpet",
   "/experiences/accommodation": "Row of cottages with a stepping-stone lawn",
   "/experiences/team-building": "Two people shaking hands",
-  "/experiences/photoshoots": "Tulip gardens in bloom",
+  "/experiences/photoshoots": "Pink flower in a garden bed",
 };
 
 export default function Experiences() {
@@ -59,8 +59,8 @@ export default function Experiences() {
               Our Experiences
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              From dream weddings to peaceful retreats, discover the perfect
-              experience for your next celebration at GreenTulip Gardens
+              Weddings, day outs, cottage stays, corporate events and shoots,
+              all in one garden in Nkubu.
             </p>
           </motion.div>
         </div>
@@ -94,7 +94,7 @@ export default function Experiences() {
                     {experience.title}
                   </h2>
                   <p className="text-muted-foreground text-lg mb-6">
-                    {experience.description}
+                    {experience.blurb}
                   </p>
                   <ul className="grid grid-cols-2 gap-3 mb-8">
                     {experience.features.slice(0, 4).map((feature) => (
@@ -150,8 +150,7 @@ export default function Experiences() {
               Ready to Plan Your Experience?
             </h2>
             <p className="text-cream/80 text-lg mb-8">
-              Contact us today to discuss your requirements and receive a
-              personalized quote for your event.
+              Tell us what you have in mind and we'll reply within 24 hours.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" size="xl" asChild>

@@ -16,10 +16,10 @@ import { FAQItem } from '@/components/FAQItem';
 import Image from 'next/image';
 
 const galleryImages = [
-  { src: photoImg1, alt: 'Red foliage among golden and green hedges' },
-  { src: photoImg2, alt: 'Open lawn beside a tall hedge' },
+  { src: photoImg1, alt: 'Terraced formal garden with red steps and trimmed hedges' },
+  { src: photoImg2, alt: 'Red foliage beside golden hedges' },
   { src: photoImg3, alt: 'Curved lawn path between trimmed hedges' },
-  { src: photoImg4, alt: 'Terraced formal garden with manicured hedges' },
+  { src: photoImg4, alt: 'Driveway beside a hedge and the terraced formal garden' },
 ];
 
 const features = [
@@ -36,7 +36,7 @@ const features = [
 const faqs = [
   {
     question: 'What types of photoshoots can be done here?',
-    answer: 'Our venue is perfect for portraits, engagement shoots, pre-wedding photography, fashion shoots, product photography, music videos, and film productions.',
+    answer: 'Our venue suits portraits, engagement shoots, pre-wedding photography, fashion shoots, product photography, music videos, and film productions.',
   },
   {
     question: 'Can I bring a large production crew?',
@@ -70,8 +70,8 @@ export default function Photoshoots() {
               Photoshoots & Filming
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Capture stunning visuals in our diverse natural settings. From intimate 
-              portraits to full-scale productions, our gardens provide endless creative possibilities.
+              Hedged gardens, open lawns, flower beds and a river, with vehicle access
+              for your equipment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="xl" asChild>
@@ -88,12 +88,13 @@ export default function Photoshoots() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                Your Creative Canvas
+                Places to Shoot
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                Our sprawling gardens offer a variety of natural backdrops - from 
-                lush green lawns to flowering gardens and rustic pathways. Whatever 
-                your creative vision, we provide the perfect setting.
+                The grounds have clipped hedges, terraced lawns, flower beds, tall trees
+                and a river, so one location gives you several different looks. Early
+                morning and late afternoon give the softest light. Tell us your crew size
+                and schedule when you enquire.
               </p>
               <ul className="grid grid-cols-2 gap-4">
                 {features.map((feature) => (
@@ -105,7 +106,7 @@ export default function Photoshoots() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Manicured hedges and terraced formal garden" className="rounded-2xl shadow-large" />
+              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Driveway beside a hedge and the terraced formal garden" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -116,7 +117,7 @@ export default function Photoshoots() {
         <div className="container mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Photography Locations</h2>
-            <p className="text-muted-foreground">Explore our diverse backdrops and settings for your shoot</p>
+            <p className="text-muted-foreground">Backdrops across the grounds</p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
@@ -159,7 +160,7 @@ export default function Photoshoots() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">Book Your Shoot</h2>
             <p className="text-cream/80 mb-8 max-w-xl mx-auto">
-              Let's create something beautiful together.
+              Tell us what you are shooting and when. We reply within 24 hours.
             </p>
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref("photoshoots")}>Check Availability</Link>

@@ -2,11 +2,9 @@
   "experiences": [
     {
       "title": "Weddings & Ceremonies",
-      "subtitle": "Your Dream Wedding Venue in Meru",
       "icon": "heart",
       "href": "/experiences/weddings",
-      "slogan": "Say \"I do\" in a stunning garden setting. Create unforgettable memories surrounded by natural beauty and the majestic landscapes of Meru County.",
-      "description": "From intimate garden ceremonies to grand celebrations, GreenTulip Gardens provides the perfect canvas for your love story. Our experienced team will work with you to bring your wedding vision to life.",
+      "blurb": "Garden ceremonies and receptions among the hedges and trees, with tents on hire and an indoor space if it rains.",
       "features": [
         "Multiple ceremony locations",
         "Bridal suite with preparation area",
@@ -20,11 +18,9 @@
     },
     {
       "title": "Picnics & Day Outs",
-      "subtitle": "A Perfect Day in Nature",
       "icon": "tree",
       "href": "/experiences/picnics",
-      "slogan": "Escape the everyday and reconnect with nature. Perfect for family gatherings, birthday celebrations, or a peaceful day with friends.",
-      "description": "Leave the hustle behind and spend quality time in our beautiful gardens. Whether you're celebrating a special occasion or simply seeking peace, our grounds offer the ideal setting for a memorable day out.",
+      "blurb": "Bring a blanket and your own food, and spend the day on the lawns, under the trees and near the river.",
       "features": [
         "Scenic picnic spots",
         "Garden walking paths",
@@ -38,11 +34,9 @@
     },
     {
       "title": "Accommodation",
-      "subtitle": "Stay in Nature's Embrace",
-      "slogan": "Extend your stay in our charming cottages nestled within the gardens. Wake up to birdsong, enjoy the garden views, and experience the tranquility of rural Kenya.",
       "icon": "building",
       "href": "/experiences/accommodation",
-      "description": "Our cottages offer a peaceful retreat where you can unwind after your event or simply enjoy a getaway. Each accommodation is designed to blend comfort with the natural beauty of our surroundings.",
+      "blurb": "Eight cottages in the garden, bed only or bed and breakfast. Wake up to birdsong.",
       "features": [
         "Comfortable cottages",
         "Bed only or bed and breakfast",
@@ -56,11 +50,9 @@
     },
     {
       "title": "Team Building & Retreats",
-      "subtitle": "Where Teams Thrive",
-      "slogan": "Inspire your team in an environment designed for creativity and connection. Our grounds provide the perfect setting for workshops, strategy sessions, and team bonding.",
       "icon": "users",
       "href": "/experiences/team-building",
-      "description": "Step away from the ordinary and bring your team to a space where nature inspires innovation. Our venue provides the perfect blend of professional facilities and refreshing outdoor environments.",
+      "blurb": "An indoor hall for meetings, lawns for outdoor sessions and cottages for overnight stays.",
       "features": [
         "Conference facilities",
         "Outdoor activities",
@@ -74,11 +66,9 @@
     },
     {
       "title": "Photoshoots & Filming",
-      "subtitle": "Your Creative Canvas",
-      "slogan": "Capture stunning visuals against our diverse natural backdrops. From golden hour portraits to professional video productions, our gardens offer endless creative possibilities.",
       "icon": "camera",
       "href": "/experiences/photoshoots",
-      "description": "Our sprawling gardens offer a variety of natural backdrops - from lush green lawns to flowering gardens and rustic pathways. Whatever your creative vision, we provide the perfect setting.",
+      "blurb": "Hedges, lawns, flower beds, tall trees and the river as backdrops for photo and film shoots.",
       "features": [
         "Diverse backdrops",
         "Natural lighting",
