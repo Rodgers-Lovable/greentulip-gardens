@@ -1,30 +1,17 @@
-'use client'
-
-import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { NotFoundLogger } from "@/components/NotFoundLogger";
+import { Reveal } from '@/components/Reveal'
 import { LuHouse, LuCalendar, LuCompass } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
-  const pathname = usePathname();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", pathname);
-  }, [pathname]);
-
   return (
     <>
+      <NotFoundLogger />
       <div className="min-h-[80vh] flex items-center justify-center bg-gradient-to-b from-background to-secondary/30 px-4">
         <div className="text-center max-w-xl mx-auto">
           {/* Decorative leaf element */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="mb-8"
-          >
+          <Reveal from="pop" duration={0.6} className="mb-8">
             <svg
               viewBox="0 0 100 100"
               className="w-24 h-24 mx-auto text-primary/20"
@@ -38,35 +25,20 @@ const NotFound = () => {
               />
               <path d="M50 25 L50 80" stroke="currentColor" strokeWidth="1.5" className="text-primary/40" />
             </svg>
-          </motion.div>
+          </Reveal>
 
           {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight"
-          >
+          <Reveal as="h1" delay={0.2} duration={0.5} className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight">
             You've stepped off the garden path
-          </motion.h1>
+          </Reveal>
 
           {/* Supporting Text */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed"
-          >
+          <Reveal as="p" delay={0.3} duration={0.5} className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed">
             The page you're looking for doesn't exist, but you're still welcome here.
-          </motion.p>
+          </Reveal>
 
           {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
+          <Reveal delay={0.4} duration={0.5} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {/* Primary CTA */}
             <Button asChild variant="gold" size="lg" className="min-w-[180px]">
               <Link href="/">
@@ -89,15 +61,10 @@ const NotFound = () => {
                 Explore Experiences
               </Link>
             </Button>
-          </motion.div>
+          </Reveal>
 
           {/* Subtle decorative line */}
-          <motion.div
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-16 w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto"
-          />
+          <Reveal from="grow" delay={0.6} duration={0.8} className="mt-16 w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto" />
         </div>
       </div>
     </>

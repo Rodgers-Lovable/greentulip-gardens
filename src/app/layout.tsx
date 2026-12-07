@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Playfair_Display, Inter, Caveat } from 'next/font/google'
 import Script from 'next/script'
 import { Providers } from '@/components/Providers'
+import { Layout } from '@/components/layout/Layout'
 import companyData from '@/data/company.json'
 import './globals.css'
 
@@ -73,7 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Layout>{children}</Layout>
+        </Providers>
         {umamiEnabled && (
           <Script
             src={umamiScriptSrc}

@@ -1,7 +1,5 @@
-'use client'
-
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { Reveal } from '@/components/Reveal'
 import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { ArchHero } from "@/components/media/ArchHero";
@@ -70,12 +68,7 @@ export default function Index() {
             wide={{ src: collageWide, alt: "The river running past the property" }}
             detail={{ src: collageDetail, alt: "A pink garden flower" }}
           />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <Reveal duration={0.6}>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest mb-6">
               Welcome to GreenTulip Gardens
             </h2>
@@ -85,7 +78,7 @@ export default function Index() {
               guests outdoors, stay overnight in one of eight cottages, or
               just come for the day.
             </p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
@@ -99,12 +92,7 @@ export default function Index() {
       {/* Experiences Section */}
       <section className="bg-secondary py-16 md:py-24 lg:py-32">
         <div className="container mx-auto px-5 md:px-8 xl:px-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between"
-          >
+          <Reveal className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-gold-text font-semibold tracking-[0.18em] uppercase text-xs md:text-sm mb-3">
                 What We Offer
@@ -119,7 +107,7 @@ export default function Index() {
             >
               All experiences
             </Link>
-          </motion.div>
+          </Reveal>
 
           <SwipeStrip
             label="Experiences"
@@ -140,12 +128,7 @@ export default function Index() {
       {/* CTA Section */}
       <section className="bg-forest py-24 md:py-32">
         <div className="container mx-auto px-5 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto"
-          >
+          <Reveal className="max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream mb-6">
               Planning an Event or a Stay?
             </h2>
@@ -158,37 +141,25 @@ export default function Index() {
               </Button>
               <WhatsAppCta />
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* Testimonials */}
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Testimonials
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
               What Our Guests Say
             </h2>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-secondary rounded-2xl p-8"
-              >
+              <Reveal key={index} delay={index * 0.1} className="bg-secondary rounded-2xl p-8">
                 <div className="text-gold-text text-4xl font-heading mb-4">"</div>
                 <p className="text-foreground mb-6 italic">
                   {testimonial.quote}
@@ -201,7 +172,7 @@ export default function Index() {
                     {testimonial.event}
                   </p>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -211,11 +182,7 @@ export default function Index() {
       <section className="section-padding bg-forest text-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <Reveal from="left">
               <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
                 Find Us
               </p>
@@ -229,14 +196,9 @@ export default function Index() {
               <Button variant="gold" size="lg" asChild>
                 <a href={company.address.location} target="_blank" rel="noopener noreferrer">Get Directions</a>
               </Button>
-            </motion.div>
+            </Reveal>
             
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-forest-light/30 rounded-2xl aspect-video overflow-hidden"
-            >
+            <Reveal from="right" className="bg-forest-light/30 rounded-2xl aspect-video overflow-hidden">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.816866666446!2d37.63956147547471!3d-0.04890969995060542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18278ba0abdd1051%3A0x3b481d7a43899438!2sThe%20GreenTulip%20Gardens!5e0!3m2!1sen!2ske!4v1766129578159!5m2!1sen!2ske"
                 className="block h-full w-full border-0"
@@ -246,7 +208,7 @@ export default function Index() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="GreenTulip Gardens Location"
               ></iframe>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -1,8 +1,6 @@
-'use client'
-
 import { FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
-import { umami } from "@/config/umami";
+import { umamiEvents } from "@/config/umami";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type ButtonProps = React.ComponentProps<typeof Button>;
@@ -26,7 +24,8 @@ export function WhatsAppCta({
         href={whatsappUrl(message)}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => umami.trackContactInteraction("whatsapp")}
+        data-umami-event={umamiEvents.WHATSAPP_CLICK}
+        data-umami-event-contact_type="whatsapp"
       >
         <FaWhatsapp />
         Chat on WhatsApp

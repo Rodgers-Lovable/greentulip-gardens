@@ -1,6 +1,4 @@
-'use client'
-
-import { motion } from "framer-motion";
+import { Reveal } from '@/components/Reveal'
 import companyData from "@/data/company.json";
 
 export default function Privacy() {
@@ -11,10 +9,7 @@ export default function Privacy() {
 
       <div className="pt-28 pb-16 bg-cream">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <Reveal>
             <h1 className="font-heading text-4xl md:text-5xl text-forest mb-6">
               Privacy Policy
             </h1>
@@ -119,7 +114,7 @@ export default function Privacy() {
                 </p>
               </section>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </>

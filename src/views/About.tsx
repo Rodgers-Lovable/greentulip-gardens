@@ -1,6 +1,4 @@
-'use client'
-
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/Reveal'
 import { LuLeaf, LuBird, LuAward, LuHeart, LuUsers, LuMapPin, LuTrees, LuSun, LuSparkles, LuCamera, LuPartyPopper, LuHouse, LuUsersRound } from 'react-icons/lu';
 
 import { ArchHero } from '@/components/media/ArchHero';
@@ -154,11 +152,7 @@ export default function About() {
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <Reveal from="left">
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
                 About the Gardens
               </h2>
@@ -179,7 +173,7 @@ export default function About() {
                   us on WhatsApp and we will arrange a visit.
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
             <PhotoCollage
               large={{ src: collageLarge, alt: 'Cottage behind a carved stone garden wall' }}
               wide={{ src: collageWide, alt: 'Cottage front with a stepping-stone lawn' }}
@@ -199,12 +193,7 @@ export default function About() {
       {/* Our Grounds Section */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Explore Our Space
             </p>
@@ -215,7 +204,7 @@ export default function About() {
               Over 5 acres in Nkubu, Meru County, with lawns, hedged gardens,
               mature trees and a river.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Grounds Image Gallery */}
           <div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-12 mb-16 max-w-4xl mx-auto">
@@ -224,14 +213,7 @@ export default function About() {
               { src: grounds1Image, alt: 'Garden lawns and pathways' },
               { src: grounds2Image, alt: 'Curved lawn path between trimmed hedges' },
             ].map((image, index) => (
-              <motion.div
-                key={image.alt}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={index === 1 ? 'md:mt-10' : undefined}
-              >
+              <Reveal key={image.alt} delay={index * 0.1} className={index === 1 ? 'md:mt-10' : undefined}>
                 <ArchImage
                   src={image.src}
                   alt={image.alt}
@@ -239,21 +221,14 @@ export default function About() {
                   aspectClassName="aspect-[4/5]"
                   className="mx-auto max-w-xs md:max-w-none"
                 />
-              </motion.div>
+              </Reveal>
             ))}
           </div>
 
           {/* Grounds Features */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {groundsFeatures.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-cream rounded-2xl p-6 text-center"
-              >
+              <Reveal key={feature.title} delay={index * 0.1} className="bg-cream rounded-2xl p-6 text-center">
                 <div className="w-14 h-14 bg-forest/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <feature.icon className="h-7 w-7 text-forest" />
                 </div>
@@ -263,7 +238,7 @@ export default function About() {
                 <p className="text-muted-foreground text-sm">
                   {feature.description}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -273,24 +248,14 @@ export default function About() {
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="order-2 lg:order-1"
-            >
+            <Reveal from="left" className="order-2 lg:order-1">
               <KeylineImage
                 src={locationImage}
                 alt="Hedge-lined garden with banana trees"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="order-1 lg:order-2"
-            >
+            </Reveal>
+            <Reveal from="right" className="order-1 lg:order-2">
               <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
                 Getting Here
               </p>
@@ -321,7 +286,7 @@ export default function About() {
                   <span className="text-sm font-medium">Riverside Gardens</span>
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -329,12 +294,7 @@ export default function About() {
       {/* Experiences Overview Section */}
       <section className="section-padding bg-forest text-cream">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
               What We Offer
             </p>
@@ -345,18 +305,11 @@ export default function About() {
               Weddings, day outs, stays, corporate events and shoots all use the
               same grounds.
             </p>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {experiences.map((exp, index) => (
-              <motion.div
-                key={exp.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-cream/10 backdrop-blur-sm rounded-2xl p-6 border border-cream/20 hover:bg-cream/15 transition-colors"
-              >
+              <Reveal key={exp.title} delay={index * 0.1} className="bg-cream/10 backdrop-blur-sm rounded-2xl p-6 border border-cream/20 hover:bg-cream/15 transition-colors">
                 <div className="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
                   <exp.icon className="h-6 w-6 text-gold-on-dark" />
                 </div>
@@ -366,7 +319,7 @@ export default function About() {
                 <p className="text-cream/70 text-sm">
                   {exp.description}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -375,30 +328,18 @@ export default function About() {
       {/* Values Section */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               What We Stand For
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
               Our Values
             </h2>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-cream rounded-2xl p-8 text-center"
-              >
+              <Reveal key={value.title} delay={index * 0.1} className="bg-cream rounded-2xl p-8 text-center">
                 <div className="w-16 h-16 bg-forest/10 rounded-full flex items-center justify-center mx-auto mb-6">
                   <value.icon className="h-8 w-8 text-forest" />
                 </div>
@@ -408,7 +349,7 @@ export default function About() {
                 <p className="text-muted-foreground text-sm">
                   {value.description}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -417,12 +358,7 @@ export default function About() {
       {/* Testimonials Section - Horizontal Scroll */}
       <section className="section-padding bg-cream overflow-hidden">
         <div className="container mx-auto mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
+          <Reveal className="text-center">
             <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
               Guest Experiences
             </p>
@@ -433,25 +369,12 @@ export default function About() {
               Hear from the couples, families, and organizations who have celebrated 
               their special moments at GreenTulip Gardens.
             </p>
-          </motion.div>
+          </Reveal>
         </div>
 
         {/* Scrolling Testimonials */}
         <div className="relative">
-          <motion.div
-            className="flex gap-6"
-            animate={{
-              x: [0, -2400],
-            }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 40,
-                ease: "linear",
-              },
-            }}
-          >
+          <div className="flex gap-6 animate-testimonial-scroll">
             {/* Double the testimonials for seamless loop */}
             {[...testimonials, ...testimonials].map((testimonial, index) => (
               <div
@@ -476,49 +399,33 @@ export default function About() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Why Choose Us */}
       <section className="section-padding bg-forest text-cream">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <Reveal className="text-center mb-16">
             <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
               At a Glance
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream">
               Why Choose Us
             </h2>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
+            <Reveal className="text-center">
               <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">5+</div>
               <h3 className="font-heading text-xl mb-2">Acres of Gardens</h3>
               <p className="text-cream/70 text-sm">Lawns, hedged gardens and mature trees to choose from</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-center"
-            >
+            </Reveal>
+            <Reveal delay={0.1} className="text-center">
               <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">500+</div>
               <h3 className="font-heading text-xl mb-2">Events Hosted</h3>
               <p className="text-cream/70 text-sm">Weddings, picnics, meetings and photoshoots on the grounds</p>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>

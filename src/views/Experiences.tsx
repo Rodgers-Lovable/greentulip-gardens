@@ -1,8 +1,6 @@
-'use client'
-
 import Link from 'next/link'
 
-import { motion } from "framer-motion";
+import { Reveal } from '@/components/Reveal'
 import { LuArrowRight } from 'react-icons/lu';
 
 import { Button } from "@/components/ui/button";
@@ -34,16 +32,9 @@ export default function Experiences() {
             {experiences.map((experience, index) => {
               const image = experienceImages[experience.href];
               return (
-              <motion.div
-                key={experience.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
+              <Reveal key={experience.title} distance={30} delay={index * 0.1} className={`grid lg:grid-cols-2 gap-12 items-center ${
                   index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
-              >
+                }`}>
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   <span className="block text-gold-text text-sm font-medium mb-3">
                     {experience.capacity}
@@ -98,7 +89,7 @@ export default function Experiences() {
                       />
                     ))}
                 </div>
-              </motion.div>
+              </Reveal>
               );
             })}
           </div>
@@ -108,12 +99,7 @@ export default function Experiences() {
       {/* CTA Section */}
       <section className="py-24 bg-forest text-cream">
         <div className="container mx-auto px-4 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto"
-          >
+          <Reveal className="max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-6">
               Ready to Plan Your Experience?
             </h2>
@@ -126,7 +112,7 @@ export default function Experiences() {
               </Button>
               <WhatsAppCta />
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>

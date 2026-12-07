@@ -1,7 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/Reveal'
 import { LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
@@ -129,7 +127,7 @@ export default function Weddings() {
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+            <Reveal from="left">
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
                 A Garden Wedding Venue in Meru
               </h2>
@@ -147,10 +145,10 @@ export default function Weddings() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+            </Reveal>
+            <Reveal from="right">
               <KeylineImage src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Ceremony chairs under the palm trees" />
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -158,12 +156,7 @@ export default function Weddings() {
       {/* Day timeline */}
       <section className="bg-cream pb-16 md:pb-24 lg:pb-32">
         <div className="container mx-auto px-5 md:px-8 xl:px-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 max-w-3xl"
-          >
+          <Reveal className="mb-12 max-w-3xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
               Weddings
             </p>
@@ -173,7 +166,7 @@ export default function Weddings() {
             <p className="text-lg text-muted-foreground">
               An example, not a fixed schedule. You set the times.
             </p>
-          </motion.div>
+          </Reveal>
           <DayTimeline steps={daySteps} />
         </div>
       </section>
@@ -181,23 +174,16 @@ export default function Weddings() {
       {/* Image Gallery */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+          <Reveal className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Wedding Venue Gallery</h2>
             <p className="text-muted-foreground">Ceremony and reception spaces</p>
-          </motion.div>
+          </Reveal>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {galleryImages.map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={cn(
+              <Reveal key={index} from="scale" delay={index * 0.1} className={cn(
                   'overflow-hidden rounded-md',
                   index === 0 && 'md:col-span-2 md:row-span-2'
-                )}
-              >
+                )}>
                 <Image
                   src={image.src}
                   sizes={index === 0 ? '(min-width: 768px) 67vw, 50vw' : '(min-width: 768px) 33vw, 50vw'}
@@ -207,7 +193,7 @@ export default function Weddings() {
                     index === 0 ? 'h-64 md:h-full' : 'h-48 md:h-64'
                   )}
                 />
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -216,10 +202,10 @@ export default function Weddings() {
       {/* FAQs */}
       <section className="section-padding bg-cream">
         <div className="container mx-auto max-w-3xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+          <Reveal className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Wedding FAQs</h2>
             <p className="text-muted-foreground">Common questions about hosting your wedding at GreenTulip Gardens</p>
-          </motion.div>
+          </Reveal>
           <div className="bg-cream rounded-2xl p-6 md:p-8">
             {faqs.map((faq) => (
               <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
@@ -231,7 +217,7 @@ export default function Weddings() {
       {/* CTA */}
       <section className="py-20 bg-forest text-cream">
         <div className="container mx-auto px-4 md:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <Reveal>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">
               Ready to Plan Your Wedding?
             </h2>
@@ -241,7 +227,7 @@ export default function Weddings() {
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref("weddings")}>Check Availability</Link>
             </Button>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>

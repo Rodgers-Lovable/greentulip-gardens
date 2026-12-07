@@ -1,7 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/Reveal'
 import { LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
@@ -108,11 +106,7 @@ export default function Accommodation() {
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <Reveal from="left">
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
                 Cottages in the Garden
               </h2>
@@ -130,14 +124,10 @@ export default function Accommodation() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            </Reveal>
+            <Reveal from="right">
               <KeylineImage src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Guest bedroom with a safari painting" />
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -145,23 +135,16 @@ export default function Accommodation() {
       {/* Image Gallery */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+          <Reveal className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Accommodation Gallery</h2>
             <p className="text-muted-foreground">The cottages, inside and out</p>
-          </motion.div>
+          </Reveal>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {galleryImages.map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={cn(
+              <Reveal key={index} from="scale" delay={index * 0.1} className={cn(
                   'overflow-hidden rounded-md',
                   index === 0 && 'md:col-span-2 md:row-span-2'
-                )}
-              >
+                )}>
                 <Image
                   src={image.src}
                   sizes={index === 0 ? '(min-width: 768px) 67vw, 50vw' : '(min-width: 768px) 33vw, 50vw'}
@@ -171,7 +154,7 @@ export default function Accommodation() {
                     index === 0 ? 'h-64 md:h-full' : 'h-48 md:h-64'
                   )}
                 />
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -180,16 +163,11 @@ export default function Accommodation() {
       {/* FAQs */}
       <section className="section-padding bg-cream">
         <div className="container mx-auto max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <Reveal className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">
               Accommodation FAQs
             </h2>
-          </motion.div>
+          </Reveal>
           <div className="bg-cream rounded-2xl p-6 md:p-8">
             {faqs.map((faq) => (
               <FAQItem
@@ -204,11 +182,7 @@ export default function Accommodation() {
 
       <section className="py-20 bg-forest text-cream">
         <div className="container mx-auto px-4 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <Reveal>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">
               Book Your Stay
             </h2>
@@ -218,7 +192,7 @@ export default function Accommodation() {
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref("accommodation")}>Check Availability</Link>
             </Button>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>

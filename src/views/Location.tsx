@@ -1,7 +1,5 @@
-'use client'
-
 import { PageHeader } from "@/components/media/PageHeader";
-import { motion } from "framer-motion";
+import { Reveal } from '@/components/Reveal'
 import { LuMapPin, LuCar, LuClock, LuPhone } from 'react-icons/lu';
 
 import { Button } from "@/components/ui/button";
@@ -48,11 +46,7 @@ export default function Location() {
       <section className="section-padding pt-4 md:pt-6 lg:pt-8 bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <Reveal from="left">
               <h2 className="font-heading text-3xl text-forest mb-6">
                 Our Address
               </h2>
@@ -136,14 +130,9 @@ export default function Location() {
                   </a>
                 </Button>
               </div>
-            </motion.div>
+            </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden shadow-large aspect-video"
-            >
+            <Reveal from="right" className="rounded-2xl overflow-hidden shadow-large aspect-video">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.816866666446!2d37.63956147547471!3d-0.04890969995060542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18278ba0abdd1051%3A0x3b481d7a43899438!2sThe%20GreenTulip%20Gardens!5e0!3m2!1sen!2ske!4v1766129578159!5m2!1sen!2ske"
                 className="block h-full w-full border-0"
@@ -153,7 +142,7 @@ export default function Location() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="GreenTulip Gardens Location"
               ></iframe>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -161,30 +150,18 @@ export default function Location() {
       {/* Directions Section */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <Reveal className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">
               How to Get Here
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Directions from major towns in the region
             </p>
-          </motion.div>
+          </Reveal>
 
           <div className="grid md:grid-cols-3 gap-8">
             {directions.map((route, index) => (
-              <motion.div
-                key={route.from}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-cream rounded-2xl p-8"
-              >
+              <Reveal key={route.from} delay={index * 0.1} className="bg-cream rounded-2xl p-8">
                 <h3 className="font-heading text-xl text-forest mb-4">
                   From {route.from}
                 </h3>
@@ -201,7 +178,7 @@ export default function Location() {
                 <p className="text-muted-foreground text-sm">
                   {route.description}
                 </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -210,11 +187,7 @@ export default function Location() {
       {/* Amenities */}
       <section className="section-padding bg-forest text-cream">
         <div className="container mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <Reveal>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-8">
               Visitor Amenities
             </h2>
@@ -233,7 +206,7 @@ export default function Location() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>

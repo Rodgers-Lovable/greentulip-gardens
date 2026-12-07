@@ -34,6 +34,8 @@ const umamiConfig = {
   }
 } as const
 
+export const umamiEvents = umamiConfig.events
+
 interface UmamiEventProperties {
   [key: string]: string | number | boolean
 }

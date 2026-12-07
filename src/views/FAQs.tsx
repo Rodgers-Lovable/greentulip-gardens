@@ -1,9 +1,7 @@
-'use client'
-
 import { PageHeader } from "@/components/media/PageHeader";
 import Link from 'next/link'
 
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/Reveal'
 
 import { Button } from '@/components/ui/button';
 
@@ -26,14 +24,7 @@ export default function FAQs() {
       <section className="section-padding pt-4 md:pt-6 lg:pt-8 px-3 sm:px-4 bg-cream">
         <div className="container mx-auto max-w-4xl px-0 sm:px-8">
           {faqCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: categoryIndex * 0.1 }}
-              className="mb-12"
-            >
+            <Reveal key={category.title} delay={categoryIndex * 0.1} className="mb-12">
               <h2 className="font-heading text-2xl text-forest mb-6">
                 {category.title}
               </h2>
@@ -47,7 +38,7 @@ export default function FAQs() {
                   />
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -55,11 +46,7 @@ export default function FAQs() {
       {/* Still Have Questions */}
       <section className="py-20 bg-forest text-cream">
         <div className="container mx-auto px-4 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <Reveal>
             <h2 className="font-heading text-3xl md:text-4xl text-cream mb-4">
               Still Have Questions?
             </h2>
@@ -73,7 +60,7 @@ export default function FAQs() {
               </Button>
               <WhatsAppCta size="lg" />
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>

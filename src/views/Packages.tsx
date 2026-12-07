@@ -1,8 +1,6 @@
-'use client'
-
 import { PageHeader } from "@/components/media/PageHeader";
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/Reveal'
 import { LuCheck } from 'react-icons/lu';
 
 import { Button } from '@/components/ui/button';
@@ -98,18 +96,11 @@ export default function Packages() {
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {packages.map((pkg, index) => (
-              <motion.div
-                key={pkg.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`rounded-2xl p-8 ${
+              <Reveal key={pkg.name} delay={index * 0.1} className={`rounded-2xl p-8 ${
                   pkg.featured
                     ? 'bg-forest text-cream ring-4 ring-gold'
                     : 'bg-background shadow-soft'
-                }`}
-              >
+                }`}>
                 {pkg.featured && (
                   <span className="inline-block bg-gold text-forest-dark text-xs font-semibold px-3 py-1 rounded-full mb-4">
                     Most Popular
@@ -151,7 +142,7 @@ export default function Packages() {
                 >
                   <Link href={bookHref(pkg.type)}>Check Availability</Link>
                 </Button>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -160,12 +151,7 @@ export default function Packages() {
       {/* Custom Packages */}
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto"
-          >
+          <Reveal className="max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">
               Need Something Different?
             </h2>
@@ -176,7 +162,7 @@ export default function Packages() {
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref('other')}>Check Availability</Link>
             </Button>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>
