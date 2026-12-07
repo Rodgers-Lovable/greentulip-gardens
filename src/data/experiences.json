@@ -39,20 +39,20 @@
     {
       "title": "Accommodation",
       "subtitle": "Stay in Nature's Embrace",
-      "slogan": "Extend your stay in our charming cottages nestled within the gardens. Wake up to birdsong, enjoy mountain views, and experience the tranquility of rural Kenya.",
+      "slogan": "Extend your stay in our charming cottages nestled within the gardens. Wake up to birdsong, enjoy the garden views, and experience the tranquility of rural Kenya.",
       "icon": "building",
       "href": "/experiences/accommodation",
       "description": "Our cottages offer a peaceful retreat where you can unwind after your event or simply enjoy a getaway. Each accommodation is designed to blend comfort with the natural beauty of our surroundings.",
       "features": [
         "Comfortable cottages",
-        "Breakfast included",
+        "Bed only or bed and breakfast",
         "Garden views",
         "En-suite bathrooms",
         "Free Wi-Fi",
         "24-hour security",
         "Wake up to birdsong"
       ],
-      "capacity": "Various room options"
+      "capacity": "8 cottages"
     },
     {
       "title": "Team Building & Retreats",

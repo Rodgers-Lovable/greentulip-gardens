@@ -71,7 +71,7 @@ const experiences = [
   {
     icon: Home,
     title: 'Accommodation',
-    description: 'Stay overnight in our comfortable rooms and wake up to birdsong and fresh mountain air.',
+    description: 'Stay overnight in our comfortable cottages and wake up to birdsong and garden views.',
   },
   {
     icon: UsersRound,

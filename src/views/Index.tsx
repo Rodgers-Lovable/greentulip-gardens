@@ -37,7 +37,7 @@ const experiences = [
     icon: Building,
     title: "Accommodation",
     description:
-      "Stay overnight in our comfortable cottages and wake up to birdsong and mountain views.",
+      "Stay overnight in our comfortable cottages and wake up to birdsong and garden views.",
     href: "/experiences/accommodation",
   },
   {
