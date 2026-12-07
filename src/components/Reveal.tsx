@@ -19,6 +19,8 @@ interface RevealProps {
   delay?: number
   /** Seconds. */
   duration?: number
+  /** For above-the-fold content: starts visible, animates with CSS, needs no JS. */
+  eager?: boolean
   className?: string
   children?: React.ReactNode
 }
@@ -53,6 +55,7 @@ export function Reveal({
   distance = 20,
   delay = 0,
   duration,
+  eager = false,
   className,
   children,
 }: RevealProps) {
@@ -60,7 +63,7 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || eager) return
     const settleMs = ((duration ?? 0.7) + delay) * 1000 + 100
     targets.set(el, { el, settleMs })
     getObserver().observe(el)
@@ -68,7 +71,7 @@ export function Reveal({
       targets.delete(el)
       observer?.unobserve(el)
     }
-  }, [delay, duration])
+  }, [delay, duration, eager])
 
   const style = {
     '--reveal-from': fromTransform[from](distance),
@@ -79,7 +82,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref as React.Ref<never>}
-      data-reveal="hidden"
+      data-reveal={eager ? 'eager' : 'hidden'}
       className={className}
       style={style}
     >

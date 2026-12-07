@@ -11,7 +11,7 @@ const NotFound = () => {
       <div className="min-h-[80vh] flex items-center justify-center bg-gradient-to-b from-background to-secondary/30 px-4">
         <div className="text-center max-w-xl mx-auto">
           {/* Decorative leaf element */}
-          <Reveal from="pop" duration={0.6} className="mb-8">
+          <Reveal eager from="pop" duration={0.6} className="mb-8">
             <svg
               viewBox="0 0 100 100"
               className="w-24 h-24 mx-auto text-primary/20"
@@ -28,17 +28,17 @@ const NotFound = () => {
           </Reveal>
 
           {/* Main Heading */}
-          <Reveal as="h1" delay={0.2} duration={0.5} className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight">
+          <Reveal eager as="h1" delay={0.2} duration={0.5} className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight">
             You've stepped off the garden path
           </Reveal>
 
           {/* Supporting Text */}
-          <Reveal as="p" delay={0.3} duration={0.5} className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed">
+          <Reveal eager as="p" delay={0.3} duration={0.5} className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed">
             The page you're looking for doesn't exist, but you're still welcome here.
           </Reveal>
 
           {/* CTAs */}
-          <Reveal delay={0.4} duration={0.5} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Reveal eager delay={0.4} duration={0.5} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {/* Primary CTA */}
             <Button asChild variant="gold" size="lg" className="min-w-[180px]">
               <Link href="/">
@@ -64,7 +64,7 @@ const NotFound = () => {
           </Reveal>
 
           {/* Subtle decorative line */}
-          <Reveal from="grow" delay={0.6} duration={0.8} className="mt-16 w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto" />
+          <Reveal eager from="grow" delay={0.6} duration={0.8} className="mt-16 w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto" />
         </div>
       </div>
     </>

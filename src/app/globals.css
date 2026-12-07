@@ -141,8 +141,9 @@
   }
 }
 
-/* Scroll reveal (see components/Reveal.tsx). Specificity beats utility classes on the same element. */
-[data-reveal='hidden'] {
+/* Scroll reveal (see components/Reveal.tsx). The hidden state only applies once the
+   inline script in the root layout has added .js, so no-JS visitors see everything. */
+.js [data-reveal='hidden'] {
   opacity: 0;
   transform: var(--reveal-from);
 }
@@ -155,13 +156,35 @@
     transform var(--reveal-duration, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
 }
 
+/* Above-the-fold: visible in the server HTML, animates from partly visible. */
+[data-reveal='eager'] {
+  animation: reveal-eager var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s) backwards;
+}
+
+@keyframes reveal-eager {
+  from {
+    opacity: 0.4;
+    transform: var(--reveal-from);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal='hidden'] {
+  .js [data-reveal='hidden'] {
     transform: none;
   }
 
   [data-reveal='in'] {
     transition-property: opacity;
+  }
+
+  [data-reveal='eager'] {
+    animation-name: reveal-eager-fade;
+  }
+
+  @keyframes reveal-eager-fade {
+    from {
+      opacity: 0.4;
+    }
   }
 }
 
