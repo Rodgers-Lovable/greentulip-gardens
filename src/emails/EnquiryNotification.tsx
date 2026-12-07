@@ -86,5 +86,3 @@ export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
     </EmailLayout>
   );
 }
-
-export default EnquiryNotification;

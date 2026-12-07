@@ -1,5 +1,5 @@
 // Umami Analytics Configuration
-export const umamiConfig = {
+const umamiConfig = {
   scriptSrc: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_SRC || '',
   websiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || '',
 
@@ -40,7 +40,7 @@ export const umamiConfig = {
   }
 } as const
 
-export interface UmamiEventProperties {
+interface UmamiEventProperties {
   [key: string]: string | number | boolean
 }
 

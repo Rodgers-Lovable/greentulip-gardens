@@ -114,5 +114,3 @@ export function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
     </EmailLayout>
   );
 }
-
-export default EnquiryConfirmation;

@@ -34,7 +34,7 @@ export const fonts = {
   body: "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif",
 };
 
-export const siteUrl = company.contact.website;
+const siteUrl = company.contact.website;
 
 const playfairUrl =
   "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKd3vXDXbtPK-F2qC0s.woff2";
