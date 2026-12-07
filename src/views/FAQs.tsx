@@ -34,11 +34,11 @@ const faqCategories = [
     questions: [
       {
         question: 'What is the maximum capacity of the venue?',
-        answer: 'Our venue can accommodate up to 500 guests for outdoor events. For indoor spaces and specific setups, capacity may vary. Contact us for details based on your event type.',
+        answer: 'Our venue can accommodate up to 500 guests for outdoor events. We also have an indoor hall for conferences and meetings. Contact us to talk through your event type and numbers.',
       },
       {
-        question: 'Can I bring my own vendors (caterers, decorators, etc.)?',
-        answer: 'Yes, you are welcome to bring your own vendors. We also have a list of preferred vendors we can recommend if needed.',
+        question: 'Can I bring my own vendors (caterers, decorators, DJs, etc.)?',
+        answer: 'Yes. Outside caterers, decorators and DJs or other entertainment are all allowed. We also have a list of preferred vendors we can recommend if needed.',
       },
       {
         question: 'Is there parking available at the venue?',
@@ -55,7 +55,11 @@ const faqCategories = [
       },
       {
         question: 'Are restroom facilities available?',
-        answer: 'Yes, we have clean, well-maintained restroom facilities on-site. For large events, additional portable facilities can be arranged.',
+        answer: 'Yes. Clean water and toilets are available for big events.',
+      },
+      {
+        question: 'What happens if it rains?',
+        answer: 'You can hire tents for outdoor events, and we have an indoor space as well.',
       },
       {
         question: 'Is the venue wheelchair accessible?',
@@ -72,7 +76,15 @@ const faqCategories = [
       },
       {
         question: 'Are pets allowed at the venue?',
-        answer: 'Pets are generally not allowed to ensure the comfort of all guests. Service animals are welcome with advance notice.',
+        answer: 'Yes, pets are allowed.',
+      },
+      {
+        question: 'Can we bring our own alcohol?',
+        answer: 'Yes. Alcohol is allowed, and guests may bring their own.',
+      },
+      {
+        question: 'Is smoking allowed?',
+        answer: 'We have a designated smoking area.',
       },
       {
         question: 'Is there a noise restriction policy?',

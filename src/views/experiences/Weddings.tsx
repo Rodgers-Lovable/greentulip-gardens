@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     question: 'Can I bring my own caterer and decorator?',
-    answer: 'Yes, you are welcome to bring your own vendors. We also have a list of trusted partners we can recommend if you need suggestions.',
+    answer: 'Yes. Outside caterers, decorators and DJs or entertainment are all allowed. We also have a list of trusted partners we can recommend if you need suggestions.',
   },
   {
     question: 'What is the maximum capacity for a wedding?',
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: 'Do you have backup plans for rain?',
-    answer: 'Yes, we have covered areas and tents available as backup for outdoor ceremonies. We work with you to ensure your day goes smoothly regardless of weather.',
+    answer: 'Yes. Tents are available on hire for outdoor ceremonies, and we have an indoor space as well.',
   },
   {
     question: 'Can we visit the venue before booking?',

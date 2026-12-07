@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     question: 'Is there conference equipment available?',
-    answer: 'Yes, we can provide basic AV equipment including projectors and sound systems. For specialized requirements, please let us know in advance.',
+    answer: 'We have an indoor hall for conferences and meetings. We can provide basic AV equipment including projectors and sound systems. For specialized requirements, please let us know in advance.',
   },
   {
     question: 'Can you arrange catering for our team?',
