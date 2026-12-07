@@ -9,30 +9,13 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { bookHref, type EventTypeSlug } from "@/lib/event-types";
 
-import heroImage from "@/assets/images/ceremony-tent-hedge.jpg";
-import weddingsCardImage from "@/assets/images/ceremony-tent-palms.jpg";
-import picnicsCardImage from "@/assets/images/refreshment-bar.jpg";
-import accommodationCardImage from "@/assets/images/cottages-front-lawn.jpg";
-import teamBuildingCardImage from "@/assets/images/handshake.jpg";
-import photoshootsCardImage from "@/assets/images/tulip.jpg";
+import { ArchImage } from "@/components/media/ArchImage";
+import { ExperienceCard } from "@/components/media/ExperienceCard";
+import { KeylineImage } from "@/components/media/KeylineImage";
+import { PageHeader } from "@/components/media/PageHeader";
+import { SwipeStrip } from "@/components/media/SwipeStrip";
+import { experienceImages } from "@/data/experienceImages";
 import experiencesData from "@/data/experiences.json";
-import Image, { type StaticImageData } from 'next/image';
-
-const cardImages: Record<string, StaticImageData> = {
-  "/experiences/weddings": weddingsCardImage,
-  "/experiences/picnics": picnicsCardImage,
-  "/experiences/accommodation": accommodationCardImage,
-  "/experiences/team-building": teamBuildingCardImage,
-  "/experiences/photoshoots": photoshootsCardImage,
-};
-
-const cardImageAlts: Record<string, string> = {
-  "/experiences/weddings": "Ceremony chairs under the palm trees",
-  "/experiences/picnics": "Refreshment bar with juice and fruit cups on a red carpet",
-  "/experiences/accommodation": "Row of cottages with a stepping-stone lawn",
-  "/experiences/team-building": "Two people shaking hands",
-  "/experiences/photoshoots": "Pink flower in a garden bed",
-};
 
 export default function Experiences() {
   const { experiences } = experiencesData;
@@ -40,29 +23,25 @@ export default function Experiences() {
   return (
     <>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              What We Offer
-            </p>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Our Experiences
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Weddings, day outs, cottage stays, corporate events and shoots,
-              all in one garden in Nkubu.
-            </p>
-          </motion.div>
+      <PageHeader
+        eyebrow="What We Offer"
+        title="Our Experiences"
+        text="Weddings, day outs, cottage stays, corporate events and shoots, all in one garden in Nkubu."
+      />
+
+      {/* Experience cards */}
+      <section className="bg-cream px-5 pb-12 pt-4 md:px-8 md:pb-16">
+        <div className="container mx-auto px-0">
+          <SwipeStrip label="Experiences" gridClassName="md:grid-cols-3 lg:grid-cols-5">
+            {experiences.map((experience) => (
+              <ExperienceCard
+                key={experience.title}
+                href={experience.href}
+                title={experience.title}
+                blurb={experience.blurb}
+              />
+            ))}
+          </SwipeStrip>
         </div>
       </section>
 
@@ -70,7 +49,9 @@ export default function Experiences() {
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
           <div className="space-y-16">
-            {experiences.map((experience, index) => (
+            {experiences.map((experience, index) => {
+              const image = experienceImages[experience.href];
+              return (
               <motion.div
                 key={experience.title}
                 initial={{ opacity: 0, y: 30 }}
@@ -82,14 +63,9 @@ export default function Experiences() {
                 }`}
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center">
-                      {/* {<experience.icon className="h-6 w-6 text-forest" />} */}
-                    </div>
-                    <span className="text-gold-text text-sm font-medium">
-                      {experience.capacity}
-                    </span>
-                  </div>
+                  <span className="block text-gold-text text-sm font-medium mb-3">
+                    {experience.capacity}
+                  </span>
                   <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">
                     {experience.title}
                   </h2>
@@ -107,7 +83,7 @@ export default function Experiences() {
                       </li>
                     ))}
                   </ul>
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
                     <Button variant="gold" asChild>
                       <Link href={experience.href}>
                         Learn More
@@ -121,18 +97,28 @@ export default function Experiences() {
                     </Button>
                   </div>
                 </div>
-                <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <div className="bg-secondary rounded-2xl aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={cardImages[experience.href] ?? heroImage}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      alt={cardImageAlts[experience.href] ?? experience.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                <div className={index % 2 === 1 ? "lg:order-1" : ""}>
+                  {image &&
+                    (index % 2 === 0 ? (
+                      <ArchImage
+                        src={image.src}
+                        alt={image.alt}
+                        sizes="(min-width: 1024px) 400px, 100vw"
+                        keyline
+                        className="mx-auto w-full max-w-sm"
+                        aspectClassName="aspect-[4/5]"
+                      />
+                    ) : (
+                      <KeylineImage
+                        src={image.src}
+                        alt={image.alt}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                      />
+                    ))}
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

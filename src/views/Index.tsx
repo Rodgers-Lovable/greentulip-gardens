@@ -2,29 +2,23 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { LuArrowRight, LuHeart, LuUsers, LuCamera, LuBuilding, LuTreePine } from 'react-icons/lu';
 import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { ArchHero } from "@/components/media/ArchHero";
+import { ExperienceCard } from "@/components/media/ExperienceCard";
+import { FullBleedBand } from "@/components/media/FullBleedBand";
+import { PhotoCollage } from "@/components/media/PhotoCollage";
+import { SwipeStrip } from "@/components/media/SwipeStrip";
 import { bookHref } from "@/lib/event-types";
-import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
-import hero1Image from "@/assets/images/cottages-front-lawn.jpg";
+import heroImage from "@/assets/images/ceremony-tent-hedge.jpg";
+import bandImage from "@/assets/images/driveway-terraced-garden.jpg";
+import collageLarge from "@/assets/images/grounds2.jpeg";
+import collageWide from "@/assets/images/river.jpg";
+import collageDetail from "@/assets/images/tulip.jpg";
 import companyData from "@/data/company.json";
 import experiencesData from "@/data/experiences.json";
-import type { IconType } from "react-icons";
-import Image from 'next/image';
 
-const experienceIcons: Record<string, IconType> = {
-  heart: LuHeart,
-  tree: LuTreePine,
-  building: LuBuilding,
-  users: LuUsers,
-  camera: LuCamera,
-};
-
-const experiences = experiencesData.experiences.map((experience) => ({
-  ...experience,
-  icon: experienceIcons[experience.icon] ?? LuTreePine,
-}));
+const { experiences } = experiencesData;
 
 const testimonials = [
   {
@@ -52,74 +46,35 @@ export default function Index() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/50 via-forest-dark/60 to-forest-dark/80" />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto"
-          >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Garden Venue in Meru, Kenya
-            </p>
-            <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-semibold text-cream mb-6 leading-tight">
-              A Riverside Garden
-              <span className="block italic text-gold-light">Venue in Meru</span>
-            </h1>
-            <p className="text-cream/90 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              GreenTulip Gardens is in Nkubu, Meru County. Lawns, hedged
-              gardens and mature trees beside a river, for weddings, picnics,
-              meetings and overnight stays.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" asChild>
-                <Link href={bookHref()}>Check Availability</Link>
-              </Button>
-              <Button variant="hero-outline" size="xl" asChild>
-                <Link href="/experiences">
-                  Explore Experiences
-                  <LuArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-6 h-10 border-2 border-cream/50 rounded-full flex justify-center">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1.5 h-3 bg-gold rounded-full mt-2"
-            />
-          </div>
-        </motion.div>
-      </section>
+      <ArchHero
+        eyebrow="Garden Venue in Meru, Kenya"
+        title="A Riverside Garden Venue in Meru"
+        text="GreenTulip Gardens is in Nkubu, Meru County. Lawns, hedged gardens and mature trees beside a river, for weddings, picnics, meetings and overnight stays."
+        image={heroImage}
+        imageAlt="Ceremony tent set up beside a clipped hedge"
+        actions={
+          <>
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref()}>Check Availability</Link>
+            </Button>
+            <WhatsAppCta variant="forest-outline" />
+          </>
+        }
+      />
 
       {/* Introduction Section */}
-      <section className="section-padding bg-cream">
-        <div className="container mx-auto">
+      <section className="bg-cream px-5 pb-16 pt-4 md:px-8 md:pb-24 lg:px-16 lg:pb-32">
+        <div className="container mx-auto grid items-center gap-12 px-0 lg:grid-cols-2 lg:gap-20">
+          <PhotoCollage
+            large={{ src: collageLarge, alt: "Lawn path between clipped hedges" }}
+            wide={{ src: collageWide, alt: "The river running past the property" }}
+            detail={{ src: collageDetail, alt: "A pink garden flower" }}
+          />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto text-center"
           >
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest mb-6">
               Welcome to GreenTulip Gardens
@@ -134,63 +89,57 @@ export default function Index() {
         </div>
       </section>
 
+      <FullBleedBand
+        src={bandImage}
+        alt="Driveway beside the terraced garden"
+        eyebrow="Nkubu, Meru County"
+        line="Over 5 acres of lawns, hedges and trees, with a river along the edge."
+      />
+
       {/* Experiences Section */}
-      <section className="section-padding bg-secondary">
-        <div className="container mx-auto">
+      <section className="bg-secondary py-16 md:py-24 lg:py-32">
+        <div className="container mx-auto px-5 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between"
           >
-            <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
-              What We Offer
-            </p>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
-              What You Can Do Here
-            </h2>
+            <div>
+              <p className="text-gold-text font-semibold tracking-[0.18em] uppercase text-xs md:text-sm mb-3">
+                What We Offer
+              </p>
+              <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest">
+                What You Can Do Here
+              </h2>
+            </div>
+            <Link
+              href="/experiences"
+              className="font-semibold text-sm text-gold-text hover:text-forest transition-colors"
+            >
+              All experiences
+            </Link>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {experiences.map((experience, index) => (
-              <motion.div
+          <SwipeStrip
+            label="Experiences"
+            gridClassName="md:grid-cols-3 lg:grid-cols-5"
+          >
+            {experiences.map((experience) => (
+              <ExperienceCard
                 key={experience.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Link
-                  href={experience.href}
-                  className="group block bg-cream rounded-2xl p-8 shadow-soft hover:shadow-large transition-all duration-300 h-full"
-                >
-                  <div className="w-14 h-14 bg-forest/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
-                    <experience.icon className="h-7 w-7 text-forest group-hover:text-gold transition-colors" />
-                  </div>
-                  <h3 className="font-heading text-xl font-semibold text-forest mb-3">
-                    {experience.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4">
-                    {experience.blurb}
-                  </p>
-                  <span className="inline-flex items-center text-gold-text font-medium text-sm group-hover:gap-2 transition-all">
-                    Learn More
-                    <LuArrowRight className="h-4 w-4 ml-1" />
-                  </span>
-                </Link>
-              </motion.div>
+                href={experience.href}
+                title={experience.title}
+                blurb={experience.blurb}
+              />
             ))}
-          </div>
+          </SwipeStrip>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image src={hero1Image} alt="" fill sizes="100vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-forest-dark/85" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center">
+      <section className="bg-forest py-24 md:py-32">
+        <div className="container mx-auto px-5 md:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
