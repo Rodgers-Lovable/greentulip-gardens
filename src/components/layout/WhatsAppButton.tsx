@@ -5,10 +5,8 @@ import WhatsappLogo from "@/assets/whatsapp.webp";
 
 export function WhatsAppButton() {
   const { company } = companyData;
-  const phoneNumber = company.contact.phone;
-  const message = encodeURIComponent(
-    "Hello! I would like to enquire about GreenTulip Gardens.",
-  );
+  const phoneNumber = company.contact.phone.replace(/\D/g, "");
+  const message = "Hello! I would like to enquire about GreenTulip Gardens.";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
