@@ -55,6 +55,7 @@
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "EventVenue",
+        "@id": "https://greentulip.co.ke/#venue",
         "name": "GreenTulip Gardens",
         "description": "Garden events and wedding venue in Nkubu, Meru County, Kenya",
         "address": {

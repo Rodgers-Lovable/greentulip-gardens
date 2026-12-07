@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Accommodation from '@/views/experiences/Accommodation'
+import { lodgingJsonLd, serializeJsonLd } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'Accommodation',
@@ -9,5 +10,13 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <Accommodation />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(lodgingJsonLd) }}
+      />
+      <Accommodation />
+    </>
+  )
 }

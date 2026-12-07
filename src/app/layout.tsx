@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Playfair_Display, Inter, Caveat } from 'next/font/google'
 import Script from 'next/script'
 import { Providers } from '@/components/Providers'
+import { serializeJsonLd } from '@/lib/structured-data'
 import { Layout } from '@/components/layout/Layout'
 import companyData from '@/data/company.json'
 import './globals.css'
@@ -70,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(company.seo.jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(company.seo.jsonLd) }}
         />
       </head>
       <body>
