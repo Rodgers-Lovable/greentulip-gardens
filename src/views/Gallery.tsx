@@ -1,5 +1,6 @@
 'use client'
 
+import { PageHeader } from "@/components/media/PageHeader";
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -217,30 +218,11 @@ export default function Gallery() {
   return (
     <>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[50vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Photos
-            </p>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Our Gallery
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Ceremonies, cottages, lawns and gardens at GreenTulip Gardens
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Photos"
+        title="Our Gallery"
+        text="Ceremonies, cottages, lawns and gardens at GreenTulip Gardens"
+      />
 
       {/* Gallery Section */}
       <section className="section-padding px-3 sm:px-4 bg-cream">

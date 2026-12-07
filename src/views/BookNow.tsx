@@ -1,5 +1,6 @@
 'use client'
 
+import { PageHeader } from "@/components/media/PageHeader";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { addDays, format, parseISO } from "date-fns";
@@ -20,12 +21,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import heroImage from "@/assets/images/cottages-front-lawn.jpg";
 import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
 import { whatsappUrl } from "@/lib/whatsapp";
-import Image from 'next/image';
 
 const budgetRanges = [
   "Below KSh 10,000",
@@ -169,30 +168,11 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
   return (
     <>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[50vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Start Planning
-            </p>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Book With Us
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Fill in the form below and we'll reply within 24 hours.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Start Planning"
+        title="Book With Us"
+        text="Fill in the form below and we'll reply within 24 hours."
+      />
 
       {/* Booking Form Section */}
       <section className="section-padding px-3 sm:px-4 bg-cream">
