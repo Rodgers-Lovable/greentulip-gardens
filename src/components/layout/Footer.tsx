@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
+import companyLogo from "@/assets/logo.png";
 import companyData from "@/data/company.json";
 
 const quickLinks = [
@@ -37,9 +39,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <div>
-              <h3 className="font-heading text-2xl font-semibold">{company.name}</h3>
-              <p className="text-cream/70 mt-1">{company.address.full}</p>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="size-14 shrink-0 overflow-hidden rounded-full bg-cream"
+              >
+                <Image src={companyLogo} alt="" className="size-full scale-[2]" />
+              </Link>
+              <div>
+                <h3 className="font-heading text-2xl font-semibold">
+                  <Link href="/">{company.name}</Link>
+                </h3>
+                <p className="text-cream/70 mt-1">{company.address.full}</p>
+              </div>
             </div>
             <p className="text-cream/80 text-sm leading-relaxed">
               A premier nature-based event venue nestled in the heart of Meru
