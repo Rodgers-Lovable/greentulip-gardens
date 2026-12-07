@@ -20,7 +20,6 @@ import grounds1Image from "@/assets/images/grounds1.jpeg";
 import grounds2Image from "@/assets/images/grounds2.jpeg";
 import tulipImage from "@/assets/images/tulip.jpg";
 import riverImage from "@/assets/images/river.jpg";
-import handshakeImage from "@/assets/images/handshake.jpg";
 import loungeImage from "@/assets/images/lounge.jpeg";
 import image3 from "@/assets/images/image_3.jpg";
 import image4 from "@/assets/images/image_4.jpg";
@@ -50,7 +49,6 @@ const galleryItems = [
   { id: 10, category: 'Accommodation', title: 'Cottage Interior', image: roomSafariImage, alt: 'Bedroom with a double bed and safari painting' },
   { id: 11, category: 'Accommodation', title: 'Cottage Front', image: accommodation2Image, alt: 'Cottage entrance behind a carved stone wall' },
   { id: 12, category: 'Accommodation', title: 'Cottage Bedroom', image: room1Image, alt: 'Guest bedroom with a safari painting' },
-  { id: 13, category: 'Team Building', title: 'Corporate Retreat', image: handshakeImage, alt: 'Two people shaking hands' },
   { id: 14, category: 'Team Building', title: 'Outdoor Workshop', image: image4, alt: 'Cycad and trimmed hedges in the garden' },
   { id: 15, category: 'Team Building', title: 'Dining Lounge', image: loungeImage, alt: 'Dining lounge with stone walls and wooden chairs' },
   { id: 16, category: 'Nature & Grounds', title: 'Flower Gardens', image: tulipImage, alt: 'Tulip gardens in bloom' },
