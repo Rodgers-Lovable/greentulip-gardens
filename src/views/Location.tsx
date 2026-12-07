@@ -111,13 +111,10 @@ export default function Location() {
                   <div>
                     <p className="text-forest font-medium">Operating Hours</p>
                     <p className="text-muted-foreground text-sm">
-                      Weekdays: 7:00 AM - 10:00 PM
+                      Open daily, 7:00 AM - 10:00 PM
                     </p>
                     <p className="text-muted-foreground text-sm">
-                      Weekend: 7:00 AM - 10:00 PM
-                    </p>
-                    <p className="text-muted-foreground text-sm">
-                      Holidays: 7:00 AM - 10:00 PM
+                      Events: By appointment
                     </p>
                   </div>
                 </div>

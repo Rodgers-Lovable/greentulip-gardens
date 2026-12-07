@@ -137,12 +137,7 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <LuClock className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <span className="text-cream/80 text-sm">
-                  Weekday: 7:00 AM - 10:00 PM
-                  <br />
-                  Weekend: 7:00 AM - 10:00 PM
-                  <br />
-                  Holiday: 7:00 AM - 10:00 PM
-                  <br />
+                  Open daily, 7:00 AM - 10:00 PM
                   <br />
                   Events: By Appointment
                 </span>

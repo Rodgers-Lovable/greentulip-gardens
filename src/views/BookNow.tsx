@@ -553,19 +553,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
                 </div>
                 <ul className="space-y-3 text-sm">
                   <li className="flex justify-between">
-                    <span className="text-muted-foreground">Weekdays</span>
-                    <span className="text-forest font-medium">
-                      7:00 AM - 10:00 PM
-                    </span>
-                  </li>
-                  <li className="flex justify-between">
-                    <span className="text-muted-foreground">Weekends</span>
-                    <span className="text-forest font-medium">
-                      7:00 AM - 10:00 PM
-                    </span>
-                  </li>
-                  <li className="flex justify-between">
-                    <span className="text-muted-foreground">Holidays</span>
+                    <span className="text-muted-foreground">Daily</span>
                     <span className="text-forest font-medium">
                       7:00 AM - 10:00 PM
                     </span>
