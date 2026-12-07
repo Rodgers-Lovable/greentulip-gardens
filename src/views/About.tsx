@@ -3,13 +3,20 @@
 import { motion } from 'framer-motion';
 import { LuLeaf, LuBird, LuAward, LuHeart, LuUsers, LuMapPin, LuTrees, LuSun, LuSparkles, LuCamera, LuPartyPopper, LuHouse, LuUsersRound } from 'react-icons/lu';
 
+import { ArchHero } from '@/components/media/ArchHero';
+import { ArchImage } from '@/components/media/ArchImage';
+import { FullBleedBand } from '@/components/media/FullBleedBand';
+import { KeylineImage } from '@/components/media/KeylineImage';
+import { PhotoCollage } from '@/components/media/PhotoCollage';
 import heroImage from '@/assets/images/image_1.jpg';
-import hero1Image from '@/assets/images/cottage-garden-wall.jpg';
+import collageLarge from '@/assets/images/cottage-garden-wall.jpg';
+import collageWide from '@/assets/images/accomodation1.jpeg';
+import collageDetail from '@/assets/images/image_4.jpg';
 import groundsImage from '@/assets/images/driveway-terraced-garden.jpg';
 import grounds1Image from '@/assets/images/grounds1.jpeg';
 import grounds2Image from '@/assets/images/grounds2.jpeg';
+import locationImage from '@/assets/images/image_3.jpg';
 import riverImage from '@/assets/images/river.jpg';
-import Image from 'next/image';
 import type { IconType } from 'react-icons';
 import experiencesData from '@/data/experiences.json';
 
@@ -135,30 +142,13 @@ export default function About() {
   return (
     <>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Our Story
-            </p>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              About GreenTulip Gardens
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              A family-owned riverside garden venue in Nkubu, Meru County
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <ArchHero
+        eyebrow="Our Story"
+        title="About GreenTulip Gardens"
+        text="A family-owned riverside garden venue in Nkubu, Meru County"
+        image={heroImage}
+        imageAlt="Formal garden with flower beds, trimmed hedges and tall trees"
+      />
 
       {/* Story Section */}
       <section className="section-padding bg-cream">
@@ -190,22 +180,21 @@ export default function About() {
                 </p>
               </div>
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-forest/10 rounded-2xl aspect-[4/3] overflow-hidden"
-            >
-              <Image
-                src={hero1Image}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                alt="Cottage behind a carved stone garden wall"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
+            <PhotoCollage
+              large={{ src: collageLarge, alt: 'Cottage behind a carved stone garden wall' }}
+              wide={{ src: collageWide, alt: 'Cottage front with a stepping-stone lawn' }}
+              detail={{ src: collageDetail, alt: 'Cycad and pink flowers in front of terraced hedges' }}
+            />
           </div>
         </div>
       </section>
+
+      <FullBleedBand
+        src={riverImage}
+        alt="Rocky stream running through the woods"
+        eyebrow="Nkubu, Meru County"
+        line="A river runs along the edge of the property."
+      />
 
       {/* Our Grounds Section */}
       <section className="section-padding bg-secondary">
@@ -229,33 +218,29 @@ export default function About() {
           </motion.div>
 
           {/* Grounds Image Gallery */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden aspect-[4/3]"
-            >
-              <Image src={groundsImage} sizes="(min-width: 768px) 33vw, 100vw" alt="Driveway and terraced formal garden" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="rounded-2xl overflow-hidden aspect-[4/3]"
-            >
-              <Image src={grounds1Image} sizes="(min-width: 768px) 33vw, 100vw" alt="Garden lawns and pathways" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="rounded-2xl overflow-hidden aspect-[4/3]"
-            >
-              <Image src={grounds2Image} sizes="(min-width: 768px) 33vw, 100vw" alt="Curved lawn path between trimmed hedges" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-            </motion.div>
+          <div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-12 mb-16 max-w-4xl mx-auto">
+            {[
+              { src: groundsImage, alt: 'Driveway and terraced formal garden' },
+              { src: grounds1Image, alt: 'Garden lawns and pathways' },
+              { src: grounds2Image, alt: 'Curved lawn path between trimmed hedges' },
+            ].map((image, index) => (
+              <motion.div
+                key={image.alt}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className={index === 1 ? 'md:mt-10' : undefined}
+              >
+                <ArchImage
+                  src={image.src}
+                  alt={image.alt}
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 30vw, 100vw"
+                  aspectClassName="aspect-[4/5]"
+                  className="mx-auto max-w-xs md:max-w-none"
+                />
+              </motion.div>
+            ))}
           </div>
 
           {/* Grounds Features */}
@@ -294,14 +279,11 @@ export default function About() {
               viewport={{ once: true }}
               className="order-2 lg:order-1"
             >
-              <div className="rounded-2xl overflow-hidden aspect-video">
-                <Image
-                  src={riverImage}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  alt="Rocky stream running through the woods" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <KeylineImage
+                src={locationImage}
+                alt="Hedge-lined garden with banana trees"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
