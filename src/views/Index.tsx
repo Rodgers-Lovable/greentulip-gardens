@@ -307,7 +307,7 @@ export default function Index() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+              <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
                 Find Us
               </p>
               <h2 className="font-heading text-3xl md:text-4xl text-cream mb-6">

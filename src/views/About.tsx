@@ -371,7 +371,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
               What We Offer
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream mb-4">
@@ -394,7 +394,7 @@ export default function About() {
                 className="bg-cream/10 backdrop-blur-sm rounded-2xl p-6 border border-cream/20 hover:bg-cream/15 transition-colors"
               >
                 <div className="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
-                  <exp.icon className="h-6 w-6 text-gold" />
+                  <exp.icon className="h-6 w-6 text-gold-on-dark" />
                 </div>
                 <h3 className="font-heading text-xl font-semibold text-cream mb-2">
                   {exp.title}
@@ -525,7 +525,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
               The GreenTulip Difference
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream">
@@ -540,7 +540,7 @@ export default function About() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="text-gold text-5xl font-heading font-bold mb-4">5+</div>
+              <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">5+</div>
               <h3 className="font-heading text-xl mb-2">Acres of Gardens</h3>
               <p className="text-cream/70 text-sm">Sprawling grounds with diverse landscapes for any event style</p>
             </motion.div>
@@ -551,7 +551,7 @@ export default function About() {
               transition={{ delay: 0.1 }}
               className="text-center"
             >
-              <div className="text-gold text-5xl font-heading font-bold mb-4">500+</div>
+              <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">500+</div>
               <h3 className="font-heading text-xl mb-2">Events Hosted</h3>
               <p className="text-cream/70 text-sm">A track record of successful celebrations and happy guests</p>
             </motion.div>
@@ -562,7 +562,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="text-center"
             >
-              <div className="text-gold text-5xl font-heading font-bold mb-4">100%</div>
+              <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">100%</div>
               <h3 className="font-heading text-xl mb-2">Dedication</h3>
               <p className="text-cream/70 text-sm">Complete commitment to making your event perfect</p>
             </motion.div>

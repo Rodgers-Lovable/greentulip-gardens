@@ -72,7 +72,7 @@ export function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-cream/80 hover:text-gold transition-colors text-sm">
+                  <Link href={link.href} className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>
@@ -86,7 +86,7 @@ export function Footer() {
             <ul className="space-y-3">
               {experiences.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-cream/80 hover:text-gold transition-colors text-sm">
+                  <Link href={link.href} className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>
@@ -99,7 +99,7 @@ export function Footer() {
             <h4 className="font-heading text-lg font-semibold mb-6">Contact Us</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-gold shrink-0 mt-0.5" />
+                <MapPin className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <span className="text-cream/80 text-sm">
                   {company.name}
                   <br />
@@ -109,17 +109,17 @@ export function Footer() {
                 </span>
               </li>
               <li className="flex items-end">
-                <Phone className="h-5 w-5 text-gold shrink-0 mr-2" />
+                <Phone className="h-5 w-5 text-gold-on-dark shrink-0 mr-2" />
                 <a
                   href={`tel:${company.contact.phone}`}
-                  className="flex items-center gap-3 text-cream/80 hover:text-gold transition-colors text-sm"
+                  className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
                   {company.contact.phone}
                 </a>
                 <p className="mx-1 text-xs">{"or"}</p>
                 <a
                   href={`tel:${company.contact.phone1}`}
-                  className="flex items-center gap-3 text-cream/80 hover:text-gold transition-colors text-sm"
+                  className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
                   {company.contact.phone1}
                 </a>
@@ -127,14 +127,14 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${company.contact.email}`}
-                  className="flex items-center gap-3 text-cream/80 hover:text-gold transition-colors text-sm"
+                  className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
-                  <Mail className="h-5 w-5 text-gold shrink-0" />
+                  <Mail className="h-5 w-5 text-gold-on-dark shrink-0" />
                   {company.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-gold shrink-0 mt-0.5" />
+                <Clock className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <span className="text-cream/80 text-sm">
                   Weekday: 7:00 AM - 10:00 PM
                   <br />
@@ -174,7 +174,7 @@ export function Footer() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-cream/70 hover:text-gold transition-colors text-sm"
+                  className="text-cream/70 hover:text-gold-on-dark transition-colors text-sm"
                 >
                   {link.name}
                 </Link>

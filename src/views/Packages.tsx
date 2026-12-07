@@ -155,7 +155,7 @@ export default function Packages() {
                   {pkg.ideal}
                 </p>
                 <p className={`font-semibold mb-6 ${
-                  pkg.featured ? 'text-gold' : 'text-gold-text'
+                  pkg.featured ? 'text-gold-on-dark' : 'text-gold-text'
                 }`}>
                   {pkg.capacity}
                 </p>
@@ -163,7 +163,7 @@ export default function Packages() {
                   {pkg.includes.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <Check className={`h-5 w-5 shrink-0 mt-0.5 ${
-                        pkg.featured ? 'text-gold' : 'text-forest'
+                        pkg.featured ? 'text-gold-on-dark' : 'text-forest'
                       }`} />
                       <span className={`text-sm ${
                         pkg.featured ? 'text-cream/90' : 'text-foreground'

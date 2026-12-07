@@ -49,6 +49,8 @@
     --gold-light: 40 75% 60%;
     /* Darker gold for text on light backgrounds (5.4:1 on cream) */
     --gold-text: 38 85% 30%;
+    /* Lighter gold for text on forest green (4.7:1) */
+    --gold-on-dark: 40 75% 62%;
     --sage: 120 20% 75%;
     --sage-dark: 120 15% 55%;
 
@@ -111,6 +113,7 @@
     --gold: 38 70% 55%;
     --gold-light: 40 75% 65%;
     --gold-text: 38 70% 60%;
+    --gold-on-dark: 38 85% 18%;
     --sage: 120 15% 40%;
     --sage-dark: 120 10% 30%;
   }

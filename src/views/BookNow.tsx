@@ -502,7 +502,7 @@ export default function BookNow() {
                       <p className="text-cream/70 text-sm">Call Us</p>
                       <a
                         href={`tel:${company.contact.phone}`}
-                        className="hover:text-gold transition-colors"
+                        className="hover:text-gold-on-dark transition-colors"
                         onClick={() => umami.trackContactInteraction('phone')}
                       >
                         <p className="font-medium">{company.contact.phone}</p>
@@ -514,7 +514,7 @@ export default function BookNow() {
                       href={`https://wa.me/${company.contact.phone.replace(/\D/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 hover:text-gold transition-colors"
+                      className="flex items-center gap-4 hover:text-gold-on-dark transition-colors"
                       onClick={() => umami.trackContactInteraction('whatsapp')}
                     >
                       <div className="w-10 h-10 bg-cream/10 rounded-full flex items-center justify-center">
@@ -529,7 +529,7 @@ export default function BookNow() {
                   <li>
                     <a
                       href={`mailto:${company.contact.email}`}
-                      className="flex items-center gap-4 hover:text-gold transition-colors"
+                      className="flex items-center gap-4 hover:text-gold-on-dark transition-colors"
                       onClick={() => umami.trackContactInteraction('email')}
                     >
                       <div className="w-10 h-10 bg-cream/10 rounded-full flex items-center justify-center">
