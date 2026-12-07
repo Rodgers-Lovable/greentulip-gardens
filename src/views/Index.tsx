@@ -157,8 +157,8 @@ export default function Index() {
               Welcome to GreenTulip Gardens
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Set against the majestic backdrop of Mount Kenya, our gardens
-              offer a serene escape where nature's beauty enhances every
+              Set among lawns, trees and a quiet river, our gardens
+              offer a serene escape where nature enhances every
               celebration. Whether you're planning an intimate gathering or a
               grand celebration, our team is dedicated to making your vision a
               reality.

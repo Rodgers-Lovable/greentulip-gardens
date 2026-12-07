@@ -29,7 +29,7 @@ const directions = [
     distance: "50 km",
     time: "1 hour",
     description:
-      "Drive east on the Nanyuki-Meru Road through the scenic Mount Kenya region to Nkubu.",
+      "Drive east on the Nanyuki-Meru Road through the Mount Kenya region to Nkubu.",
   },
 ];
 

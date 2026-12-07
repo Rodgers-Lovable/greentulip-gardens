@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion';
-import { Leaf, Award, Heart, Users, MapPin, Trees, Sun, Mountain, Sparkles, Camera, PartyPopper, Home, UsersRound } from 'lucide-react';
+import { Leaf, Bird, Award, Heart, Users, MapPin, Trees, Sun, Sparkles, Camera, PartyPopper, Home, UsersRound } from 'lucide-react';
 
 import heroImage from '@/assets/images/image_1.jpg';
 import hero1Image from '@/assets/images/cottage-garden-wall.jpg';
@@ -46,9 +46,9 @@ const groundsFeatures = [
     description: 'Expansive open spaces bathed in natural sunlight, ideal for large gatherings, outdoor ceremonies, and picnic setups.',
   },
   {
-    icon: Mountain,
-    title: 'Scenic Views',
-    description: 'Breathtaking views of Mount Kenya and the surrounding Meru highlands create a stunning natural backdrop for your special moments.',
+    icon: Bird,
+    title: 'Birdsong and Shade',
+    description: 'Mature trees fill the grounds with shade and birdsong, so the gardens stay calm and green through the day.',
   },
   {
     icon: MapPin,
@@ -342,9 +342,9 @@ export default function About() {
                   vibrant throughout the year.
                 </p>
                 <p>
-                  With clear views of Mount Kenya on fine days and the gentle sounds of 
-                  our riverside setting, GreenTulip Gardens offers a truly unique atmosphere 
-                  that cannot be replicated anywhere else in the region.
+                  With birdsong in the trees and the gentle sound of the river, 
+                  GreenTulip Gardens has a quiet, green atmosphere that is hard to 
+                  find elsewhere in the region.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
@@ -353,8 +353,8 @@ export default function About() {
                   <span className="text-sm font-medium">Nkubu, Meru County</span>
                 </div>
                 <div className="flex items-center gap-2 text-forest">
-                  <Mountain className="h-5 w-5 text-gold-text" />
-                  <span className="text-sm font-medium">Mt. Kenya Views</span>
+                  <Trees className="h-5 w-5 text-gold-text" />
+                  <span className="text-sm font-medium">Riverside Gardens</span>
                 </div>
               </div>
             </motion.div>
