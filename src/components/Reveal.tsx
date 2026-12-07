@@ -21,6 +21,7 @@ interface RevealProps {
   duration?: number
   /** For above-the-fold content: starts visible, animates with CSS, needs no JS. */
   eager?: boolean
+  id?: string
   className?: string
   children?: React.ReactNode
 }
@@ -56,6 +57,7 @@ export function Reveal({
   delay = 0,
   duration,
   eager = false,
+  id,
   className,
   children,
 }: RevealProps) {
@@ -82,6 +84,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref as React.Ref<never>}
+      id={id}
       data-reveal={eager ? 'eager' : 'hidden'}
       className={className}
       style={style}

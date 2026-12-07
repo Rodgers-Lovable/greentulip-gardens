@@ -7,7 +7,8 @@ const ScrollToTop = () => {
   const pathname = usePathname()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // Leave hash links (/packages#grand-event) to the browser.
+    if (!window.location.hash) window.scrollTo(0, 0)
   }, [pathname])
 
   return null

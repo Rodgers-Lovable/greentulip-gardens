@@ -4,82 +4,9 @@ import { Reveal } from '@/components/Reveal'
 import { LuCheck } from 'react-icons/lu';
 
 import { Button } from '@/components/ui/button';
-import { bookHref, type EventTypeSlug } from '@/lib/event-types';
+import { bookHref } from '@/lib/event-types';
+import { packages } from '@/data/packages';
 
-
-const packages = [
-  {
-    name: 'Garden Day Out',
-    ideal: 'For families, friends and casual gatherings',
-    capacity: '2-50 guests',
-    includes: [
-      'Full day access to gardens',
-      'Designated picnic area',
-      'Access to walking paths',
-      'Parking for all guests',
-      'Basic amenities and restrooms',
-    ],
-    type: 'picnics' as EventTypeSlug,
-  },
-  {
-    name: 'Intimate Celebration',
-    ideal: 'For small weddings, birthdays and anniversaries',
-    capacity: '20-100 guests',
-    includes: [
-      'Private garden area',
-      'Event setup assistance',
-      'Tables and chairs',
-      'Access to preparation rooms',
-      'Dedicated event coordinator',
-      'Extended hours available',
-    ],
-    type: 'weddings' as EventTypeSlug,
-    featured: true,
-  },
-  {
-    name: 'Grand Event',
-    ideal: 'For large weddings and corporate events',
-    capacity: '100-500 guests',
-    includes: [
-      'Exclusive use of venue',
-      'Setup and decor support',
-      'Full event coordination',
-      'Bridal and groom preparation suites',
-      'Ample parking with assistance',
-      'Extended hours and flexibility',
-      'Security personnel',
-    ],
-    type: 'weddings' as EventTypeSlug,
-  },
-  {
-    name: 'Corporate Retreat',
-    ideal: 'For team building and business retreats',
-    capacity: '10-200 participants',
-    includes: [
-      'Conference and meeting facilities',
-      'Outdoor activity areas',
-      'Breakout spaces',
-      'Catering coordination',
-      'AV equipment support',
-      'Accommodation options available',
-    ],
-    type: 'team-building' as EventTypeSlug,
-  },
-  {
-    name: 'Creative Shoot',
-    ideal: 'For photographers, filmmakers, and content creators',
-    capacity: 'All production sizes',
-    includes: [
-      'Access to diverse backdrops',
-      'Golden hour sessions available',
-      'Changing and prep rooms',
-      'Flexible scheduling',
-      'Power supply access',
-      'Vehicle access for equipment',
-    ],
-    type: 'photoshoots' as EventTypeSlug,
-  },
-];
 
 export default function Packages() {
   return (
@@ -96,7 +23,7 @@ export default function Packages() {
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {packages.map((pkg, index) => (
-              <Reveal key={pkg.name} delay={index * 0.1} className={`rounded-2xl p-8 ${
+              <Reveal key={pkg.id} id={pkg.id} delay={index * 0.1} className={`rounded-2xl p-8 ${
                   pkg.featured
                     ? 'bg-forest text-cream ring-4 ring-gold'
                     : 'bg-background shadow-soft'
