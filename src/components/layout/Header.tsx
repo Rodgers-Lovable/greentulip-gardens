@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -20,30 +20,17 @@ const navigation = [
   { name: "FAQs", href: "/faqs" },
 ];
 
-const subscribeToScroll = (callback: () => void) => {
-  window.addEventListener("scroll", callback);
-  return () => window.removeEventListener("scroll", callback);
-};
-const getIsScrolled = () => window.scrollY > 20;
-const getServerIsScrolled = () => false;
-
 export function Header() {
   const { company } = companyData;
   const pathname = usePathname();
 
-  const isScrolled = useSyncExternalStore(subscribeToScroll, getIsScrolled, getServerIsScrolled);
   // Menu counts as open only on the page where it was opened, so it closes on navigation.
   const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null);
   const isMobileMenuOpen = menuOpenPath === pathname;
 
   return (
     <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-cream/95 backdrop-blur-md shadow-soft"
-          : "bg-transparent"
-      )}
+      className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md shadow-soft"
     >
       <nav className="container mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-20">
@@ -54,18 +41,12 @@ export function Header() {
 
           <Link href="/" className="flex items-center gap-2">
             <span
-              className={cn(
-                "font-heading text-2xl font-semibold transition-colors duration-300",
-                isScrolled ? "text-forest" : "text-cream"
-              )}
+              className="font-heading text-2xl font-semibold text-forest"
             >
               {company.firstName}
             </span>
             <span
-              className={cn(
-                "hidden sm:inline lg:hidden xl:inline font-heading text-lg transition-colors duration-300",
-                isScrolled ? "text-forest-light" : "text-cream/80"
-              )}
+              className="hidden sm:inline lg:hidden xl:inline font-heading text-lg text-forest-light"
             >
               {company.lastName}
             </span>
@@ -78,15 +59,8 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors duration-300",
-                  isScrolled ? "hover:text-gold-text" : "hover:text-gold",
-                  pathname === item.href
-                    ? isScrolled
-                      ? "text-gold-text"
-                      : "text-gold"
-                    : isScrolled
-                    ? "text-foreground"
-                    : "text-cream/90"
+                  "text-sm font-medium transition-colors duration-300 hover:text-gold-text",
+                  pathname === item.href ? "text-gold-text" : "text-foreground"
                 )}
               >
                 {item.name}
@@ -98,12 +72,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <a
               href={`tel:${company.contact.phone}`}
-              className={cn(
-                "flex items-center gap-2 text-sm font-medium transition-colors",
-                isScrolled
-                  ? "text-forest hover:text-gold-text"
-                  : "text-cream hover:text-gold"
-              )}
+              className="flex items-center gap-2 text-sm font-medium text-forest transition-colors hover:text-gold-text"
             >
               <LuPhone className="h-4 w-4" />
               <span className="hidden xl:inline">{company.contact.phone}</span>
@@ -122,9 +91,9 @@ export function Header() {
             aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? (
-              <LuX className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
+              <LuX className="h-6 w-6 text-forest" />
             ) : (
-              <LuMenu className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
+              <LuMenu className="h-6 w-6 text-forest" />
             )}
           </button>
         </div>
