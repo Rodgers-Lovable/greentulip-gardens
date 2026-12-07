@@ -3,7 +3,7 @@
 import Link from 'next/link'
 
 import { motion } from "framer-motion";
-import { LuArrowRight, LuHeart, LuTreePine, LuBuilding, LuUsers, LuCamera } from 'react-icons/lu';
+import { LuArrowRight } from 'react-icons/lu';
 
 import { Button } from "@/components/ui/button";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
