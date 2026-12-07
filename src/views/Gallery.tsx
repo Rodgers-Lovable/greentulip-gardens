@@ -47,7 +47,7 @@ const galleryItems = [
   { id: 8, category: 'Accommodation', title: 'Cottage Exterior', image: cottagesLawnImage, alt: 'Row of cottages with a stepping-stone lawn' },
   { id: 9, category: 'Accommodation', title: 'Cottage Garden', image: cottageGardenImage, alt: 'Cottage behind a red-leaf shrub and carved stone wall' },
   { id: 10, category: 'Accommodation', title: 'Room Interior', image: roomSafariImage, alt: 'Bedroom with a double bed and safari painting' },
-  { id: 11, category: 'Accommodation', title: 'Cottages from Above', image: accommodation2Image, alt: 'Cottage entrance behind a carved stone wall' },
+  { id: 11, category: 'Accommodation', title: 'Cottage Front', image: accommodation2Image, alt: 'Cottage entrance behind a carved stone wall' },
   { id: 12, category: 'Accommodation', title: 'Guest Room', image: room1Image, alt: 'Guest bedroom with a safari painting' },
   { id: 13, category: 'Team Building', title: 'Corporate Retreat', image: handshakeImage, alt: 'Two people shaking hands' },
   { id: 14, category: 'Team Building', title: 'Outdoor Workshop', image: image4, alt: 'Cycad and trimmed hedges in the garden' },
