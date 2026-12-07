@@ -13,7 +13,7 @@ import Image from 'next/image';
 const packages = [
   {
     name: 'Garden Day Out',
-    ideal: 'Perfect for families, friends, and casual gatherings',
+    ideal: 'For families, friends and casual gatherings',
     capacity: '2-50 guests',
     includes: [
       'Full day access to gardens',
@@ -26,7 +26,7 @@ const packages = [
   },
   {
     name: 'Intimate Celebration',
-    ideal: 'Ideal for small weddings, birthdays, and anniversaries',
+    ideal: 'For small weddings, birthdays and anniversaries',
     capacity: '20-100 guests',
     includes: [
       'Private garden area',
@@ -41,11 +41,11 @@ const packages = [
   },
   {
     name: 'Grand Event',
-    ideal: 'Best for large weddings and corporate events',
+    ideal: 'For large weddings and corporate events',
     capacity: '100-500 guests',
     includes: [
       'Exclusive use of venue',
-      'Premium setup and decor support',
+      'Setup and decor support',
       'Full event coordination',
       'Bridal and groom preparation suites',
       'Ample parking with assistance',
@@ -56,7 +56,7 @@ const packages = [
   },
   {
     name: 'Corporate Retreat',
-    ideal: 'Perfect for team building and business retreats',
+    ideal: 'For team building and business retreats',
     capacity: '10-200 participants',
     includes: [
       'Conference and meeting facilities',
@@ -107,8 +107,8 @@ export default function Packages() {
               Packages & Experiences
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Flexible packages designed to meet your unique needs. Each experience 
-              can be customized to create your perfect event.
+              Five starting points for planning. Tell us what you need and we'll
+              adjust it.
             </p>
           </motion.div>
         </div>
@@ -191,8 +191,8 @@ export default function Packages() {
               Need Something Different?
             </h2>
             <p className="text-muted-foreground text-lg mb-8">
-              All our packages are fully customizable. Tell us about your vision 
-              and we'll create a tailored experience just for you.
+              Every package can be adjusted. Tell us what you have in mind and
+              we'll work from there.
             </p>
             <Button variant="gold" size="xl" asChild>
               <Link href={bookHref('other')}>Check Availability</Link>

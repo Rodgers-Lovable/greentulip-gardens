@@ -57,7 +57,7 @@ const NotFound = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed"
           >
-            Don't worry — the page you're looking for doesn't exist, but you're still very welcome here.
+            The page you're looking for doesn't exist, but you're still welcome here.
           </motion.p>
 
           {/* CTAs */}

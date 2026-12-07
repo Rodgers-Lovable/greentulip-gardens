@@ -188,8 +188,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
               Book With Us
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Ready to create unforgettable memories? Complete the form below
-              and our team will get back to you within 24 hours.
+              Fill in the form below and we'll reply within 24 hours.
             </p>
           </motion.div>
         </div>
@@ -211,7 +210,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
                   Booking Enquiry Form
                 </h2>
                 <p className="text-muted-foreground mb-8">
-                  Fill in your details and we'll help plan your perfect event.
+                  Tell us the date, the type of event and how many guests.
                 </p>
 
                 <form onSubmit={handleSubmit} className="relative space-y-6">

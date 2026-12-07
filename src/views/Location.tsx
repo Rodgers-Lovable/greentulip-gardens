@@ -58,8 +58,7 @@ export default function Location() {
               Location & Directions
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Conveniently located in Nkubu, Meru County, our gardens are easily
-              accessible from major towns in the region
+              Nkubu, Meru County, with directions from the main highways
             </p>
           </motion.div>
         </div>
