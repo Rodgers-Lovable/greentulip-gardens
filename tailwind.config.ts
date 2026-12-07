@@ -17,6 +17,7 @@ export default {
       fontFamily: {
         heading: ['Playfair Display', 'serif'],
         body: ['Inter', 'sans-serif'],
+        handwriting: ['var(--font-handwriting)', 'cursive'],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import { Playfair_Display, Inter, Caveat } from 'next/font/google'
 import Script from 'next/script'
 import { Providers } from '@/components/Providers'
 import companyData from '@/data/company.json'
@@ -16,6 +16,12 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-body',
   weight: ['300', '400', '500', '600', '700'],
+})
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-handwriting',
+  weight: ['500'],
 })
 
 const { company } = companyData
@@ -59,7 +65,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable}`}>
       <head>
         <script
           type="application/ld+json"
