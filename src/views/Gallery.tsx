@@ -40,23 +40,27 @@ const galleryItems = [
   { id: 1, category: 'Weddings', title: 'Garden Wedding Ceremony', image: ceremonyHedgeImage, alt: 'Ceremony tent with white chairs beside a hedge' },
   { id: 2, category: 'Weddings', title: 'Reception Setup', image: heroImage, alt: 'Reception tent with a long table and gold chairs' },
   { id: 3, category: 'Weddings', title: 'Ceremony Under the Palms', image: ceremonyPalmsImage, alt: 'Ceremony chairs under the palm trees' },
-  { id: 4, category: 'Weddings', title: 'Refreshment Bar', image: refreshmentBarImage, alt: 'Refreshment bar with juice and fruit cups on a red carpet' },
-  { id: 5, category: 'Picnics & Day Outs', title: 'Family Picnic', image: grounds2Image, alt: 'Curved lawn path between trimmed hedges' },
-  { id: 6, category: 'Picnics & Day Outs', title: 'Riverside Picnic Spot', image: riverImage, alt: 'Rocky stream running through the woods' },
-  { id: 7, category: 'Nature & Grounds', title: 'Garden Pathway', image: drivewayImage, alt: 'Dirt driveway beside manicured hedges and a terraced garden' },
+  { id: 4, category: 'Picnics & Day Outs', title: 'Refreshment Bar', image: refreshmentBarImage, alt: 'Refreshment bar with juice and fruit cups on a red carpet' },
+  { id: 5, category: 'Nature & Grounds', title: 'Lawn Path and Hedges', image: grounds2Image, alt: 'Curved lawn path between trimmed hedges and a flower bed' },
+  { id: 6, category: 'Nature & Grounds', title: 'The River', image: riverImage, alt: 'Rocky stream running through the woods' },
+  { id: 7, category: 'Nature & Grounds', title: 'Driveway and Terraced Garden', image: drivewayImage, alt: 'Dirt driveway beside a trimmed hedge and a terraced garden' },
   { id: 8, category: 'Accommodation', title: 'Cottage Exterior', image: cottagesLawnImage, alt: 'Row of cottages with a stepping-stone lawn' },
   { id: 9, category: 'Accommodation', title: 'Cottage Garden', image: cottageGardenImage, alt: 'Cottage behind a red-leaf shrub and carved stone wall' },
   { id: 10, category: 'Accommodation', title: 'Cottage Interior', image: roomSafariImage, alt: 'Bedroom with a double bed and safari painting' },
   { id: 11, category: 'Accommodation', title: 'Cottage Front', image: accommodation2Image, alt: 'Cottage entrance behind a carved stone wall' },
   { id: 12, category: 'Accommodation', title: 'Cottage Bedroom', image: room1Image, alt: 'Guest bedroom with a safari painting' },
-  { id: 14, category: 'Team Building', title: 'Outdoor Workshop', image: image4, alt: 'Cycad and trimmed hedges in the garden' },
-  { id: 15, category: 'Team Building', title: 'Dining Lounge', image: loungeImage, alt: 'Dining lounge with stone walls and wooden chairs' },
-  { id: 16, category: 'Nature & Grounds', title: 'Flower Gardens', image: tulipImage, alt: 'Tulip gardens in bloom' },
+  { id: 14, category: 'Nature & Grounds', title: 'Cycad and Terraced Hedges', image: image4, alt: 'Cycad and pink flowers in front of terraced hedges and a lawn' },
+  { id: 15, category: 'Accommodation', title: 'Dining Room', image: loungeImage, alt: 'Indoor dining room with stone walls, wooden chairs and set tables' },
+  { id: 16, category: 'Nature & Grounds', title: 'Garden Flower', image: tulipImage, alt: 'Pink flower with raindrops in a garden bed' },
   { id: 17, category: 'Nature & Grounds', title: 'Terraced Lawns', image: groundsImage, alt: 'Terraced lawns with trimmed hedges' },
-  { id: 18, category: 'Nature & Grounds', title: 'Formal Garden', image: grounds1Image, alt: 'Formal garden bed with trimmed hedges' },
+  { id: 18, category: 'Nature & Grounds', title: 'Formal Garden', image: grounds1Image, alt: 'Formal garden bed with red-leaf plants inside trimmed hedges' },
   { id: 19, category: 'Nature & Grounds', title: 'Hedge Garden', image: image3, alt: 'Hedge-lined garden with banana trees' },
   { id: 20, category: 'Nature & Grounds', title: 'Open Lawn', image: image5, alt: 'Open lawn beside a tall hedge' },
 ];
+
+const visibleCategories = categories.filter(
+  (category) => category === 'All' || galleryItems.some((item) => item.category === category),
+);
 
 type GalleryItem = (typeof galleryItems)[number];
 
@@ -226,14 +230,13 @@ export default function Gallery() {
             transition={{ duration: 0.8 }}
           >
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Visual Journey
+              Photos
             </p>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
               Our Gallery
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              Explore the beauty of GreenTulip Gardens through our collection of 
-              memorable moments and stunning landscapes
+              Ceremonies, cottages, lawns and gardens at GreenTulip Gardens
             </p>
           </motion.div>
         </div>
@@ -244,7 +247,7 @@ export default function Gallery() {
         <div className="container mx-auto px-0 sm:px-8">
           {/* Category Filter */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((category) => (
+            {visibleCategories.map((category) => (
               <Button
                 key={category}
                 variant={activeCategory === category ? 'gold' : 'secondary'}
