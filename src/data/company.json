@@ -20,61 +20,43 @@
       "facebook": "https://www.facebook.com/GreenTulipGardens",
       "instagram": "https://www.instagram.com/greentulip_gardens/"
     },
-    "mission": "",
-    "vision": "",
-    "values": [
-      {
-        "title": "Nature First",
-        "description": "We preserve and enhance our natural environment, ensuring our gardens remain a sanctuary for both guests and wildlife."
-      },
-      {
-        "title": "Heartfelt Service",
-        "description": "Every guest is treated like family. We go above and beyond to ensure your experience exceeds expectations."
-      },
-      {
-        "title": "Excellence Always",
-        "description": "From our manicured lawns to our attentive service, we maintain the highest standards in everything we do."
-      },
-      {
-        "title": "Community Focused",
-        "description": "We proudly support local suppliers and contribute to the growth of Meru County's hospitality sector."
-      }
-    ],
     "seo": {
-      "title": "GreenTulip Gardens - Premium Events & Wedding Venue in Meru Kenya",
-      "description": "Experience unforgettable moments at GreenTulip Gardens, Meru's premier events and wedding venue. Beautiful gardens, exceptional service, and a quiet riverside setting in Nkubu, Kenya.",
+      "title": "GreenTulip Gardens - Garden Wedding Venue & Events in Meru, Kenya",
+      "description": "Riverside garden venue in Nkubu, Meru County. Weddings for up to 500 guests, picnics, eight cottages, team building and photoshoots.",
       "keywords": [
         "wedding venue Meru",
         "events venue Kenya",
         "garden wedding Nkubu",
         "conference venue Meru County",
         "outdoor events Kenya",
-        "premium wedding venue",
+        "garden wedding venue Meru",
         "corporate events Meru",
         "party venue Kenya",
         "garden events",
-        "wedding photography venue"
+        "wedding photography venue",
+        "cottages Meru",
+        "Nkubu venue"
       ],
       "openGraph": {
-        "title": "GreenTulip Gardens - Premier Events & Wedding Venue",
-        "description": "Create magical memories at GreenTulip Gardens. Meru's most beautiful venue for weddings, corporate events, and celebrations.",
+        "title": "GreenTulip Gardens - Garden Wedding Venue in Meru",
+        "description": "Garden wedding and events venue in Nkubu, Meru County, with a river, lawns, hedged gardens and eight cottages.",
         "type": "website",
         "siteName": "GreenTulip Gardens",
         "locale": "en_KE",
         "image": "/images/venue-hero.jpg",
-        "imageAlt": "Beautiful garden venue at GreenTulip Gardens"
+        "imageAlt": "Lawns and hedged gardens at GreenTulip Gardens"
       },
       "twitter": {
         "card": "summary_large_image",
-        "title": "GreenTulip Gardens - Premier Events & Wedding Venue",
-        "description": "Create magical memories at GreenTulip Gardens. Meru's most beautiful venue for weddings, corporate events, and celebrations.",
+        "title": "GreenTulip Gardens - Garden Wedding Venue in Meru",
+        "description": "Garden wedding and events venue in Nkubu, Meru County, with a river, lawns, hedged gardens and eight cottages.",
         "image": "/images/venue-hero.jpg"
       },
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "EventVenue",
         "name": "GreenTulip Gardens",
-        "description": "Premier events and wedding venue in Meru County, Kenya",
+        "description": "Garden events and wedding venue in Nkubu, Meru County, Kenya",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Nkubu",

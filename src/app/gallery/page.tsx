@@ -3,7 +3,7 @@ import Gallery from '@/views/Gallery'
 
 export const metadata: Metadata = {
   title: 'Gallery',
-  description: 'Browse beautiful photos of GreenTulip Gardens — stunning garden landscapes, wedding setups, event spaces, and natural scenery in Nkubu, Meru County.',
+  description: 'Photos of GreenTulip Gardens in Nkubu, Meru County: ceremony and reception setups, cottages, lawns, hedged gardens and the river.',
   keywords: 'GreenTulip Gardens gallery, garden photos Kenya, wedding venue photos Meru, event space images, nature photography venue',
   alternates: { canonical: 'https://greentulip.co.ke/gallery' },
 }
