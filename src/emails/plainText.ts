@@ -18,7 +18,7 @@ const footer = [
 ].join("\n");
 
 export function notificationText(enquiry: Enquiry) {
-  const label = enquiryLabel(enquiry);
+  const label = enquiryLabel;
   const rows = detailRows(enquiry);
   return [
     `New ${label} from ${enquiry.fullName}`,
@@ -26,7 +26,7 @@ export function notificationText(enquiry: Enquiry) {
     lines([
       { label: "Name", value: enquiry.fullName },
       { label: "Phone", value: enquiry.phone },
-      { label: "Email", value: enquiry.email || "Not given" },
+      { label: "Email", value: enquiry.email },
     ]),
     `WhatsApp: https://wa.me/${whatsappNumber(enquiry.phone)}`,
     "",
@@ -35,16 +35,14 @@ export function notificationText(enquiry: Enquiry) {
     "Message:",
     enquiry.message || "No message.",
     "",
-    enquiry.email
-      ? `Replying to this email goes to ${enquiry.email}. They have also received an automatic confirmation.`
-      : "No email address was given, so no confirmation was sent. Reach them by phone or WhatsApp.",
+    `Replying to this email goes to ${enquiry.email}. They have also received an automatic confirmation.`,
     "",
     footer,
   ].join("\n");
 }
 
 export function confirmationText(enquiry: Enquiry) {
-  const label = enquiryLabel(enquiry);
+  const label = enquiryLabel;
   const rows = detailRows(enquiry);
   return [
     `Thank you, ${firstName(enquiry.fullName)}.`,

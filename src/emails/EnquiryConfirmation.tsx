@@ -22,7 +22,7 @@ const steps = [
 ];
 
 export function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
-  const label = enquiryLabel(enquiry);
+  const label = enquiryLabel;
   const rows = detailRows(enquiry);
 
   return (

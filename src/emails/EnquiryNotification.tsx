@@ -30,15 +30,15 @@ const button = (background: string, color: string) => ({
 });
 
 export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
-  const label = enquiryLabel(enquiry);
-  const summary = [enquiry.eventType, formatDate(enquiry.preferredDate || (enquiry.type === "booking" ? enquiry.checkInDate : ""))]
+  const label = enquiryLabel;
+  const summary = [enquiry.eventType, formatDate(enquiry.preferredDate || enquiry.checkInDate)]
     .filter(Boolean)
     .join(" · ");
 
   const contactRows = [
     { label: "Name", value: enquiry.fullName },
     { label: "Phone", value: enquiry.phone },
-    { label: "Email", value: enquiry.email || "Not given" },
+    { label: "Email", value: enquiry.email },
   ];
 
   return (
@@ -59,14 +59,12 @@ export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
         <Button href={`https://wa.me/${whatsappNumber(enquiry.phone)}`} style={button(colors.gold, colors.forestDark)}>
           WhatsApp
         </Button>
-        {enquiry.email ? (
-          <Button
-            href={`mailto:${enquiry.email}`}
-            style={{ ...button("#FFFFFF", colors.forest), border: `1px solid ${colors.sage}`, padding: "10px 17px" }}
-          >
-            Email
-          </Button>
-        ) : null}
+        <Button
+          href={`mailto:${enquiry.email}`}
+          style={{ ...button("#FFFFFF", colors.forest), border: `1px solid ${colors.sage}`, padding: "10px 17px" }}
+        >
+          Email
+        </Button>
       </Section>
 
       <SectionTitle>Contact</SectionTitle>
@@ -79,9 +77,7 @@ export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
       <MessageBox>{enquiry.message || "No message."}</MessageBox>
 
       <Text style={{ ...paragraph, margin: "24px 0 16px", color: colors.muted, fontSize: 13 }}>
-        {enquiry.email
-          ? `Hitting reply sends your answer straight to ${enquiry.email}. They have also received an automatic confirmation.`
-          : "No email address was given, so no confirmation was sent. Reach them by phone or WhatsApp."}
+        Hitting reply sends your answer straight to {enquiry.email}. They have also received an automatic confirmation.
       </Text>
     </EmailLayout>
   );

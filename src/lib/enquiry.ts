@@ -17,15 +17,6 @@ const baseFields = {
   website: optionalText(200),
 };
 
-const quoteSchema = z.object({
-  ...baseFields,
-  type: z.literal("quote"),
-  email: z
-    .union([z.literal(""), z.string().trim().email().max(200)])
-    .optional()
-    .default(""),
-});
-
 const bookingSchema = z.object({
   ...baseFields,
   type: z.literal("booking"),
@@ -36,15 +27,11 @@ const bookingSchema = z.object({
   budget: optionalText(80),
 });
 
-export const enquirySchema = z.discriminatedUnion("type", [
-  quoteSchema,
-  bookingSchema,
-]);
+export const enquirySchema = bookingSchema;
 
 export type Enquiry = z.infer<typeof enquirySchema>;
 
-export const enquiryLabel = (enquiry: Enquiry) =>
-  enquiry.type === "quote" ? "quote request" : "booking enquiry";
+export const enquiryLabel = "booking enquiry";
 
 export const firstName = (fullName: string) => fullName.split(/\s+/)[0] ?? fullName;
 
@@ -67,20 +54,12 @@ export type DetailRow = { label: string; value: string };
 export const detailRows = (enquiry: Enquiry): DetailRow[] => {
   const rows: [string, string][] = [
     ["Event type", enquiry.eventType],
-    ...(enquiry.type === "booking"
-      ? ([
-          ["Check-in", formatDate(enquiry.checkInDate)],
-          ["Check-out", formatDate(enquiry.checkOutDate)],
-        ] as [string, string][])
-      : []),
+    ["Check-in", formatDate(enquiry.checkInDate)],
+    ["Check-out", formatDate(enquiry.checkOutDate)],
     ["Preferred date", formatDate(enquiry.preferredDate)],
-    ...(enquiry.type === "booking"
-      ? ([["Alternative date", formatDate(enquiry.alternativeDate)]] as [string, string][])
-      : []),
+    ["Alternative date", formatDate(enquiry.alternativeDate)],
     ["Guests", enquiry.guests],
-    ...(enquiry.type === "booking"
-      ? ([["Budget", enquiry.budget]] as [string, string][])
-      : []),
+    ["Budget", enquiry.budget],
   ];
   return rows
     .filter(([, value]) => value)

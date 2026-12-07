@@ -4,7 +4,7 @@ import { Resend } from "resend";
 import { EnquiryConfirmation } from "@/emails/EnquiryConfirmation";
 import { EnquiryNotification } from "@/emails/EnquiryNotification";
 import { confirmationText, notificationText } from "@/emails/plainText";
-import { enquiryLabel, enquirySchema, formatDate } from "@/lib/enquiry";
+import { enquiryLabel as label, enquirySchema, formatDate } from "@/lib/enquiry";
 import { SlidingWindowRateLimiter, clientIp, type RateLimiter } from "@/lib/rate-limit";
 
 // Server-only. RESEND_API_KEY never reaches the browser.
@@ -74,7 +74,6 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const teamAddresses = to.split(",").map((address) => address.trim()).filter(Boolean);
-  const label = enquiryLabel(enquiry);
   const resend = new Resend(apiKey);
 
   // 1. Team notification. This one must succeed.
@@ -85,7 +84,7 @@ export async function POST(request: Request): Promise<Response> {
     subject: `New ${label} from ${enquiry.fullName}${subjectBits ? ` (${subjectBits})` : ""}`,
     html: await render(createElement(EnquiryNotification, { enquiry })),
     text: notificationText(enquiry),
-    ...(enquiry.email ? { replyTo: enquiry.email } : {}),
+    replyTo: enquiry.email,
   });
 
   if (notification.error) {
@@ -95,19 +94,17 @@ export async function POST(request: Request): Promise<Response> {
 
   // 2. Confirmation to the visitor. The team already has the enquiry, so a
   //    failure here is logged but not shown to the visitor as an error.
-  if (enquiry.email) {
-    const confirmation = await resend.emails.send({
-      from,
-      to: enquiry.email,
-      subject: `We've received your ${label} | GreenTulip Gardens`,
-      html: await render(createElement(EnquiryConfirmation, { enquiry })),
-      text: confirmationText(enquiry),
-      replyTo: teamAddresses,
-    });
+  const confirmation = await resend.emails.send({
+    from,
+    to: enquiry.email,
+    subject: `We've received your ${label} | GreenTulip Gardens`,
+    html: await render(createElement(EnquiryConfirmation, { enquiry })),
+    text: confirmationText(enquiry),
+    replyTo: teamAddresses,
+  });
 
-    if (confirmation.error) {
-      console.error("send-enquiry: visitor confirmation failed", confirmation.error);
-    }
+  if (confirmation.error) {
+    console.error("send-enquiry: visitor confirmation failed", confirmation.error);
   }
 
   return json({ ok: true });
