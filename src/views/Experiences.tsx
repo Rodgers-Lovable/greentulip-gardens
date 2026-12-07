@@ -10,10 +10,8 @@ import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { bookHref, type EventTypeSlug } from "@/lib/event-types";
 
 import { ArchImage } from "@/components/media/ArchImage";
-import { ExperienceCard } from "@/components/media/ExperienceCard";
 import { KeylineImage } from "@/components/media/KeylineImage";
 import { PageHeader } from "@/components/media/PageHeader";
-import { SwipeStrip } from "@/components/media/SwipeStrip";
 import { experienceImages } from "@/data/experienceImages";
 import experiencesData from "@/data/experiences.json";
 
@@ -29,24 +27,8 @@ export default function Experiences() {
         text="Weddings, day outs, cottage stays, corporate events and shoots, all in one garden in Nkubu."
       />
 
-      {/* Experience cards */}
-      <section className="bg-cream pb-12 pt-4 md:pb-16">
-        <div className="container mx-auto px-5 md:px-8 xl:px-24">
-          <SwipeStrip label="Experiences" gridClassName="md:grid-cols-3 lg:grid-cols-5">
-            {experiences.map((experience) => (
-              <ExperienceCard
-                key={experience.title}
-                href={experience.href}
-                title={experience.title}
-                blurb={experience.blurb}
-              />
-            ))}
-          </SwipeStrip>
-        </div>
-      </section>
-
       {/* Experiences List */}
-      <section className="section-padding bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 bg-cream">
         <div className="container mx-auto">
           <div className="space-y-16">
             {experiences.map((experience, index) => {
