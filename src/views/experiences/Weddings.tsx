@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { LuHeart, LuCheck } from 'react-icons/lu';
+import { LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { bookHref } from '@/lib/event-types';
@@ -15,7 +15,13 @@ import weddingImg3 from '@/assets/images/ceremony-tent-palms.jpg';
 import weddingImg4 from '@/assets/images/refreshment-bar.jpg';
 import weddingImg5 from '@/assets/images/image_2.jpg';
 import weddingImg6 from '@/assets/images/tulip.jpg';
+import cottagesImage from '@/assets/images/cottages-front-lawn.jpg';
+import riverImage from '@/assets/images/river.jpg';
+import roomImage from '@/assets/images/room-safari-painting.jpg';
 import { FAQItem } from '@/components/FAQItem';
+import { DayTimeline, type TimelineStep } from '@/components/media/DayTimeline';
+import { ArchHero } from '@/components/media/ArchHero';
+import { KeylineImage } from '@/components/media/KeylineImage';
 import Image from 'next/image';
 
 const galleryImages = [
@@ -25,6 +31,44 @@ const galleryImages = [
   { src: weddingImg4, alt: 'Refreshment bar with juice and fruit cups' },
   { src: weddingImg5, alt: 'Formal garden with flower beds and trimmed hedges' },
   { src: weddingImg6, alt: 'Pink flower in a garden bed' },
+];
+
+const daySteps: TimelineStep[] = [
+  {
+    label: 'Morning',
+    title: 'Get ready in the cottages',
+    text: 'Book cottages for the couple and family so everyone dresses on site.',
+    image: cottagesImage,
+    alt: 'Cottages behind the front lawn',
+  },
+  {
+    label: 'Midday',
+    title: 'Ceremony on the lawn',
+    text: 'Up to 500 guests outdoors. Tents are on hire if you want cover.',
+    image: weddingImg3,
+    alt: 'Ceremony tent among palms',
+  },
+  {
+    label: 'Afternoon',
+    title: 'Photos by the hedges and river',
+    text: "Several backdrops within a short walk, so the couple isn't away for long.",
+    image: riverImage,
+    alt: 'The river along the property',
+  },
+  {
+    label: 'Evening',
+    title: 'Reception in a tent or indoors',
+    text: 'Bring your own caterer, decorator and DJ. Alcohol is allowed, including your own.',
+    image: weddingImg2,
+    alt: 'Reception table set under a tent',
+  },
+  {
+    label: 'Next morning',
+    title: 'Breakfast before checkout',
+    text: 'Choose bed and breakfast when you book. Check-out is by 10 AM.',
+    image: roomImage,
+    alt: 'Cottage bedroom with a double bed and safari painting',
+  },
 ];
 
 const features = [
@@ -65,32 +109,21 @@ export default function Weddings() {
   return (
     <>
 
-      {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <LuHeart className="h-8 w-8 text-gold" />
-            </div>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Weddings & Ceremonies
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Garden ceremonies and receptions in Nkubu, Meru County, for up to 500 guests.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" asChild>
-                <Link href={bookHref("weddings")}>Check Availability</Link>
-              </Button>
-              <WhatsAppCta />
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ArchHero
+        eyebrow="Weddings"
+        title="Weddings & Ceremonies"
+        text="Garden ceremonies and receptions in Nkubu, Meru County, for up to 500 guests."
+        image={heroImage}
+        imageAlt="Garden ceremony tent with white chairs beside a hedge"
+        actions={
+          <>
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("weddings")}>Check Availability</Link>
+            </Button>
+            <WhatsAppCta variant="forest-outline" />
+          </>
+        }
+      />
 
       {/* Features */}
       <section className="section-padding bg-cream">
@@ -116,9 +149,32 @@ export default function Weddings() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Ceremony chairs under the palm trees" className="rounded-2xl shadow-large" />
+              <KeylineImage src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Ceremony chairs under the palm trees" />
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Day timeline */}
+      <section className="bg-cream px-5 pb-16 md:px-8 md:pb-24 lg:px-16 lg:pb-32">
+        <div className="container mx-auto px-0">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-12 max-w-2xl"
+          >
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
+              Weddings
+            </p>
+            <h2 className="mb-3 font-heading text-3xl text-forest md:text-4xl lg:text-5xl">
+              How a wedding day here can run
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              An example, not a fixed schedule. You set the times.
+            </p>
+          </motion.div>
+          <DayTimeline steps={daySteps} />
         </div>
       </section>
 
@@ -138,7 +194,7 @@ export default function Weddings() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 className={cn(
-                  'overflow-hidden rounded-xl',
+                  'overflow-hidden rounded-md',
                   index === 0 && 'md:col-span-2 md:row-span-2'
                 )}
               >

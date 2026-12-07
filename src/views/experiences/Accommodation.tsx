@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { LuBuilding, LuCheck } from 'react-icons/lu';
+import { LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { bookHref } from '@/lib/event-types';
@@ -16,6 +16,8 @@ import accomImg4 from '@/assets/images/accomodation1.jpeg';
 import accomImg5 from '@/assets/images/accomodation2.jpeg';
 import accomImg6 from '@/assets/images/room.jpeg';
 import { FAQItem } from '@/components/FAQItem';
+import { ArchHero } from '@/components/media/ArchHero';
+import { KeylineImage } from '@/components/media/KeylineImage';
 import Image from 'next/image';
 
 const galleryImages = [
@@ -87,36 +89,21 @@ export default function Accommodation() {
   return (
     <>
 
-      <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <LuBuilding className="h-8 w-8 text-gold" />
-            </div>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Accommodation
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              Eight cottages in the gardens, for event guests and anyone who needs a
-              night or two in Nkubu.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" asChild>
-                <Link href={bookHref("accommodation")}>Check Availability</Link>
-              </Button>
-              <WhatsAppCta />
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ArchHero
+        eyebrow="Accommodation"
+        title="Accommodation"
+        text="Eight cottages in the gardens, for event guests and anyone who needs a night or two in Nkubu."
+        image={heroImage}
+        imageAlt="Row of cottages with a stepping-stone lawn"
+        actions={
+          <>
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("accommodation")}>Check Availability</Link>
+            </Button>
+            <WhatsAppCta variant="forest-outline" />
+          </>
+        }
+      />
 
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
@@ -149,12 +136,7 @@ export default function Accommodation() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Image
-                src={introImage}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                alt="Guest bedroom with a safari painting"
-                className="rounded-2xl shadow-large"
-              />
+              <KeylineImage src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Guest bedroom with a safari painting" />
             </motion.div>
           </div>
         </div>
@@ -176,7 +158,7 @@ export default function Accommodation() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 className={cn(
-                  'overflow-hidden rounded-xl',
+                  'overflow-hidden rounded-md',
                   index === 0 && 'md:col-span-2 md:row-span-2'
                 )}
               >

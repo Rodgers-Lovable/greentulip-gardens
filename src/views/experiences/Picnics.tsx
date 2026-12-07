@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion';
-import { LuTreePine, LuCheck } from 'react-icons/lu';
+import { LuCheck } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { bookHref } from '@/lib/event-types';
@@ -13,13 +13,16 @@ import picnicImg2 from '@/assets/images/grounds.jpeg';
 import picnicImg3 from '@/assets/images/river.jpg';
 import picnicImg4 from '@/assets/images/image_3.jpg';
 import { FAQItem } from '@/components/FAQItem';
+import { Polaroid } from '@/components/media/Polaroid';
+import { ArchHero } from '@/components/media/ArchHero';
+import { KeylineImage } from '@/components/media/KeylineImage';
 import Image from 'next/image';
 
 const galleryImages = [
-  { src: picnicImg1, alt: 'Refreshment bar with juice and fruit cups' },
-  { src: picnicImg2, alt: 'Terraced lawns with trimmed hedges' },
-  { src: picnicImg3, alt: 'Rocky stream running through the woods' },
-  { src: picnicImg4, alt: 'Hedge-lined garden with banana trees' },
+  { src: picnicImg1, alt: 'Refreshment bar with juice and fruit cups', caption: 'Refreshment bar' },
+  { src: picnicImg2, alt: 'Terraced lawns with trimmed hedges', caption: 'Terraced lawns' },
+  { src: picnicImg3, alt: 'Rocky stream running through the woods', caption: 'The stream' },
+  { src: picnicImg4, alt: 'Hedge-lined garden with banana trees', caption: 'Hedged garden' },
 ];
 
 const features = [
@@ -56,32 +59,21 @@ export default function Picnics() {
   return (
     <>
 
-      <section className="relative min-h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0">
-          <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover object-center" preload />
-          <div className="absolute inset-0 bg-forest-dark/70" />
-        </div>
-        <div className="relative z-10 container mx-auto px-4 md:px-8 text-center pt-20">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <LuTreePine className="h-8 w-8 text-gold" />
-            </div>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-cream mb-6">
-              Picnics & Day Outs
-            </h1>
-            <p className="text-cream/90 text-lg max-w-2xl mx-auto mb-8">
-              A day on the lawns, under the trees and near the river. Families,
-              birthday groups and friends are all welcome.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl" asChild>
-                <Link href={bookHref("picnics")}>Check Availability</Link>
-              </Button>
-              <WhatsAppCta />
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ArchHero
+        eyebrow="Picnics"
+        title="Picnics & Day Outs"
+        text="A day on the lawns, under the trees and near the river. Families, birthday groups and friends are all welcome."
+        image={heroImage}
+        imageAlt="Formal garden bed with red-leaf plants inside trimmed hedges"
+        actions={
+          <>
+            <Button variant="gold" size="xl" asChild>
+              <Link href={bookHref("picnics")}>Check Availability</Link>
+            </Button>
+            <WhatsAppCta variant="forest-outline" />
+          </>
+        }
+      />
 
       <section className="section-padding bg-cream">
         <div className="container mx-auto">
@@ -105,7 +97,7 @@ export default function Picnics() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <Image src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Refreshment bar with juice and fruit cups on a red carpet" className="rounded-2xl shadow-large" />
+              <KeylineImage src={introImage} sizes="(min-width: 1024px) 50vw, 100vw" alt="Refreshment bar with juice and fruit cups on a red carpet" />
             </motion.div>
           </div>
         </div>
@@ -118,7 +110,20 @@ export default function Picnics() {
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Picnic Spaces Gallery</h2>
             <p className="text-muted-foreground">Lawns, hedged gardens and the river</p>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="flex flex-col gap-8 md:hidden">
+            {galleryImages.map((image, index) => (
+              <Polaroid
+                key={image.alt}
+                src={image.src}
+                alt={image.alt}
+                caption={image.caption}
+                sizes="(min-width: 768px) 25vw, 90vw"
+                tilt={index % 2 === 0 ? -2 : 2}
+                className={index % 2 === 0 ? 'mr-6 sm:mr-12' : 'ml-6 sm:ml-12'}
+              />
+            ))}
+          </div>
+          <div className="hidden md:grid md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
               <motion.div
                 key={index}
@@ -126,7 +131,7 @@ export default function Picnics() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="overflow-hidden rounded-xl"
+                className="overflow-hidden rounded-md"
               >
                 <Image
                   src={image.src}
