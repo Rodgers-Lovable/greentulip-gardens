@@ -7,7 +7,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 
-import heroImage from '@/assets/hero-home.jpg';
+import heroImage from '@/assets/images/reception-tent-table.jpg';
 
 const packages = [
   {

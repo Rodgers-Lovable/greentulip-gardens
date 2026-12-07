@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import heroImage from "@/assets/images/image_1.jpg";
+import heroImage from "@/assets/images/cottages-front-lawn.jpg";
 import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
 import { umami } from "@/config/umami";
 

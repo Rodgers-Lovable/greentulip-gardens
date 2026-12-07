@@ -7,21 +7,18 @@ import { TreePine, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 import { cn } from '@/lib/utils';
-import heroImage from '@/assets/hero-home.jpg';
-import picnicImg1 from '@/assets/images/grounds.jpeg';
-import picnicImg2 from '@/assets/images/grounds1.jpeg';
-import picnicImg3 from '@/assets/images/grounds2.jpeg';
-import picnicImg4 from '@/assets/images/tulip.jpg';
-import picnicImg5 from '@/assets/images/river.jpg';
-import picnicImg6 from '@/assets/images/image_3.jpg';
+import heroImage from '@/assets/images/grounds1.jpeg';
+import introImage from '@/assets/images/refreshment-bar.jpg';
+import picnicImg1 from '@/assets/images/refreshment-bar.jpg';
+import picnicImg2 from '@/assets/images/grounds.jpeg';
+import picnicImg3 from '@/assets/images/river.jpg';
+import picnicImg4 from '@/assets/images/image_3.jpg';
 
 const galleryImages = [
-  { src: picnicImg1, alt: 'Scenic picnic grounds at GreenTulip' },
-  { src: picnicImg2, alt: 'Shaded seating areas in the garden' },
-  { src: picnicImg3, alt: 'Beautiful natural surroundings' },
-  { src: picnicImg4, alt: 'Colorful tulip gardens' },
-  { src: picnicImg5, alt: 'Serene riverside setting' },
-  { src: picnicImg6, alt: 'Family-friendly outdoor spaces' },
+  { src: picnicImg1, alt: 'Refreshment bar with juice and fruit cups' },
+  { src: picnicImg2, alt: 'Terraced lawns with trimmed hedges' },
+  { src: picnicImg3, alt: 'Serene riverside setting' },
+  { src: picnicImg4, alt: 'Hedge-lined garden with banana trees' },
 ];
 
 const features = [
@@ -125,7 +122,7 @@ export default function Picnics() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src={heroImage.src} alt="Picnic at GreenTulip Gardens" className="rounded-2xl shadow-large" />
+              <img src={introImage.src} alt="Picnic refreshment bar under a gazebo" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -138,7 +135,7 @@ export default function Picnics() {
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Picnic Spaces Gallery</h2>
             <p className="text-muted-foreground">Discover our beautiful outdoor areas perfect for day outs</p>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
               <motion.div
                 key={index}
@@ -146,18 +143,12 @@ export default function Picnics() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={cn(
-                  'overflow-hidden rounded-xl',
-                  index === 0 && 'md:col-span-2 md:row-span-2'
-                )}
+                className="overflow-hidden rounded-xl"
               >
                 <img
                   src={image.src.src}
                   alt={image.alt}
-                  className={cn(
-                    'w-full object-cover hover:scale-105 transition-transform duration-500',
-                    index === 0 ? 'h-64 md:h-full' : 'h-48 md:h-64'
-                  )}
+                  className="w-full object-cover hover:scale-105 transition-transform duration-500 h-48 md:h-64"
                 />
               </motion.div>
             ))}

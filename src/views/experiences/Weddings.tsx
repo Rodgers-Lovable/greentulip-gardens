@@ -7,21 +7,22 @@ import { Heart, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 import { cn } from '@/lib/utils';
-import heroImage from '@/assets/hero-home.jpg';
-import weddingImg1 from '@/assets/images/image_1.jpg';
-import weddingImg2 from '@/assets/images/image_2.jpg';
-import weddingImg3 from '@/assets/images/tulip.jpg';
-import weddingImg4 from '@/assets/images/grounds.jpeg';
-import weddingImg5 from '@/assets/images/grounds1.jpeg';
-import weddingImg6 from '@/assets/images/lounge.jpeg';
+import heroImage from '@/assets/images/ceremony-tent-hedge.jpg';
+import introImage from '@/assets/images/ceremony-tent-palms.jpg';
+import weddingImg1 from '@/assets/images/ceremony-tent-hedge.jpg';
+import weddingImg2 from '@/assets/images/reception-tent-table.jpg';
+import weddingImg3 from '@/assets/images/ceremony-tent-palms.jpg';
+import weddingImg4 from '@/assets/images/refreshment-bar.jpg';
+import weddingImg5 from '@/assets/images/image_2.jpg';
+import weddingImg6 from '@/assets/images/tulip.jpg';
 
 const galleryImages = [
-  { src: weddingImg1, alt: 'Garden ceremony setup at GreenTulip' },
-  { src: weddingImg2, alt: 'Wedding reception area' },
-  { src: weddingImg3, alt: 'Beautiful tulip gardens for photos' },
-  { src: weddingImg4, alt: 'Manicured grounds for outdoor wedding' },
-  { src: weddingImg5, alt: 'Scenic wedding venue setting' },
-  { src: weddingImg6, alt: 'Indoor reception lounge area' },
+  { src: weddingImg1, alt: 'Garden ceremony tent with white chairs beside a hedge' },
+  { src: weddingImg2, alt: 'Reception tent with long table and gold chairs' },
+  { src: weddingImg3, alt: 'Ceremony setup under the palm trees' },
+  { src: weddingImg4, alt: 'Refreshment bar with juice and fruit cups' },
+  { src: weddingImg5, alt: 'Formal garden with flower beds and trimmed hedges' },
+  { src: weddingImg6, alt: 'Beautiful tulip gardens for photos' },
 ];
 
 const features = [
@@ -134,7 +135,7 @@ export default function Weddings() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src={heroImage.src} alt="Wedding at GreenTulip Gardens" className="rounded-2xl shadow-large" />
+              <img src={introImage.src} alt="Ceremony chairs under the palm trees" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>

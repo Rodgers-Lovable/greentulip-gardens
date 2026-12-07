@@ -9,7 +9,7 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import heroImage from "@/assets/images/image_1.jpg";
+import heroImage from "@/assets/images/tulip.jpg";
 import companyData from "@/data/company.json";
 
 const faqCategories = [
