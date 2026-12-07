@@ -10,40 +10,42 @@ import grounds1Image from '@/assets/images/grounds1.jpeg';
 import grounds2Image from '@/assets/images/grounds2.jpeg';
 import riverImage from '@/assets/images/river.jpg';
 import Image from 'next/image';
+import type { IconType } from 'react-icons';
+import experiencesData from '@/data/experiences.json';
 
 const values = [
   {
     icon: LuLeaf,
     title: 'Nature First',
-    description: 'We preserve and enhance our natural environment, ensuring our gardens remain a sanctuary for both guests and wildlife.',
+    description: 'The trees, hedges and lawns are the draw, so we look after them first.',
   },
   {
     icon: LuHeart,
     title: 'Heartfelt Service',
-    description: 'Every guest is treated like family. We go above and beyond to ensure your experience exceeds expectations.',
+    description: 'Guests are treated like family. Call, WhatsApp or email and we reply within 24 hours.',
   },
   {
     icon: LuAward,
-    title: 'Excellence Always',
-    description: 'From our manicured lawns to our attentive service, we maintain the highest standards in everything we do.',
+    title: 'Well Kept',
+    description: 'Lawns trimmed, cottages cleaned, clean water and toilets ready for big events.',
   },
   {
     icon: LuUsers,
-    title: 'Community Focused',
-    description: 'We proudly support local suppliers and contribute to the growth of Meru County\'s hospitality sector.',
+    title: 'Local Suppliers Welcome',
+    description: 'Outside caterers, decorators and DJs are allowed, so local suppliers can work here too.',
   },
 ];
 
 const groundsFeatures = [
   {
     icon: LuTrees,
-    title: 'Manicured Gardens',
-    description: 'Over 5 acres of carefully maintained gardens featuring indigenous trees, flowering shrubs, and lush green lawns perfect for any outdoor event.',
+    title: 'Hedged Gardens',
+    description: 'Clipped hedges, flower beds, indigenous trees and green lawns.',
   },
   {
     icon: LuSun,
-    title: 'Open Meadows',
-    description: 'Expansive open spaces bathed in natural sunlight, ideal for large gatherings, outdoor ceremonies, and picnic setups.',
+    title: 'Open Lawns',
+    description: 'Wide lawns for ceremonies, picnics and large gatherings, with room for up to 500 guests outdoors.',
   },
   {
     icon: LuBird,
@@ -53,40 +55,28 @@ const groundsFeatures = [
   {
     icon: LuMapPin,
     title: 'Riverside Location',
-    description: 'A serene river runs through our property, adding a peaceful ambiance and unique photo opportunities for your events.',
+    description: 'A river runs by the property, a quiet backdrop for guests and for photos.',
   },
 ];
 
+const experienceIcons: Record<string, IconType> = {
+  heart: LuHeart,
+  tree: LuPartyPopper,
+  building: LuHouse,
+  users: LuUsersRound,
+  camera: LuCamera,
+};
+
 const experiences = [
-  {
-    icon: LuHeart,
-    title: 'Weddings & Ceremonies',
-    description: 'Say "I do" surrounded by nature\'s beauty. Our gardens provide the perfect romantic setting for your dream wedding.',
-  },
-  {
-    icon: LuPartyPopper,
-    title: 'Picnics & Day Outs',
-    description: 'Escape the city and enjoy a refreshing day in nature with family and friends. Perfect for birthdays and celebrations.',
-  },
-  {
-    icon: LuHouse,
-    title: 'Accommodation',
-    description: 'Stay overnight in our comfortable cottages and wake up to birdsong and garden views.',
-  },
-  {
-    icon: LuUsersRound,
-    title: 'Team Building',
-    description: 'Strengthen your team bonds with outdoor activities and retreats in an inspiring natural environment.',
-  },
-  {
-    icon: LuCamera,
-    title: 'Photoshoots',
-    description: 'Capture stunning images with our diverse natural backdrops—from gardens to meadows to riverside settings.',
-  },
+  ...experiencesData.experiences.map((experience) => ({
+    icon: experienceIcons[experience.icon] ?? LuSparkles,
+    title: experience.title,
+    description: experience.blurb,
+  })),
   {
     icon: LuSparkles,
     title: 'Private Events',
-    description: 'Host exclusive gatherings, anniversaries, or intimate celebrations in a serene and private garden setting.',
+    description: 'Anniversaries, birthdays and small gatherings on the lawns.',
   },
 ];
 
@@ -164,8 +154,7 @@ export default function About() {
               About GreenTulip Gardens
             </h1>
             <p className="text-cream/90 text-lg max-w-2xl mx-auto">
-              A premier garden venue in Meru County, Kenya, where nature's beauty 
-              enhances every celebration
+              A family-owned riverside garden venue in Nkubu, Meru County
             </p>
           </motion.div>
         </div>
@@ -181,25 +170,23 @@ export default function About() {
               viewport={{ once: true }}
             >
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                Our Journey
+                About the Gardens
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  GreenTulip Gardens was born from a simple dream: to create a space 
-                  where the natural beauty of Meru County could serve as the perfect 
-                  backdrop for life's most precious moments.
+                  GreenTulip Gardens is a family-owned garden in Nkubu, Meru County.
+                  It began as a green space and has grown into a venue for weddings,
+                  picnics, meetings and photoshoots.
                 </p>
                 <p>
-                  Nestled in the lush landscapes of Nkubu, our gardens have grown from 
-                  a family-owned green space into one of the region's most sought-after 
-                  event venues. We've had the privilege of hosting countless weddings, 
-                  celebrations, and gatherings, each one leaving its own unique mark on 
-                  our story.
+                  The grounds cover over 5 acres of lawns, hedged gardens and mature
+                  trees, with a river along the property. Eight cottages let guests
+                  stay on site, and an indoor hall handles meetings and events that
+                  need cover from the rain.
                 </p>
                 <p>
-                  Today, GreenTulip Gardens continues to evolve, but our commitment 
-                  remains unchanged: to provide an exceptional natural setting where 
-                  memories are made and dreams come true.
+                  If you would like to see the place before you book, call or message
+                  us on WhatsApp and we will arrange a visit.
                 </p>
               </div>
             </motion.div>
@@ -233,11 +220,11 @@ export default function About() {
               Explore Our Space
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-forest mb-4">
-              Our Beautiful Grounds
+              The Grounds
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Set on over 5 acres of pristine land in Nkubu, Meru County, our grounds offer 
-              diverse natural settings for every type of event and celebration.
+              Over 5 acres in Nkubu, Meru County, with lawns, hedged gardens,
+              mature trees and a river.
             </p>
           </motion.div>
 
@@ -323,28 +310,23 @@ export default function About() {
               className="order-1 lg:order-2"
             >
               <p className="text-gold-text font-medium tracking-widest uppercase text-sm mb-3">
-                Prime Location
+                Getting Here
               </p>
               <h2 className="font-heading text-3xl md:text-4xl text-forest mb-6">
-                Perfectly Situated in Meru County
+                In Nkubu, Meru County
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Located in the heart of Nkubu, GreenTulip Gardens enjoys a privileged 
-                  position that combines accessibility with natural serenity. Just a short 
-                  drive from Meru town, our venue offers an escape from the bustle while 
-                  remaining convenient for guests traveling from across Kenya.
+                  GreenTulip Gardens is in Nkubu, a short drive from Meru Town. The
+                  Location page has directions from the main highways, and there is
+                  parking on site.
                 </p>
                 <p>
-                  The cool highland climate of Meru County provides comfortable temperatures 
-                  year-round, making our gardens suitable for events in any season. The 
-                  fertile soil and abundant rainfall ensure our landscapes remain lush and 
-                  vibrant throughout the year.
+                  Rain happens, so tents are available on hire and there is an indoor
+                  space for events that need cover.
                 </p>
                 <p>
-                  With birdsong in the trees and the gentle sound of the river, 
-                  GreenTulip Gardens has a quiet, green atmosphere that is hard to 
-                  find elsewhere in the region.
+                  Birdsong in the trees and a river nearby keep the place quiet.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
@@ -378,8 +360,8 @@ export default function About() {
               Experiences at GreenTulip
             </h2>
             <p className="text-cream/80 max-w-2xl mx-auto">
-              From intimate ceremonies to grand celebrations, our versatile grounds 
-              accommodate a wide range of events and experiences.
+              Weddings, day outs, stays, corporate events and shoots all use the
+              same grounds.
             </p>
           </motion.div>
 
@@ -526,14 +508,14 @@ export default function About() {
             className="text-center mb-16"
           >
             <p className="text-gold-on-dark font-medium tracking-widest uppercase text-sm mb-3">
-              The GreenTulip Difference
+              At a Glance
             </p>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-cream">
               Why Choose Us
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -542,7 +524,7 @@ export default function About() {
             >
               <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">5+</div>
               <h3 className="font-heading text-xl mb-2">Acres of Gardens</h3>
-              <p className="text-cream/70 text-sm">Sprawling grounds with diverse landscapes for any event style</p>
+              <p className="text-cream/70 text-sm">Lawns, hedged gardens and mature trees to choose from</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -553,18 +535,7 @@ export default function About() {
             >
               <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">500+</div>
               <h3 className="font-heading text-xl mb-2">Events Hosted</h3>
-              <p className="text-cream/70 text-sm">A track record of successful celebrations and happy guests</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-center"
-            >
-              <div className="text-gold-on-dark text-5xl font-heading font-bold mb-4">100%</div>
-              <h3 className="font-heading text-xl mb-2">Dedication</h3>
-              <p className="text-cream/70 text-sm">Complete commitment to making your event perfect</p>
+              <p className="text-cream/70 text-sm">Weddings, picnics, meetings and photoshoots on the grounds</p>
             </motion.div>
           </div>
         </div>
