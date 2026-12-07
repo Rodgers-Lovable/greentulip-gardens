@@ -76,7 +76,7 @@ export default function Terms() {
                 <p className="text-muted-foreground mb-4">
                   Guests must adhere to the following rules:
                 </p>
-                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                <ul className="list-disc pl-6 text-muted-foreground *:not-first:mb-0 *:not-first:mt-2">
                   <li>Respect the natural environment and gardens</li>
                   <li>Music and loud activities must end by 10:00 PM</li>
                   <li>No smoking in indoor areas</li>

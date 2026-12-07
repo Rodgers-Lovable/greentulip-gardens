@@ -43,7 +43,7 @@ export default function Privacy() {
                 <p className="text-muted-foreground mb-4">
                   We may collect the following types of information:
                 </p>
-                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                <ul className="list-disc pl-6 text-muted-foreground *:not-first:mb-0 *:not-first:mt-2">
                   <li>
                     Personal information (name, email, phone number) provided
                     through our booking forms
@@ -63,7 +63,7 @@ export default function Privacy() {
                 <p className="text-muted-foreground mb-4">
                   We use your information to:
                 </p>
-                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                <ul className="list-disc pl-6 text-muted-foreground *:not-first:mb-0 *:not-first:mt-2">
                   <li>Process and respond to your booking enquiries</li>
                   <li>Communicate with you about your event or reservation</li>
                   <li>Improve our services and website experience</li>
@@ -92,7 +92,7 @@ export default function Privacy() {
                 <p className="text-muted-foreground mb-4">
                   You have the right to:
                 </p>
-                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                <ul className="list-disc pl-6 text-muted-foreground *:not-first:mb-0 *:not-first:mt-2">
                   <li>Access the personal information we hold about you</li>
                   <li>Request correction of inaccurate information</li>
                   <li>Request deletion of your personal information</li>

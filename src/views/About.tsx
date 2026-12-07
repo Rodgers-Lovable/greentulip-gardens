@@ -309,7 +309,7 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {experiences.map((exp, index) => (
-              <Reveal key={exp.title} delay={index * 0.1} className="bg-cream/10 backdrop-blur-sm rounded-2xl p-6 border border-cream/20 hover:bg-cream/15 transition-colors">
+              <Reveal key={exp.title} delay={index * 0.1} className="bg-cream/10 backdrop-blur-xs rounded-2xl p-6 border border-cream/20 hover:bg-cream/15 transition-colors">
                 <div className="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
                   <exp.icon className="h-6 w-6 text-gold-on-dark" />
                 </div>
@@ -379,7 +379,7 @@ export default function About() {
             {[...testimonials, ...testimonials].map((testimonial, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 w-[350px] bg-secondary rounded-2xl p-6 border border-forest/10"
+                className="shrink-0 w-[350px] bg-secondary rounded-2xl p-6 border border-forest/10"
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (

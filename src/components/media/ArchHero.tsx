@@ -20,12 +20,12 @@ export function ArchHero({ eyebrow, title, text, image, imageAlt, actions }: Arc
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
             {eyebrow}
           </p>
-          <h1 className="font-heading text-4xl font-semibold leading-tight text-forest md:text-5xl lg:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold leading-tight text-forest md:text-5xl md:leading-none lg:text-6xl">
             {title}
           </h1>
           <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">{text}</p>
           {actions && (
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row [&>*]:w-full sm:[&>*]:w-auto">
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row *:w-full sm:*:w-auto">
               {actions}
             </div>
           )}

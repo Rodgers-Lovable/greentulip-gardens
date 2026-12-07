@@ -19,10 +19,10 @@ export function ExperienceCard({ href, title, blurb }: ExperienceCardProps) {
           alt={image.alt}
           sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 80vw"
           aspectClassName="aspect-[5/6] lg:aspect-[2/3]"
-          className="[&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-105"
+          className="[&_img]:transition-transform [&_img]:duration-500 [&_img]:group-hover:scale-105"
         />
       )}
-      <h3 className="font-heading text-xl font-semibold text-forest transition-colors group-hover:text-gold-text lg:text-[22px]">
+      <h3 className="font-heading text-xl font-semibold text-forest transition-colors group-hover:text-gold-text lg:text-[22px] lg:leading-7">
         {title}
       </h3>
       <p className="text-sm leading-relaxed text-muted-foreground">{blurb}</p>

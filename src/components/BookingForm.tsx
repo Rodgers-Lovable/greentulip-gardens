@@ -178,7 +178,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
           />
           {/* Personal Details */}
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="space-y-2">
+            <div className="*:not-first:mt-2">
               <Label
                 htmlFor="fullName"
                 className="text-forest font-medium"
@@ -195,7 +195,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
                 }
               />
             </div>
-            <div className="space-y-2">
+            <div className="*:not-first:mt-2">
               <Label
                 htmlFor="phone"
                 className="text-forest font-medium"
@@ -214,7 +214,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="*:not-first:mt-2">
             <Label htmlFor="email" className="text-forest font-medium">
               Email Address <span className="text-gold-text">*</span>
             </Label>
@@ -231,7 +231,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
           </div>
 
           {/* Event Details */}
-          <div className="space-y-2">
+          <div className="*:not-first:mt-2">
             <Label
               htmlFor="eventType"
               className="text-forest font-medium"
@@ -259,7 +259,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
 
           {formData.eventType === "Accommodation" ? (
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-2">
+              <div className="*:not-first:mt-2">
                 <Label
                   htmlFor="checkInDate"
                   className="text-forest font-medium"
@@ -286,7 +286,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
                   }}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="*:not-first:mt-2">
                 <Label
                   htmlFor="checkOutDate"
                   className="text-forest font-medium"
@@ -316,7 +316,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-2">
+              <div className="*:not-first:mt-2">
                 <Label
                   htmlFor="preferredDate"
                   className="text-forest font-medium"
@@ -337,7 +337,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
                   }
                 />
               </div>
-              <div className="space-y-2">
+              <div className="*:not-first:mt-2">
                 <Label
                   htmlFor="alternativeDate"
                   className="text-forest font-medium"
@@ -361,7 +361,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
           )}
 
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="space-y-2">
+            <div className="*:not-first:mt-2">
               <Label
                 htmlFor="guests"
                 className="text-forest font-medium"
@@ -379,7 +379,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
                 }
               />
             </div>
-            <div className="space-y-2">
+            <div className="*:not-first:mt-2">
               <Label
                 htmlFor="budget"
                 className="text-forest font-medium"
@@ -409,7 +409,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="*:not-first:mt-2">
             <Label
               htmlFor="message"
               className="text-forest font-medium"

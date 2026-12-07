@@ -9,20 +9,20 @@ import './globals.css'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-heading',
+  variable: '--font-playfair',
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
 })
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-body',
+  variable: '--font-inter',
   weight: ['300', '400', '500', '600', '700'],
 })
 
 const caveat = Caveat({
   subsets: ['latin'],
-  variable: '--font-handwriting',
+  variable: '--font-caveat',
   weight: ['500'],
 })
 

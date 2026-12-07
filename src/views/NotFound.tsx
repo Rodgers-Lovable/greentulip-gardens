@@ -8,7 +8,7 @@ const NotFound = () => {
   return (
     <>
       <NotFoundLogger />
-      <div className="min-h-[80vh] flex items-center justify-center bg-gradient-to-b from-background to-secondary/30 px-4">
+      <div className="min-h-[80vh] flex items-center justify-center bg-linear-to-b from-background to-secondary/30 px-4">
         <div className="text-center max-w-xl mx-auto">
           {/* Decorative leaf element */}
           <Reveal eager from="pop" duration={0.6} className="mb-8">
@@ -28,12 +28,12 @@ const NotFound = () => {
           </Reveal>
 
           {/* Main Heading */}
-          <Reveal eager as="h1" delay={0.2} duration={0.5} className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight">
+          <Reveal eager as="h1" delay={0.2} duration={0.5} className="font-heading text-3xl md:text-4xl lg:text-5xl text-foreground mb-6 leading-tight md:leading-none">
             You've stepped off the garden path
           </Reveal>
 
           {/* Supporting Text */}
-          <Reveal eager as="p" delay={0.3} duration={0.5} className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed">
+          <Reveal eager as="p" delay={0.3} duration={0.5} className="text-muted-foreground text-lg md:text-xl mb-10 max-w-md mx-auto leading-relaxed md:leading-7">
             The page you're looking for doesn't exist, but you're still welcome here.
           </Reveal>
 
@@ -64,7 +64,7 @@ const NotFound = () => {
           </Reveal>
 
           {/* Subtle decorative line */}
-          <Reveal eager from="grow" delay={0.6} duration={0.8} className="mt-16 w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto" />
+          <Reveal eager from="grow" delay={0.6} duration={0.8} className="mt-16 w-24 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent mx-auto" />
         </div>
       </div>
     </>
