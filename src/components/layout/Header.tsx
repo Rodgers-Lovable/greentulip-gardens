@@ -113,6 +113,8 @@ export function Header() {
             className="lg:hidden p-2"
             onClick={() => setMenuOpenPath(isMobileMenuOpen ? null : pathname)}
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? (
               <X className={cn("h-6 w-6", isScrolled ? "text-forest" : "text-cream")} />
@@ -125,6 +127,8 @@ export function Header() {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-menu"
+        inert={!isMobileMenuOpen}
         className={cn(
           "lg:hidden absolute top-full left-0 right-0 bg-cream shadow-large transition-all duration-300 overflow-hidden",
           isMobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
