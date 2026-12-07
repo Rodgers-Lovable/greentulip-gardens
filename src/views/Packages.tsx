@@ -94,7 +94,7 @@ export default function Packages() {
       />
 
       {/* Packages Grid */}
-      <section className="section-padding bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 bg-cream">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {packages.map((pkg, index) => (

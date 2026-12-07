@@ -30,8 +30,8 @@ export default function Experiences() {
       />
 
       {/* Experience cards */}
-      <section className="bg-cream px-5 pb-12 pt-4 md:px-8 md:pb-16">
-        <div className="container mx-auto px-0">
+      <section className="bg-cream pb-12 pt-4 md:pb-16">
+        <div className="container mx-auto px-5 md:px-8 xl:px-24">
           <SwipeStrip label="Experiences" gridClassName="md:grid-cols-3 lg:grid-cols-5">
             {experiences.map((experience) => (
               <ExperienceCard

@@ -45,7 +45,7 @@ export default function Location() {
       />
 
       {/* Map Section */}
-      <section className="section-padding bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 bg-cream">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12">
             <motion.div

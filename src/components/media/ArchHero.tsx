@@ -15,8 +15,8 @@ interface ArchHeroProps {
 export function ArchHero({ eyebrow, title, text, image, imageAlt, actions }: ArchHeroProps) {
   return (
     <section className="bg-cream pb-12 pt-28 md:pb-20 md:pt-36">
-      <div className="container mx-auto grid items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-4 md:gap-6 lg:order-1">
+      <div className="container mx-auto grid items-center gap-8 px-5 md:px-8 xl:px-24 lg:grid-cols-2 lg:gap-16">
+        <div className="flex flex-col gap-4 md:gap-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
             {eyebrow}
           </p>
@@ -36,7 +36,7 @@ export function ArchHero({ eyebrow, title, text, image, imageAlt, actions }: Arc
           sizes="(min-width: 1024px) 480px, (min-width: 768px) 60vw, 100vw"
           preload
           keyline
-          className="mx-auto w-full max-w-md lg:order-2 lg:max-w-[480px] lg:ml-auto lg:mr-0"
+          className="order-first mx-auto w-full max-w-md lg:order-last lg:ml-auto lg:mr-0 lg:max-w-[480px]"
           aspectClassName="aspect-[5/6] md:aspect-[23/30]"
         />
       </div>

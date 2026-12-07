@@ -175,7 +175,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
       />
 
       {/* Booking Form Section */}
-      <section className="section-padding px-3 sm:px-4 bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 px-3 sm:px-4 bg-cream">
         <div className="container mx-auto max-w-6xl px-0 sm:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Form */}

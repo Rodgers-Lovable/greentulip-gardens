@@ -63,8 +63,8 @@ export default function Index() {
       />
 
       {/* Introduction Section */}
-      <section className="bg-cream px-5 pb-16 pt-4 md:px-8 md:pb-24 lg:px-16 lg:pb-32">
-        <div className="container mx-auto grid items-center gap-12 px-0 lg:grid-cols-2 lg:gap-20">
+      <section className="bg-cream pb-16 pt-4 md:pb-24 lg:pb-32">
+        <div className="container mx-auto grid items-center gap-12 px-5 md:px-8 xl:px-24 lg:grid-cols-2 lg:gap-20">
           <PhotoCollage
             large={{ src: collageLarge, alt: "Lawn path between clipped hedges" }}
             wide={{ src: collageWide, alt: "The river running past the property" }}
@@ -98,7 +98,7 @@ export default function Index() {
 
       {/* Experiences Section */}
       <section className="bg-secondary py-16 md:py-24 lg:py-32">
-        <div className="container mx-auto px-5 md:px-8">
+        <div className="container mx-auto px-5 md:px-8 xl:px-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

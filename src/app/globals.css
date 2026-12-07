@@ -101,6 +101,14 @@
     @apply px-4 py-16 md:px-8 md:py-24 lg:px-16 lg:py-32;
   }
 
+  /* Keeps phone gutters at 20px with section-padding's 16px. */
+  @media (max-width: 639px) {
+    .container {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+  }
+
   .container-narrow {
     @apply max-w-4xl mx-auto;
   }

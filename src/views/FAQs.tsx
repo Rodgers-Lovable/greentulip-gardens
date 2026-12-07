@@ -23,7 +23,7 @@ export default function FAQs() {
       />
 
       {/* FAQs Section */}
-      <section className="section-padding px-3 sm:px-4 bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 px-3 sm:px-4 bg-cream">
         <div className="container mx-auto max-w-4xl px-0 sm:px-8">
           {faqCategories.map((category, categoryIndex) => (
             <motion.div

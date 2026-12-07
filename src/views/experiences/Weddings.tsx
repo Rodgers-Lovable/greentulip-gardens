@@ -156,13 +156,13 @@ export default function Weddings() {
       </section>
 
       {/* Day timeline */}
-      <section className="bg-cream px-5 pb-16 md:px-8 md:pb-24 lg:px-16 lg:pb-32">
-        <div className="container mx-auto px-0">
+      <section className="bg-cream pb-16 md:pb-24 lg:pb-32">
+        <div className="container mx-auto px-5 md:px-8 xl:px-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 max-w-2xl"
+            className="mb-12 max-w-3xl"
           >
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">
               Weddings

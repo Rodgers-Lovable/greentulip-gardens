@@ -225,7 +225,7 @@ export default function Gallery() {
       />
 
       {/* Gallery Section */}
-      <section className="section-padding px-3 sm:px-4 bg-cream">
+      <section className="section-padding pt-4 md:pt-6 lg:pt-8 px-3 sm:px-4 bg-cream">
         <div className="container mx-auto px-0 sm:px-8">
           {/* Category Filter */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
