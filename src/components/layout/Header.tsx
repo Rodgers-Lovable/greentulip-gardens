@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
@@ -18,22 +18,21 @@ const navigation = [
   { name: "FAQs", href: "/faqs" },
 ];
 
+const subscribeToScroll = (callback: () => void) => {
+  window.addEventListener("scroll", callback);
+  return () => window.removeEventListener("scroll", callback);
+};
+const getIsScrolled = () => window.scrollY > 20;
+const getServerIsScrolled = () => false;
+
 export function Header() {
   const { company } = companyData;
   const pathname = usePathname();
 
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
+  const isScrolled = useSyncExternalStore(subscribeToScroll, getIsScrolled, getServerIsScrolled);
+  // Menu counts as open only on the page where it was opened, so it closes on navigation.
+  const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null);
+  const isMobileMenuOpen = menuOpenPath === pathname;
 
   return (
     <header
@@ -112,7 +111,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={() => setMenuOpenPath(isMobileMenuOpen ? null : pathname)}
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { addDays, format, parseISO } from "date-fns";
 import { Phone, Mail, Clock, MapPin, MessageCircle } from "lucide-react";
@@ -41,6 +41,9 @@ const budgetRanges = [
 ];
 
 const toInputDate = (date: Date) => format(date, "yyyy-MM-dd");
+const subscribeNever = () => () => {};
+const getToday = () => toInputDate(new Date());
+const getServerToday = () => "";
 const dayAfter = (value: string) => toInputDate(addDays(parseISO(value), 1));
 
 export default function BookNow() {
@@ -63,11 +66,9 @@ export default function BookNow() {
   });
 
   // Set after mount so the pre-rendered page doesn't carry the build date.
-  const [today, setToday] = useState("");
+  const today = useSyncExternalStore(subscribeNever, getToday, getServerToday);
 
   useEffect(() => {
-    setToday(toInputDate(new Date()));
-
     // Track page view for booking page
     umami.trackEvent('booking-page-view');
   }, []);
