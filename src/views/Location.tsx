@@ -5,7 +5,7 @@ import { MapPin, Car, Clock, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import heroImage from "@/assets/images/image_1.jpg";
+import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
 import companyData from "@/data/company.json";
 
 const directions = [

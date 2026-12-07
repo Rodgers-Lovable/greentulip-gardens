@@ -6,7 +6,26 @@ import { X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-import heroImage from "@/assets/images/image_1.jpg";
+import heroImage from "@/assets/images/reception-tent-table.jpg";
+import ceremonyHedgeImage from "@/assets/images/ceremony-tent-hedge.jpg";
+import ceremonyPalmsImage from "@/assets/images/ceremony-tent-palms.jpg";
+import refreshmentBarImage from "@/assets/images/refreshment-bar.jpg";
+import cottagesLawnImage from "@/assets/images/cottages-front-lawn.jpg";
+import cottageGardenImage from "@/assets/images/cottage-garden-wall.jpg";
+import roomSafariImage from "@/assets/images/room-safari-painting.jpg";
+import drivewayImage from "@/assets/images/driveway-terraced-garden.jpg";
+import groundsImage from "@/assets/images/grounds.jpeg";
+import grounds1Image from "@/assets/images/grounds1.jpeg";
+import grounds2Image from "@/assets/images/grounds2.jpeg";
+import tulipImage from "@/assets/images/tulip.jpg";
+import riverImage from "@/assets/images/river.jpg";
+import handshakeImage from "@/assets/images/handshake.jpg";
+import loungeImage from "@/assets/images/lounge.jpeg";
+import image3 from "@/assets/images/image_3.jpg";
+import image4 from "@/assets/images/image_4.jpg";
+import image5 from "@/assets/images/image_5.jpg";
+import accommodation2Image from "@/assets/images/accomodation2.jpeg";
+import room1Image from "@/assets/images/room1.jpeg";
 
 const categories = [
   'All',
@@ -17,20 +36,27 @@ const categories = [
   'Nature & Grounds',
 ];
 
-// Using the hero image as placeholder for all gallery items
 const galleryItems = [
-  { id: 1, category: 'Weddings', title: 'Garden Wedding Ceremony' },
-  { id: 2, category: 'Weddings', title: 'Reception Setup' },
-  { id: 3, category: 'Picnics & Day Outs', title: 'Family Picnic' },
-  { id: 4, category: 'Nature & Grounds', title: 'Garden Pathway' },
-  { id: 5, category: 'Accommodation', title: 'Cottage Exterior' },
-  { id: 6, category: 'Team Building', title: 'Corporate Retreat' },
-  { id: 7, category: 'Weddings', title: 'Bridal Photoshoot' },
-  { id: 8, category: 'Nature & Grounds', title: 'Sunset View' },
-  { id: 9, category: 'Picnics & Day Outs', title: 'Birthday Celebration' },
-  { id: 10, category: 'Accommodation', title: 'Room Interior' },
-  { id: 11, category: 'Nature & Grounds', title: 'Flower Gardens' },
-  { id: 12, category: 'Team Building', title: 'Outdoor Workshop' },
+  { id: 1, category: 'Weddings', title: 'Garden Wedding Ceremony', image: ceremonyHedgeImage, alt: 'Ceremony tent with white chairs beside a hedge' },
+  { id: 2, category: 'Weddings', title: 'Reception Setup', image: heroImage, alt: 'Reception tent with a long table and gold chairs' },
+  { id: 3, category: 'Weddings', title: 'Ceremony Under the Palms', image: ceremonyPalmsImage, alt: 'Ceremony chairs under the palm trees' },
+  { id: 4, category: 'Weddings', title: 'Refreshment Bar', image: refreshmentBarImage, alt: 'Refreshment bar with juice and fruit cups on a red carpet' },
+  { id: 5, category: 'Picnics & Day Outs', title: 'Family Picnic', image: grounds2Image, alt: 'Curved lawn path between trimmed hedges' },
+  { id: 6, category: 'Picnics & Day Outs', title: 'Riverside Picnic Spot', image: riverImage, alt: 'Rocky stream running through the woods' },
+  { id: 7, category: 'Nature & Grounds', title: 'Garden Pathway', image: drivewayImage, alt: 'Dirt driveway beside manicured hedges and a terraced garden' },
+  { id: 8, category: 'Accommodation', title: 'Cottage Exterior', image: cottagesLawnImage, alt: 'Row of cottages with a stepping-stone lawn' },
+  { id: 9, category: 'Accommodation', title: 'Cottage Garden', image: cottageGardenImage, alt: 'Cottage behind a red-leaf shrub and carved stone wall' },
+  { id: 10, category: 'Accommodation', title: 'Room Interior', image: roomSafariImage, alt: 'Bedroom with a double bed and safari painting' },
+  { id: 11, category: 'Accommodation', title: 'Cottages from Above', image: accommodation2Image, alt: 'Cottage entrance behind a carved stone wall' },
+  { id: 12, category: 'Accommodation', title: 'Guest Room', image: room1Image, alt: 'Guest bedroom with a safari painting' },
+  { id: 13, category: 'Team Building', title: 'Corporate Retreat', image: handshakeImage, alt: 'Two people shaking hands' },
+  { id: 14, category: 'Team Building', title: 'Outdoor Workshop', image: image4, alt: 'Cycad and trimmed hedges in the garden' },
+  { id: 15, category: 'Team Building', title: 'Dining Lounge', image: loungeImage, alt: 'Dining lounge with stone walls and wooden chairs' },
+  { id: 16, category: 'Nature & Grounds', title: 'Flower Gardens', image: tulipImage, alt: 'Tulip gardens in bloom' },
+  { id: 17, category: 'Nature & Grounds', title: 'Terraced Lawns', image: groundsImage, alt: 'Terraced lawns with trimmed hedges' },
+  { id: 18, category: 'Nature & Grounds', title: 'Formal Garden', image: grounds1Image, alt: 'Formal garden bed with trimmed hedges' },
+  { id: 19, category: 'Nature & Grounds', title: 'Hedge Garden', image: image3, alt: 'Hedge-lined garden with banana trees' },
+  { id: 20, category: 'Nature & Grounds', title: 'Open Lawn', image: image5, alt: 'Open lawn beside a tall hedge' },
 ];
 
 export default function Gallery() {
@@ -108,8 +134,8 @@ export default function Gallery() {
                 >
                   <div className="relative aspect-square rounded-xl overflow-hidden">
                     <img
-                      src={heroImage.src}
-                      alt={item.title}
+                      src={item.image.src}
+                      alt={item.alt}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-forest-dark/0 group-hover:bg-forest-dark/60 transition-colors duration-300 flex items-end">
@@ -150,8 +176,8 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={heroImage.src}
-                alt={selectedImage.title}
+                src={selectedImage.image.src}
+                alt={selectedImage.alt}
                 className="w-full rounded-2xl"
               />
               <div className="mt-4 text-center">

@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 import { Leaf, Award, Heart, Users, MapPin, Trees, Sun, Mountain, Sparkles, Camera, PartyPopper, Home, UsersRound } from 'lucide-react';
 
 import heroImage from '@/assets/images/image_1.jpg';
-import hero1Image from '@/assets/images/image_6.jpg';
-import groundsImage from '@/assets/images/grounds.jpeg';
+import hero1Image from '@/assets/images/cottage-garden-wall.jpg';
+import groundsImage from '@/assets/images/driveway-terraced-garden.jpg';
 import grounds1Image from '@/assets/images/grounds1.jpeg';
 import grounds2Image from '@/assets/images/grounds2.jpeg';
 import riverImage from '@/assets/images/river.jpg';
@@ -212,7 +212,7 @@ export default function About() {
             >
               <img
                 src={hero1Image.src}
-                alt="GreenTulip Gardens"
+                alt="Cottage behind a carved stone garden wall"
                 className="w-full h-full object-cover"
               />
             </motion.div>
@@ -249,7 +249,7 @@ export default function About() {
               viewport={{ once: true }}
               className="rounded-2xl overflow-hidden aspect-[4/3]"
             >
-              <img src={groundsImage.src} alt="GreenTulip Gardens Grounds" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <img src={groundsImage.src} alt="Driveway and terraced formal garden" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -258,7 +258,7 @@ export default function About() {
               transition={{ delay: 0.1 }}
               className="rounded-2xl overflow-hidden aspect-[4/3]"
             >
-              <img src={grounds1Image.src} alt="Garden Pathways" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <img src={grounds1Image.src} alt="Garden lawns and pathways" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

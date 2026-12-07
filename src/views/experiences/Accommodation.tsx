@@ -7,21 +7,22 @@ import { Building, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 import { cn } from '@/lib/utils';
-import heroImage from '@/assets/hero-home.jpg';
-import accomImg1 from '@/assets/images/accomodation.jpeg';
-import accomImg2 from '@/assets/images/accomodation1.jpeg';
-import accomImg3 from '@/assets/images/accomodation2.jpeg';
-import accomImg4 from '@/assets/images/accomodation3.jpeg';
-import accomImg5 from '@/assets/images/room.jpeg';
-import accomImg6 from '@/assets/images/room1.jpeg';
+import heroImage from '@/assets/images/cottages-front-lawn.jpg';
+import introImage from '@/assets/images/room-safari-painting.jpg';
+import accomImg1 from '@/assets/images/cottages-front-lawn.jpg';
+import accomImg2 from '@/assets/images/room-safari-painting.jpg';
+import accomImg3 from '@/assets/images/cottage-garden-wall.jpg';
+import accomImg4 from '@/assets/images/accomodation1.jpeg';
+import accomImg5 from '@/assets/images/accomodation2.jpeg';
+import accomImg6 from '@/assets/images/room.jpeg';
 
 const galleryImages = [
-  { src: accomImg1, alt: 'Comfortable cottage exterior' },
-  { src: accomImg2, alt: 'Cozy bedroom with garden views' },
-  { src: accomImg3, alt: 'Spacious accommodation interior' },
-  { src: accomImg4, alt: 'Relaxing guest quarters' },
-  { src: accomImg5, alt: 'Well-appointed guest room' },
-  { src: accomImg6, alt: 'Peaceful sleeping quarters' },
+  { src: accomImg1, alt: 'cottage exterior' },
+  { src: accomImg2, alt: 'Bedroom with a double bed and safari painting' },
+  { src: accomImg3, alt: 'Cottage behind a carved stone garden wall' },
+  { src: accomImg4, alt: 'Cottage front with stepping-stone lawn' },
+  { src: accomImg5, alt: 'Cottage entrance behind a carved stone wall' },
+  { src: accomImg6, alt: 'Double bed with dark headboard and safari painting' },
 ];
 
 const features = [
@@ -162,8 +163,8 @@ export default function Accommodation() {
               viewport={{ once: true }}
             >
               <img
-                src={heroImage.src}
-                alt="Accommodation at GreenTulip Gardens"
+                src={introImage.src}
+                alt="Guest bedroom with a safari painting"
                 className="rounded-2xl shadow-large"
               />
             </motion.div>

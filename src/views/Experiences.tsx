@@ -16,11 +16,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { QuoteModal } from "@/components/QuoteModal";
 
-import heroImage from "@/assets/images/image_1.jpg";
-import weddingImage from "@/assets/images/image_1.jpg";
-import pickinImage from "@/assets/images/image_1.jpg";
-import roomImage from "@/assets/images/room.jpeg";
+import heroImage from "@/assets/images/ceremony-tent-hedge.jpg";
+import weddingsCardImage from "@/assets/images/ceremony-tent-palms.jpg";
+import picnicsCardImage from "@/assets/images/refreshment-bar.jpg";
+import accommodationCardImage from "@/assets/images/cottages-front-lawn.jpg";
+import teamBuildingCardImage from "@/assets/images/handshake.jpg";
+import photoshootsCardImage from "@/assets/images/tulip.jpg";
 import experiencesData from "@/data/experiences.json";
+
+const cardImages: Record<string, { src: string }> = {
+  "/experiences/weddings": weddingsCardImage,
+  "/experiences/picnics": picnicsCardImage,
+  "/experiences/accommodation": accommodationCardImage,
+  "/experiences/team-building": teamBuildingCardImage,
+  "/experiences/photoshoots": photoshootsCardImage,
+};
 
 export default function Experiences() {
   const { experiences } = experiencesData;
@@ -117,7 +127,7 @@ export default function Experiences() {
                 <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                   <div className="bg-secondary rounded-2xl aspect-[4/3] overflow-hidden">
                     <img
-                      src={heroImage.src}
+                      src={(cardImages[experience.href] ?? heroImage).src}
                       alt={experience.title}
                       className="w-full h-full object-cover"
                     />

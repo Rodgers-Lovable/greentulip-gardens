@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteModal } from "@/components/QuoteModal";
-import heroImage from "@/assets/images/grounds.jpeg";
-import hero1Image from "@/assets/images/image_1.jpg";
+import heroImage from "@/assets/images/driveway-terraced-garden.jpg";
+import hero1Image from "@/assets/images/cottages-front-lawn.jpg";
 import companyData from "@/data/company.json";
 
 const experiences = [

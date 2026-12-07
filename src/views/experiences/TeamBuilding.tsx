@@ -7,21 +7,18 @@ import { Users, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QuoteModal } from '@/components/QuoteModal';
 import { cn } from '@/lib/utils';
-import heroImage from '@/assets/hero-home.jpg';
-import teamImg1 from '@/assets/images/handshake.jpg';
-import teamImg2 from '@/assets/images/lounge.jpeg';
+import heroImage from '@/assets/images/handshake.jpg';
+import introImage from '@/assets/images/lounge.jpeg';
+import teamImg1 from '@/assets/images/image_4.jpg';
+import teamImg2 from '@/assets/images/image_5.jpg';
 import teamImg3 from '@/assets/images/grounds.jpeg';
-import teamImg4 from '@/assets/images/grounds2.jpeg';
-import teamImg5 from '@/assets/images/image_4.jpg';
-import teamImg6 from '@/assets/images/image_5.jpg';
+import teamImg4 from '@/assets/images/lounge.jpeg';
 
 const galleryImages = [
-  { src: teamImg1, alt: 'Team collaboration and bonding' },
-  { src: teamImg2, alt: 'Conference and meeting lounge' },
-  { src: teamImg3, alt: 'Outdoor team activity area' },
-  { src: teamImg4, alt: 'Spacious grounds for group events' },
-  { src: teamImg5, alt: 'Team building venue setting' },
-  { src: teamImg6, alt: 'Corporate retreat environment' },
+  { src: teamImg1, alt: 'Cycad and trimmed hedges in the garden' },
+  { src: teamImg2, alt: 'Open lawn beside a tall hedge' },
+  { src: teamImg3, alt: 'Terraced lawns with trimmed hedges' },
+  { src: teamImg4, alt: 'Dining lounge with stone walls and wooden chairs' },
 ];
 
 const features = [
@@ -125,7 +122,7 @@ export default function TeamBuilding() {
               </ul>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src={heroImage.src} alt="Team Building at GreenTulip Gardens" className="rounded-2xl shadow-large" />
+              <img src={introImage.src} alt="Dining lounge with stone walls and wooden chairs" className="rounded-2xl shadow-large" />
             </motion.div>
           </div>
         </div>
@@ -138,7 +135,7 @@ export default function TeamBuilding() {
             <h2 className="font-heading text-3xl md:text-4xl text-forest mb-4">Team Building Spaces</h2>
             <p className="text-muted-foreground">See our facilities for corporate retreats and team events</p>
           </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
               <motion.div
                 key={index}
@@ -146,18 +143,12 @@ export default function TeamBuilding() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={cn(
-                  'overflow-hidden rounded-xl',
-                  index === 0 && 'md:col-span-2 md:row-span-2'
-                )}
+                className="overflow-hidden rounded-xl"
               >
                 <img
                   src={image.src.src}
                   alt={image.alt}
-                  className={cn(
-                    'w-full object-cover hover:scale-105 transition-transform duration-500',
-                    index === 0 ? 'h-64 md:h-full' : 'h-48 md:h-64'
-                  )}
+                  className="w-full object-cover hover:scale-105 transition-transform duration-500 h-48 md:h-64"
                 />
               </motion.div>
             ))}
