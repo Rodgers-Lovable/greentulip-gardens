@@ -139,7 +139,7 @@ export default function Location() {
                       </a>
                       <p>{", "}</p>
                       <a
-                        href={`tel:${company.contact.phone}`}
+                        href={`tel:${company.contact.phone1}`}
                         className="text-gold-text text-sm hover:underline"
                       >
                         Call {company.contact.phone1}
