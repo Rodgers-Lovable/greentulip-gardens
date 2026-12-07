@@ -81,6 +81,11 @@
           "addressLocality": "Meru County",
           "addressCountry": "KE"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -0.04890969995060542,
+          "longitude": 37.63956147547471
+        },
         "telephone": "+254781289226",
         "email": "info@greentulip.co.ke",
         "url": "https://greentulip.co.ke",
@@ -89,11 +94,47 @@
           "https://www.instagram.com/greentulip_gardens/"
         ],
         "amenityFeature": [
-          "Garden Setting",
-          "Wedding Services",
-          "Corporate Events",
-          "Catering Services",
-          "Photography Areas"
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Garden Setting",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Wedding Services",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Corporate Events",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Catering Services",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Photography Areas",
+            "value": true
+          }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "07:00",
+            "closes": "22:00"
+          }
         ]
       }
     }

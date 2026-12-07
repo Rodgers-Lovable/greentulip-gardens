@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import FAQs from '@/views/FAQs'
+import { faqCategories } from '@/data/faqs'
 
 export const metadata: Metadata = {
   title: 'FAQs - Frequently Asked Questions',
@@ -8,6 +9,26 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://greentulip.co.ke/faqs' },
 }
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqCategories.flatMap((category) =>
+    category.questions.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  ),
+}
+
 export default function Page() {
-  return <FAQs />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <FAQs />
+    </>
+  )
 }
