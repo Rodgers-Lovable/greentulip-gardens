@@ -14,7 +14,7 @@ interface Star {
 
 const tones = ['#d99a1c', '#b9770e', '#f0c14b', '#0f7a55']
 
-function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+export function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
   ctx.beginPath()
   for (let i = 0; i < 10; i++) {
     const a = (Math.PI / 5) * i - Math.PI / 2
