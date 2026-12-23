@@ -11,6 +11,7 @@ import companyLogo from "@/assets/logo-trimmed.png";
 import { TopBar } from "./TopBar";
 import { ExperiencesMenu } from "./ExperiencesMenu";
 import { FairyLights } from "@/components/seasons/FairyLights";
+import { HeaderTrim } from "@/components/seasons/HeaderTrim";
 import { experienceMenu, noPackagesNote } from "@/lib/experience-menu";
 import companyData from "../../data/company.json";
 
@@ -95,6 +96,7 @@ export function Header() {
         </div>
       </nav>
       <FairyLights />
+      <HeaderTrim />
 
       {/* Mobile Menu */}
       <div

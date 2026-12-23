@@ -3,15 +3,34 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Gift, PartyPopper, X } from 'lucide-react'
+import { Egg, Gift, Heart, PartyPopper, X, type LucideIcon } from 'lucide-react'
+import type { StaticImageData } from 'next/image'
+import type { ComponentType } from 'react'
 import { ArchImage } from '@/components/media/ArchImage'
 import { Button } from '@/components/ui/button'
 import { posterHref, seasons } from '@/content/seasons'
 import { getEndingYear } from '@/lib/seasons'
-import posterImage from '@/assets/images/cottages-front-lawn.jpg'
-import { ChristmasFrame, NewYearFrame } from './PosterFrames'
+import lawnImage from '@/assets/images/cottages-front-lawn.jpg'
+import tulipImage from '@/assets/images/tulip.jpg'
+import groundsImage from '@/assets/images/grounds1.jpeg'
+import { ChristmasFrame, EasterFrame, NewYearFrame, ValentinesFrame } from './PosterFrames'
 import { ConfettiCanvas } from './ConfettiCanvas'
+import { HeartsBurstCanvas } from './HeartsCanvas'
 import { useSeason } from './SeasonProvider'
+
+interface PosterLook {
+  icon: LucideIcon
+  frame: ComponentType
+  image: StaticImageData
+  alt: string
+}
+
+const looks: Record<string, PosterLook> = {
+  christmas: { icon: Gift, frame: ChristmasFrame, image: lawnImage, alt: 'Cottages beside the front lawn at GreenTulip Gardens' },
+  newyear: { icon: PartyPopper, frame: NewYearFrame, image: lawnImage, alt: 'Cottages beside the front lawn at GreenTulip Gardens' },
+  valentines: { icon: Heart, frame: ValentinesFrame, image: tulipImage, alt: 'A pink flower in bloom in the garden' },
+  easter: { icon: Egg, frame: EasterFrame, image: groundsImage, alt: 'Manicured lawn and flower beds in the grounds of GreenTulip Gardens' },
+}
 
 const SHOW_DELAY_MS = 3000
 const CONFETTI_MS = 5000
@@ -22,13 +41,14 @@ export function SeasonPoster() {
   return <Poster key={`${state.season}-${state.preview}`} season={state.season} preview={state.preview} />
 }
 
-function ConfettiBurst() {
+function Burst({ season }: { season: string }) {
   const [done, setDone] = useState(false)
   useEffect(() => {
     const t = setTimeout(() => setDone(true), CONFETTI_MS)
     return () => clearTimeout(t)
   }, [])
-  return done ? null : <ConfettiCanvas />
+  if (done) return null
+  return season === 'valentines' ? <HeartsBurstCanvas /> : <ConfettiCanvas />
 }
 
 function Poster({ season, preview }: { season: string; preview: boolean }) {
@@ -72,12 +92,12 @@ function Poster({ season, preview }: { season: string; preview: boolean }) {
 
   const years = { ending, next: ending + 1 }
   const heading = config.poster.heading(years)
-  const Icon = season === 'christmas' ? Gift : PartyPopper
-  const Frame = season === 'christmas' ? ChristmasFrame : NewYearFrame
+  const look = looks[season] ?? looks.newyear
+  const { icon: Icon, frame: Frame } = look
 
   return (
     <>
-      {season === 'newyear' && !reduced && <ConfettiBurst />}
+      {(season === 'newyear' || season === 'valentines') && !reduced && <Burst season={season} />}
       <motion.div
         role="dialog"
         aria-label={heading}
@@ -99,8 +119,8 @@ function Poster({ season, preview }: { season: string; preview: boolean }) {
         <div className="flex gap-3 sm:flex-col">
           <div className="relative w-24 shrink-0 sm:w-full">
             <ArchImage
-              src={posterImage}
-              alt="Cottages beside the front lawn at GreenTulip Gardens"
+              src={look.image}
+              alt={look.alt}
               sizes="(min-width: 640px) 320px, 96px"
               aspectClassName="aspect-4/3"
             />

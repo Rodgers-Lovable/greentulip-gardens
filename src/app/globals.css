@@ -272,6 +272,28 @@
     --gold-text: 0 65% 36%;
   }
 
+  html[data-season='valentines'] {
+    --bar: 340 68% 26%;
+    --season-divider: 345 80% 82%;
+    --primary: 340 66% 30%;
+    --ring: 340 66% 30%;
+    --cta: 340 66% 32%;
+    --cta-foreground: 40 33% 98%;
+    --cta-hover: 340 66% 26%;
+    --gold-text: 340 66% 34%;
+  }
+
+  html[data-season='easter'] {
+    --bar: 275 36% 27%;
+    --season-divider: 48 92% 72%;
+    --primary: 275 36% 30%;
+    --ring: 275 36% 30%;
+    --cta: 275 40% 38%;
+    --cta-foreground: 40 33% 98%;
+    --cta-hover: 275 40% 30%;
+    --gold-text: 275 40% 36%;
+  }
+
   html[data-season='newyear'] {
     --bar: 225 50% 12%;
     --season-divider: 40 75% 55%;
@@ -284,12 +306,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-season='christmas'][data-season-phase='full'] .season-shimmer {
+  :is(html[data-season='christmas'], html[data-season='valentines'])[data-season-phase='full'] .season-shimmer {
     position: relative;
     overflow: hidden;
   }
 
-  html[data-season='christmas'][data-season-phase='full'] .season-shimmer::after {
+  :is(html[data-season='christmas'], html[data-season='valentines'])[data-season-phase='full'] .season-shimmer::after {
     content: '';
     position: absolute;
     inset: 0;

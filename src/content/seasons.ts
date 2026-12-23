@@ -1,4 +1,4 @@
-import type { SeasonWindow } from "@/lib/seasons";
+import { getEasterWindow, type SeasonWindow } from "@/lib/seasons";
 
 export interface SeasonContent extends SeasonWindow {
   label: string;
@@ -11,12 +11,41 @@ export interface SeasonContent extends SeasonWindow {
 
 export const seasons: SeasonContent[] = [
   {
+    id: "valentines",
+    label: "Valentine's Day",
+    enabled: true,
+    start: { month: 2, day: 11 },
+    end: { month: 2, day: 14 },
+    leadDays: 3,
+    priority: 10,
+    poster: {
+      heading: () => "Happy Valentine's Day from GreenTulip Gardens",
+      body: () =>
+        "Love grows well outdoors. Bring someone special for a quiet afternoon in the garden.",
+      cta: "Plan a visit",
+    },
+  },
+  {
+    id: "easter",
+    label: "Easter",
+    enabled: true,
+    window: getEasterWindow,
+    leadDays: 3,
+    priority: 10,
+    poster: {
+      heading: () => "Happy Easter from GreenTulip Gardens",
+      body: () =>
+        "Wishing you and your family a peaceful Easter. Come spend a quiet day in the garden.",
+      cta: "Plan a visit",
+    },
+  },
+  {
     id: "christmas",
     label: "Christmas",
     enabled: true,
-    start: { month: 12, day: 20 },
+    start: { month: 12, day: 22 },
     end: { month: 12, day: 26 },
-    leadDays: 7,
+    leadDays: 3,
     priority: 10,
     poster: {
       heading: () => "Merry Christmas from GreenTulip Gardens",
@@ -31,7 +60,7 @@ export const seasons: SeasonContent[] = [
     enabled: true,
     start: { month: 12, day: 31 },
     end: { month: 1, day: 2 },
-    leadDays: 7,
+    leadDays: 3,
     priority: 20,
     poster: {
       heading: ({ next }) => `Happy New Year ${next}`,

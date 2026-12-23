@@ -8,9 +8,11 @@ export interface MonthDay {
 export interface SeasonWindow {
   id: string;
   enabled: boolean;
-  /** Main window, inclusive. May wrap the year end. */
-  start: MonthDay;
-  end: MonthDay;
+  /** Fixed main window, inclusive. May wrap the year end. */
+  start?: MonthDay;
+  end?: MonthDay;
+  /** Moving window for a given year (e.g. Easter). Wins over start/end. */
+  window?: (year: number) => { start: MonthDay; end: MonthDay };
   /** Days before `start` where the subtle lead-in applies. */
   leadDays: number;
   /** Higher wins when two seasons are in the same phase. */
@@ -39,6 +41,37 @@ function shiftDays(md: MonthDay, days: number): MonthDay {
 
 function inRange(key: number, start: number, end: number) {
   return start <= end ? key >= start && key <= end : key >= start || key <= end;
+}
+
+/** Easter Sunday for a Gregorian year (anonymous Meeus/Jones/Butcher algorithm). */
+export function getEasterSunday(year: number): MonthDay {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return { month, day };
+}
+
+/** Good Friday through Easter Monday. */
+export function getEasterWindow(year: number) {
+  const easter = getEasterSunday(year);
+  return { start: shiftDays(easter, -2), end: shiftDays(easter, 1) };
+}
+
+function resolveWindow(season: SeasonWindow, year: number) {
+  if (season.window) return season.window(year);
+  if (season.start && season.end) return { start: season.start, end: season.end };
+  return null;
 }
 
 export function getNairobiParts(date: Date) {
@@ -75,7 +108,7 @@ export function getActiveSeason(
     return found ? { season: found.id, phase: forcedPhase ?? "full" } : null;
   }
 
-  const { month, day } = getNairobiParts(date);
+  const { year, month, day } = getNairobiParts(date);
   const key = month * 100 + day;
 
   let best: { season: SeasonWindow; phase: SeasonPhase } | null = null;
@@ -84,14 +117,16 @@ export function getActiveSeason(
 
   for (const season of seasons) {
     if (!season.enabled) continue;
-    const start = toKey(season.start);
-    const end = toKey(season.end);
+    const win = resolveWindow(season, year);
+    if (!win) continue;
+    const start = toKey(win.start);
+    const end = toKey(win.end);
     let phase: SeasonPhase | null = null;
     if (inRange(key, start, end)) {
       phase = "full";
     } else if (season.leadDays > 0) {
-      const leadStart = toKey(shiftDays(season.start, -season.leadDays));
-      const leadEnd = toKey(shiftDays(season.start, -1));
+      const leadStart = toKey(shiftDays(win.start, -season.leadDays));
+      const leadEnd = toKey(shiftDays(win.start, -1));
       if (inRange(key, leadStart, leadEnd)) phase = "lead";
     }
     if (!phase) continue;
