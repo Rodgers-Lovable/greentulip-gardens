@@ -17,6 +17,7 @@ interface Piece {
 }
 
 const colors = ['#111111', '#bb1a1a', '#006600', '#ffffff', '#bb1a1a', '#006600']
+const ribbonColors = ['#bb1a1a', '#006600', '#bb1a1a', '#006600', '#ffffff', '#ffffff', '#bb1a1a', '#006600', '#111111', '#111111']
 
 function makeFlags(light: boolean): SceneFactory {
   return ({ small }) => {
@@ -25,7 +26,7 @@ function makeFlags(light: boolean): SceneFactory {
     let pieces: Piece[] | null = null
 
     const spawn = (w: number, h: number, i: number, initial: boolean): Piece => {
-      const streamer = i % 3 === 0
+      const streamer = i % 4 === 0
       return {
         x: Math.random() * w,
         y: initial ? Math.random() * h : -20 - Math.random() * 60,
@@ -33,10 +34,10 @@ function makeFlags(light: boolean): SceneFactory {
         sway: 14 + Math.random() * 24,
         phase: Math.random() * Math.PI * 2,
         spin: (streamer ? 1.2 : 2 + Math.random() * 3) * speed,
-        len: streamer ? 36 + Math.random() * 30 : 7 + Math.random() * 5,
-        width: streamer ? 3 : 4 + Math.random() * 3,
+        len: streamer ? 18 + Math.random() * 12 : 7 + Math.random() * 5,
+        width: streamer ? 7 + Math.random() * 3 : 4 + Math.random() * 3,
         streamer,
-        color: colors[i % colors.length],
+        color: streamer ? ribbonColors[Math.floor(Math.random() * ribbonColors.length)] : colors[i % colors.length],
       }
     }
 
@@ -49,18 +50,27 @@ function makeFlags(light: boolean): SceneFactory {
           p.phase += p.spin * dt
           if (p.y > h + 70) pieces![i] = spawn(w, h, i, false)
           const x = p.x + Math.sin(p.phase * 0.5) * p.sway
-          ctx.strokeStyle = 'rgba(17,17,17,0.45)'
+          ctx.strokeStyle = 'rgba(17,17,17,0.6)'
           ctx.fillStyle = p.color
           if (p.streamer) {
-            ctx.lineWidth = p.width + 1.5
-            ctx.strokeStyle = 'rgba(17,17,17,0.35)'
+            const twist = Math.sin(p.phase * 1.4)
+            const half = (p.width / 2) * (0.6 + 0.4 * Math.abs(twist))
+            const bend = p.len * 0.05 * Math.sin(p.phase)
+            ctx.save()
+            ctx.translate(x, p.y)
+            ctx.rotate(Math.sin(p.phase * 0.7) * 0.5)
             ctx.beginPath()
-            ctx.moveTo(x, p.y)
-            ctx.bezierCurveTo(x + 10 * Math.sin(p.phase), p.y + p.len * 0.3, x - 10 * Math.sin(p.phase), p.y + p.len * 0.6, x, p.y + p.len)
-            ctx.stroke()
-            ctx.lineWidth = p.width
-            ctx.strokeStyle = p.color
-            ctx.stroke()
+            ctx.moveTo(-half, -p.len / 2)
+            ctx.quadraticCurveTo(-half + bend, 0, -half, p.len / 2)
+            ctx.lineTo(half, p.len / 2)
+            ctx.quadraticCurveTo(half + bend, 0, half, -p.len / 2)
+            ctx.closePath()
+            ctx.fill()
+            if (p.color === '#ffffff') {
+              ctx.lineWidth = 1
+              ctx.stroke()
+            }
+            ctx.restore()
           } else {
             ctx.save()
             ctx.translate(x, p.y)
