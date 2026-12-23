@@ -11,8 +11,8 @@ export interface SeasonWindow {
   /** Fixed main window, inclusive. May wrap the year end. */
   start?: MonthDay;
   end?: MonthDay;
-  /** Moving window for a given year (e.g. Easter). Wins over start/end. */
-  window?: (year: number) => { start: MonthDay; end: MonthDay };
+  /** Moving window for a given year (e.g. Easter). Wins over start/end. Null means inactive that year. */
+  window?: (year: number) => { start: MonthDay; end: MonthDay } | null;
   /** Days before `start` where the subtle lead-in applies. */
   leadDays: number;
   /** Higher wins when two seasons are in the same phase. */
@@ -66,6 +66,12 @@ export function getEasterSunday(year: number): MonthDay {
 export function getEasterWindow(year: number) {
   const easter = getEasterSunday(year);
   return { start: shiftDays(easter, -2), end: shiftDays(easter, 1) };
+}
+
+/** A window of `days` either side of an estimated date. Null when the year has no entry. */
+export function getWindowAround(date: MonthDay | undefined, days: number) {
+  if (!date) return null
+  return { start: shiftDays(date, -days), end: shiftDays(date, days) }
 }
 
 function resolveWindow(season: SeasonWindow, year: number) {

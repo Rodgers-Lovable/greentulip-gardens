@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Egg, Gift, Heart, PartyPopper, X, type LucideIcon } from 'lucide-react'
+import { Egg, Flag, Gift, Hammer, Heart, Moon, PartyPopper, X, type LucideIcon } from 'lucide-react'
 import type { StaticImageData } from 'next/image'
 import type { ComponentType } from 'react'
 import { ArchImage } from '@/components/media/ArchImage'
@@ -13,7 +13,13 @@ import { getEndingYear } from '@/lib/seasons'
 import lawnImage from '@/assets/images/cottages-front-lawn.jpg'
 import tulipImage from '@/assets/images/tulip.jpg'
 import groundsImage from '@/assets/images/grounds1.jpeg'
-import { ChristmasFrame, EasterFrame, NewYearFrame, ValentinesFrame } from './PosterFrames'
+import terraceImage from '@/assets/images/driveway-terraced-garden.jpg'
+import riverImage from '@/assets/images/river.jpg'
+import hedgeImage from '@/assets/images/image_3.jpg'
+import parkImage from '@/assets/images/image_1.jpg'
+import lawnRestImage from '@/assets/images/image_5.jpg'
+import tentImage from '@/assets/images/ceremony-tent-palms.jpg'
+import { ChristmasFrame, EasterFrame, EidFrame, FlagFrame, NewYearFrame, ValentinesFrame } from './PosterFrames'
 import { ConfettiCanvas } from './ConfettiCanvas'
 import { HeartsBurstCanvas } from './HeartsCanvas'
 import { useSeason } from './SeasonProvider'
@@ -30,6 +36,13 @@ const looks: Record<string, PosterLook> = {
   newyear: { icon: PartyPopper, frame: NewYearFrame, image: lawnImage, alt: 'Cottages beside the front lawn at GreenTulip Gardens' },
   valentines: { icon: Heart, frame: ValentinesFrame, image: tulipImage, alt: 'A pink flower in bloom in the garden' },
   easter: { icon: Egg, frame: EasterFrame, image: groundsImage, alt: 'Manicured lawn and flower beds in the grounds of GreenTulip Gardens' },
+  madaraka: { icon: Flag, frame: FlagFrame, image: terraceImage, alt: 'A terraced garden beside the driveway at GreenTulip Gardens' },
+  mazingira: { icon: Flag, frame: FlagFrame, image: riverImage, alt: 'A stream running over rocks beneath trees' },
+  mashujaa: { icon: Flag, frame: FlagFrame, image: hedgeImage, alt: 'Clipped hedges and flower beds in the garden' },
+  jamhuri: { icon: Flag, frame: FlagFrame, image: parkImage, alt: 'Green lawns and flower beds in the grounds' },
+  labourday: { icon: Hammer, frame: FlagFrame, image: lawnRestImage, alt: 'A quiet stretch of lawn beside a tall hedge' },
+  eidfitr: { icon: Moon, frame: EidFrame, image: tentImage, alt: 'A garden tent with seats set out on the lawn' },
+  eidadha: { icon: Moon, frame: EidFrame, image: tentImage, alt: 'A garden tent with seats set out on the lawn' },
 }
 
 const SHOW_DELAY_MS = 3000

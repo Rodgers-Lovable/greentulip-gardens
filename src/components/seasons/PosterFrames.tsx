@@ -157,3 +157,78 @@ export function EasterFrame() {
     </svg>
   )
 }
+
+export function FlagFrame() {
+  const pennants = [24, 62, 100, 138, 176, 214, 252, 290]
+  const tones = ['#111111', '#bb1a1a', '#006600']
+  return (
+    <svg viewBox="0 0 320 240" className="absolute inset-0 size-full" aria-hidden="true">
+      <rect x="3" y="3" width="314" height="234" rx="14" fill="none" stroke="#111111" strokeWidth="3" />
+      <rect x="7" y="7" width="306" height="226" rx="11" fill="none" stroke="#ffffff" strokeWidth="1.5" />
+      <rect x="10.5" y="10.5" width="299" height="219" rx="9" fill="none" stroke="#bb1a1a" strokeWidth="3" />
+      <rect x="14" y="14" width="292" height="212" rx="7" fill="none" stroke="#ffffff" strokeWidth="1.5" />
+      <rect x="17.5" y="17.5" width="285" height="205" rx="5" fill="none" stroke="#006600" strokeWidth="3" />
+      <path d="M14 24 Q160 44 306 24" fill="none" stroke="#ffffff" strokeWidth="1.5" />
+      {pennants.map((x, i) => {
+        const y = 24 + 20 * Math.sin(((x - 14) / 292) * Math.PI) * 0.9 + 0
+        return (
+          <path
+            key={x}
+            d={`M${x} ${y} h16 l-8 17z`}
+            fill={tones[i % 3]}
+            stroke="#ffffff"
+            strokeWidth="1"
+          />
+        )
+      })}
+    </svg>
+  )
+}
+
+export function EidFrame() {
+  const stars = [[44, 52], [276, 96], [30, 120], [292, 160], [58, 30]] as const
+  return (
+    <svg viewBox="0 0 320 240" className="absolute inset-0 size-full" aria-hidden="true">
+      <path
+        d="M5 234 V100 Q5 5 160 5 Q315 5 315 100 V234"
+        fill="none"
+        stroke="#d99a1c"
+        strokeWidth="3"
+      />
+      <path
+        d="M12 234 V100 Q12 13 160 13 Q308 13 308 100 V234"
+        fill="none"
+        stroke="#047857"
+        strokeWidth="2"
+      />
+      <path
+        d="M18 234 V100 Q18 20 160 20 Q302 20 302 100 V234"
+        fill="none"
+        stroke="#f0c14b"
+        strokeWidth="1"
+        strokeDasharray="2 5"
+      />
+      <line x1="160" y1="5" x2="160" y2="40" stroke="#b9770e" strokeWidth="1.5" />
+      <g transform="translate(160 40)">
+        <rect x="-3" y="0" width="6" height="3" fill="#b9770e" />
+        <path d="M-9 8 Q0 2 9 8 L7 11 H-7z" fill="#b9770e" />
+        <path d="M-7 11 H7 Q11 25 7 38 H-7 Q-11 25 -7 11z" fill="#f0c14b" stroke="#b9770e" strokeWidth="1.2" />
+        <path d="M0 11 V38 M-4 11 Q-6 25 -4 38 M4 11 Q6 25 4 38" stroke="#b9770e" strokeWidth="0.8" fill="none" />
+        <rect x="-7" y="38" width="14" height="4" fill="#047857" />
+      </g>
+      <path
+        d="M262 40 A17 17 0 1 0 276 66 A13 13 0 1 1 262 40z"
+        fill="#d99a1c"
+        stroke="#92610a"
+        strokeWidth="1"
+      />
+      {stars.map(([x, y]) => (
+        <path
+          key={`${x}-${y}`}
+          d={`M${x} ${y - 6} l1.8 4.2 4.5 .4 -3.4 3 1 4.4 -3.9 -2.3 -3.9 2.3 1 -4.4 -3.4 -3 4.5 -.4z`}
+          fill="#d99a1c"
+        />
+      ))}
+    </svg>
+  )
+}

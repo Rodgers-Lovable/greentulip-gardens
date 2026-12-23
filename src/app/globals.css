@@ -90,6 +90,24 @@
   --animate-slide-in-right: slide-in-right 0.5s ease-out forwards;
   --animate-float: float 3s ease-in-out infinite;
   --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-ribbon-wave: ribbon-wave 2.4s linear infinite;
+  --animate-lantern-sway: lantern-sway 3.2s ease-in-out infinite;
+
+  @keyframes ribbon-wave {
+    to {
+      transform: translateX(-60px);
+    }
+  }
+
+  @keyframes lantern-sway {
+    0%,
+    100% {
+      transform: rotate(-6deg);
+    }
+    50% {
+      transform: rotate(6deg);
+    }
+  }
 
   @keyframes twinkle {
     0%,
@@ -303,15 +321,95 @@
     --cta-foreground: 225 50% 10%;
     --cta-hover: 42 85% 62%;
   }
+
+  :is(
+      html[data-season='madaraka'],
+      html[data-season='mazingira'],
+      html[data-season='mashujaa'],
+      html[data-season='jamhuri'],
+      html[data-season='labourday']
+    ) {
+    --bar: 0 0% 7%;
+    --season-divider: 0 70% 40%;
+    --cta: 0 70% 38%;
+    --cta-foreground: 40 33% 98%;
+    --cta-hover: 0 70% 30%;
+    --gold-text: 0 70% 36%;
+  }
+
+  :is(html[data-season='eidfitr'], html[data-season='eidadha']) {
+    --bar: 160 80% 13%;
+    --season-divider: 40 75% 55%;
+    --primary: 160 70% 20%;
+    --ring: 160 70% 20%;
+    --cta: 40 78% 52%;
+    --cta-foreground: 160 80% 9%;
+    --cta-hover: 42 85% 62%;
+    --gold-text: 160 85% 22%;
+  }
+}
+
+/* Kenya flag stripe under the top bar. */
+:is(
+    html[data-season='madaraka'],
+    html[data-season='mazingira'],
+    html[data-season='mashujaa'],
+    html[data-season='jamhuri'],
+    html[data-season='labourday']
+  )
+  .season-topbar {
+  border-bottom-color: transparent;
+}
+
+:is(
+    html[data-season='madaraka'],
+    html[data-season='mazingira'],
+    html[data-season='mashujaa'],
+    html[data-season='jamhuri'],
+    html[data-season='labourday']
+  )
+  .season-topbar::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(to bottom, #bb1a1a 0 33%, #ffffff 33% 66%, #006600 66% 100%);
+}
+
+.season-crescent {
+  filter: drop-shadow(0 0 8px hsl(40 90% 60% / 0.7));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(html[data-season='christmas'], html[data-season='valentines'])[data-season-phase='full'] .season-shimmer {
+  .season-crescent {
+    animation: crescent-glow 3.4s ease-in-out infinite;
+  }
+
+  :is(
+      html[data-season='christmas'],
+      html[data-season='valentines'],
+      html[data-season='madaraka'],
+      html[data-season='mazingira'],
+      html[data-season='mashujaa'],
+      html[data-season='jamhuri'],
+      html[data-season='eidfitr'],
+      html[data-season='eidadha']
+    )[data-season-phase='full'] .season-shimmer {
     position: relative;
     overflow: hidden;
   }
 
-  :is(html[data-season='christmas'], html[data-season='valentines'])[data-season-phase='full'] .season-shimmer::after {
+  :is(
+      html[data-season='christmas'],
+      html[data-season='valentines'],
+      html[data-season='madaraka'],
+      html[data-season='mazingira'],
+      html[data-season='mashujaa'],
+      html[data-season='jamhuri'],
+      html[data-season='eidfitr'],
+      html[data-season='eidadha']
+    )[data-season-phase='full'] .season-shimmer::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -319,6 +417,16 @@
     background: linear-gradient(105deg, transparent 42%, hsl(0 0% 100% / 0.45) 50%, transparent 58%);
     transform: translateX(-120%);
     animation: season-shimmer 5s ease-in-out 1.5s infinite;
+  }
+}
+
+@keyframes crescent-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px hsl(40 90% 60% / 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px hsl(40 90% 60% / 0.9));
   }
 }
 
@@ -333,7 +441,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-twinkle {
+  .animate-twinkle,
+  .animate-ribbon-wave,
+  .animate-lantern-sway {
     animation: none;
   }
 }
