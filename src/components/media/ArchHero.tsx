@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
 import { ArchImage } from "./ArchImage";
+import { SeasonHeroEffects } from "@/components/seasons/SeasonHeroEffects";
 
 interface ArchHeroProps {
   eyebrow: string;
@@ -10,11 +11,14 @@ interface ArchHeroProps {
   imageAlt: string;
   /** Buttons, stacked full width on mobile. */
   actions?: ReactNode;
+  /** Show seasonal canvas effects behind the content. */
+  seasonal?: boolean;
 }
 
-export function ArchHero({ eyebrow, title, text, image, imageAlt, actions }: ArchHeroProps) {
+export function ArchHero({ eyebrow, title, text, image, imageAlt, actions, seasonal = false }: ArchHeroProps) {
   return (
-    <section className="bg-cream pb-12 pt-33 md:pb-20 md:pt-45">
+    <section className="relative bg-cream pb-12 pt-33 md:pb-20 md:pt-45">
+      {seasonal && <SeasonHeroEffects />}
       <div className="container mx-auto grid items-center gap-8 px-5 md:px-8 xl:px-24 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-4 md:gap-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-text md:text-sm">

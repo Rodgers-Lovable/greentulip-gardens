@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import companyLogo from "@/assets/logo-trimmed.png";
 import { TopBar } from "./TopBar";
 import { ExperiencesMenu } from "./ExperiencesMenu";
+import { FairyLights } from "@/components/seasons/FairyLights";
 import { experienceMenu, noPackagesNote } from "@/lib/experience-menu";
 import companyData from "../../data/company.json";
 
@@ -93,6 +94,7 @@ export function Header() {
           </button>
         </div>
       </nav>
+      <FairyLights />
 
       {/* Mobile Menu */}
       <div

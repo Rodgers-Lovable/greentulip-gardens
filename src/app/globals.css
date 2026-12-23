@@ -56,6 +56,12 @@
   --color-gold-text: hsl(var(--gold-text));
   --color-gold-on-dark: hsl(var(--gold-on-dark));
 
+  --color-bar: hsl(var(--bar));
+  --color-season-divider: hsl(var(--season-divider));
+  --color-cta: hsl(var(--cta));
+  --color-cta-foreground: hsl(var(--cta-foreground));
+  --color-cta-hover: hsl(var(--cta-hover));
+
   --color-sage: hsl(var(--sage));
   --color-sage-dark: hsl(var(--sage-dark));
 
@@ -83,6 +89,19 @@
   --animate-fade-in: fade-in 0.5s ease-out forwards;
   --animate-slide-in-right: slide-in-right 0.5s ease-out forwards;
   --animate-float: float 3s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
 
   @keyframes accordion-down {
     from {
@@ -221,6 +240,13 @@
     --gradient-card: linear-gradient(180deg, hsl(40 30% 96%) 0%, hsl(38 30% 92%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(38 70% 50%) 0%, hsl(40 75% 60%) 100%);
 
+    /* Seasonal accents. Defaults match the base brand; data-season overrides below. */
+    --bar: 150 50% 22%;
+    --season-divider: 150 50% 22%;
+    --cta: 38 70% 50%;
+    --cta-foreground: 150 55% 15%;
+    --cta-hover: 40 75% 60%;
+
     /* Sidebar (keeping for compatibility) */
     --sidebar-background: 150 50% 22%;
     --sidebar-foreground: 40 33% 98%;
@@ -230,6 +256,63 @@
     --sidebar-accent-foreground: 40 33% 98%;
     --sidebar-border: 150 40% 30%;
     --sidebar-ring: 38 70% 50%;
+  }
+}
+
+/* Seasonal accent swaps (see components/seasons). Phase only changes motion, not colour. */
+@layer base {
+  html[data-season='christmas'] {
+    --bar: 0 65% 24%;
+    --season-divider: 40 75% 55%;
+    --primary: 0 62% 34%;
+    --ring: 0 62% 34%;
+    --cta: 0 62% 34%;
+    --cta-foreground: 40 33% 98%;
+    --cta-hover: 0 62% 28%;
+    --gold-text: 0 65% 36%;
+  }
+
+  html[data-season='newyear'] {
+    --bar: 225 50% 12%;
+    --season-divider: 40 75% 55%;
+    --primary: 225 50% 16%;
+    --ring: 225 50% 16%;
+    --cta: 40 78% 52%;
+    --cta-foreground: 225 50% 10%;
+    --cta-hover: 42 85% 62%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season='christmas'][data-season-phase='full'] .season-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  html[data-season='christmas'][data-season-phase='full'] .season-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, hsl(0 0% 100% / 0.45) 50%, transparent 58%);
+    transform: translateX(-120%);
+    animation: season-shimmer 5s ease-in-out 1.5s infinite;
+  }
+}
+
+@keyframes season-shimmer {
+  0%,
+  70% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle {
+    animation: none;
   }
 }
 

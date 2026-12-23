@@ -12,7 +12,7 @@ export function TopBar() {
   const { phone } = companyData.company.contact;
 
   return (
-    <div className="h-9 bg-forest text-xs text-cream">
+    <div className="h-9 border-b border-season-divider bg-bar text-xs text-cream">
       <div className="container mx-auto flex h-full items-center justify-center gap-6 px-4 sm:justify-between md:px-8">
         <div className="flex items-center gap-5">
           <a

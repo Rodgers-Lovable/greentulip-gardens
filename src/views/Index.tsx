@@ -45,6 +45,7 @@ export default function Index() {
   return (
     <>
       <ArchHero
+        seasonal
         eyebrow="Garden Venue in Meru, Kenya"
         title="A Riverside Garden Venue in Meru"
         text="GreenTulip Gardens is in Nkubu, Meru County. Lawns, hedged gardens and mature trees beside a river, for weddings, picnics, meetings and overnight stays."

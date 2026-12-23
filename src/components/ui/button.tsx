@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-forest-light shadow-soft hover:shadow-medium",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft hover:shadow-medium",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground hover:bg-cream-dark",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-forest-dark font-semibold hover:bg-gold-light shadow-soft hover:shadow-glow",
+        gold: "season-shimmer bg-cta text-cta-foreground font-semibold hover:bg-cta-hover shadow-soft hover:shadow-glow",
         "gold-outline": "border-2 border-gold text-gold hover:bg-gold hover:text-forest-dark",
         forest: "bg-forest text-cream hover:bg-forest-light shadow-soft",
         "forest-outline": "border-2 border-forest text-forest hover:bg-forest hover:text-cream",
-        hero: "bg-gold text-forest-dark font-semibold hover:bg-gold-light shadow-lg hover:shadow-glow text-base",
+        hero: "season-shimmer bg-cta text-cta-foreground font-semibold hover:bg-cta-hover shadow-lg hover:shadow-glow text-base",
         "hero-outline": "border-2 border-cream text-cream hover:bg-cream hover:text-forest font-semibold text-base",
         whatsapp: "bg-[#25D366] text-white hover:bg-[#128C7E] shadow-medium",
       },
