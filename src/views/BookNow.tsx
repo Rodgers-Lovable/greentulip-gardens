@@ -11,7 +11,13 @@ import companyData from "@/data/company.json";
 import type { EventType } from "@/lib/event-types";
 import { whatsappUrl } from "@/lib/whatsapp";
 
-export default function BookNow({ initialEventType = "" }: { initialEventType?: EventType | "" }) {
+export default function BookNow({
+  initialEventType = "",
+  offersOptIn = false,
+}: {
+  initialEventType?: EventType | "";
+  offersOptIn?: boolean;
+}) {
   const { company } = companyData;
 
   return (
@@ -28,7 +34,7 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Form */}
             <Reveal className="lg:col-span-2">
-              <BookingForm initialEventType={initialEventType} />
+              <BookingForm initialEventType={initialEventType} offersOptIn={offersOptIn} />
             </Reveal>
 
             {/* Contact Info Sidebar */}

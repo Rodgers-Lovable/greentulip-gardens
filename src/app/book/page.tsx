@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import BookNow from '@/views/BookNow'
 import { eventTypeBySlug } from '@/lib/event-types'
+import { marketingEnabled } from '@/lib/marketing-contacts'
 
 export const metadata: Metadata = {
   title: 'Check Availability',
@@ -19,5 +20,7 @@ export default async function Page({
   const key = slug?.toLowerCase()
   const eventType = key && Object.hasOwn(eventTypeBySlug, key) ? eventTypeBySlug[key] : undefined
 
-  return <BookNow key={eventType ?? 'none'} initialEventType={eventType} />
+  return (
+    <BookNow key={eventType ?? 'none'} initialEventType={eventType} offersOptIn={marketingEnabled()} />
+  )
 }

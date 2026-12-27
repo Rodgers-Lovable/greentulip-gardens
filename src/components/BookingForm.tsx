@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { addDays, format, parseISO } from "date-fns";
 
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
+import { CONSENT_TEXT } from "@/lib/marketing";
 
 const budgetRanges = [
   "Below KSh 10,000",
@@ -34,7 +36,13 @@ const getToday = () => toInputDate(new Date());
 const getServerToday = () => "";
 const dayAfter = (value: string) => toInputDate(addDays(parseISO(value), 1));
 
-export function BookingForm({ initialEventType = "" }: { initialEventType?: EventType | "" }) {
+export function BookingForm({
+  initialEventType = "",
+  offersOptIn = false,
+}: {
+  initialEventType?: EventType | "";
+  offersOptIn?: boolean;
+}) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -49,6 +57,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
     guests: "",
     budget: "",
     message: "",
+    marketingOptIn: false,
   });
 
   // Set after mount so the pre-rendered page doesn't carry the build date.
@@ -84,6 +93,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
         guests: formData.guests,
         budget: formData.budget,
         message: formData.message,
+        marketingOptIn: formData.marketingOptIn,
         website: new FormData(e.currentTarget as HTMLFormElement).get("website")?.toString() ?? "",
       };
 
@@ -124,6 +134,7 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
           guests: "",
           budget: "",
           message: "",
+          marketingOptIn: false,
         });
       } else {
         // Track failed booking submission
@@ -426,6 +437,33 @@ export function BookingForm({ initialEventType = "" }: { initialEventType?: Even
               }
             />
           </div>
+
+          {offersOptIn && (
+            <div>
+              <div className="flex items-start gap-3">
+                <input
+                  id="marketingOptIn"
+                  type="checkbox"
+                  className="mt-0.5 size-4 shrink-0 accent-forest focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+                  checked={formData.marketingOptIn}
+                  onChange={(e) =>
+                    setFormData({ ...formData, marketingOptIn: e.target.checked })
+                  }
+                />
+                <label htmlFor="marketingOptIn" className="text-sm text-forest">
+                  {CONSENT_TEXT}
+                </label>
+              </div>
+              {/* New tab so a half-filled form isn't lost. */}
+              <Link
+                href="/privacy"
+                target="_blank"
+                className="ml-7 mt-1 inline-block text-sm text-muted-foreground underline hover:text-forest"
+              >
+                Privacy policy
+              </Link>
+            </div>
+          )}
 
           <Button
             type="submit"

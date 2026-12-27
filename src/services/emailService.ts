@@ -13,6 +13,7 @@ export interface BookingEnquiryData {
   guests: string;
   budget: string;
   message: string;
+  marketingOptIn: boolean;
   website?: string;
 }
 
