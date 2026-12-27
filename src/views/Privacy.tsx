@@ -14,12 +14,7 @@ export default function Privacy() {
               Privacy Policy
             </h1>
             <p className="text-muted-foreground mb-8">
-              Last updated:{" "}
-              {new Date().toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
+              Last updated: 27 December 2026
             </p>
 
             <div className="prose prose-lg max-w-none">
@@ -71,6 +66,29 @@ export default function Privacy() {
                     Send you promotional materials (only with your consent)
                   </li>
                 </ul>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="font-heading text-2xl text-forest mb-4">
+                  Offers by Email
+                </h2>
+                <p className="text-muted-foreground mb-4">
+                  When you send a booking enquiry you may see a box asking
+                  whether you want offers and event news by email. It starts
+                  unticked, and your enquiry works the same either way.
+                </p>
+                <p className="text-muted-foreground mb-4">
+                  If you tick it, we add you to our mailing list so we can
+                  invite you back. We save your name, email address, the type of
+                  event, the date you asked for, and when you agreed and to what
+                  wording. Your phone number, budget and message are not added
+                  to the list. The list is stored by Resend, the service we use
+                  to send email.
+                </p>
+                <p className="text-muted-foreground mb-4">
+                  Every offer email has an unsubscribe link. To have your details
+                  deleted from the list, email us at {company.contact.email}.
+                </p>
               </section>
 
               <section className="mb-8">
