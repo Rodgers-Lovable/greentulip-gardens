@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
+import {
+  LuMapPin,
+  LuPhone,
+  LuMail,
+  LuClock,
+  LuFacebook,
+  LuInstagram,
+} from "react-icons/lu";
 import { FaGoogle } from "react-icons/fa";
 import companyLogo from "@/assets/logo-trimmed.png";
 import { REVIEW_PATH, reviewsEnabled } from "@/config/reviews";
@@ -50,7 +57,11 @@ export function Footer() {
                 aria-hidden="true"
                 className="size-20 shrink-0 rounded-xl bg-cream p-2"
               >
-                <Image src={companyLogo} alt="" className="size-full object-contain" />
+                <Image
+                  src={companyLogo}
+                  alt=""
+                  className="size-full object-contain"
+                />
               </Link>
               <div>
                 <h3 className="font-heading text-2xl font-semibold">
@@ -88,11 +99,16 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-heading text-lg font-semibold mb-6">Quick Links</h4>
+            <h4 className="font-heading text-lg font-semibold mb-6">
+              Quick Links
+            </h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm">
+                  <Link
+                    href={link.href}
+                    className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -102,11 +118,16 @@ export function Footer() {
 
           {/* Experiences */}
           <div>
-            <h4 className="font-heading text-lg font-semibold mb-6">Experiences</h4>
+            <h4 className="font-heading text-lg font-semibold mb-6">
+              Experiences
+            </h4>
             <ul className="space-y-3">
               {experiences.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm">
+                  <Link
+                    href={link.href}
+                    className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -116,7 +137,9 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-heading text-lg font-semibold mb-6">Contact Us</h4>
+            <h4 className="font-heading text-lg font-semibold mb-6">
+              Contact Us
+            </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <LuMapPin className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
@@ -131,15 +154,17 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <LuPhone className="h-5 w-5 text-gold-on-dark shrink-0 mt-0.5" />
                 <div className="flex min-w-0 flex-col gap-1">
-                  {[company.contact.phone, company.contact.phone1].map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone}`}
-                      className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
-                    >
-                      {formatPhone(phone)}
-                    </a>
-                  ))}
+                  {[company.contact.phone, company.contact.phone1].map(
+                    (phone) => (
+                      <a
+                        key={phone}
+                        href={`tel:${phone}`}
+                        className="text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
+                      >
+                        {formatPhone(phone)}
+                      </a>
+                    ),
+                  )}
                 </div>
               </li>
               <li>
@@ -148,7 +173,9 @@ export function Footer() {
                   className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                 >
                   <LuMail className="h-5 w-5 text-gold-on-dark shrink-0" />
-                  <span className="min-w-0 break-all">{company.contact.email}</span>
+                  <span className="min-w-0 break-all">
+                    {company.contact.email}
+                  </span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -168,7 +195,10 @@ export function Footer() {
                     data-umami-event={umamiEvents.REVIEW_CLICK}
                     className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
                   >
-                    <FaGoogle aria-hidden="true" className="h-5 w-5 text-gold-on-dark shrink-0" />
+                    <FaGoogle
+                      aria-hidden="true"
+                      className="h-5 w-5 text-gold-on-dark shrink-0"
+                    />
                     Leave us a Google review
                   </a>
                 </li>
@@ -180,9 +210,25 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-cream/10">
-        <div className="container mx-auto px-4 md:px-8 pt-6 pb-24">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-cream/70 text-sm">
+        <div className="container mx-auto px-4 py-4 pr-20 md:px-24 lg:pl-8 2xl:pr-8">
+          <div className="flex flex-col lg:flex-row justify-between items-start md:items-center gap-4">
+            <p className="text-cream/70 text-xs">
+              © {new Date().getFullYear()} {company.name}. All rights reserved.
+            </p>
+
+            <div className="flex flex-wrap gap-x-6">
+              {legal.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="py-1 text-cream/70 hover:text-gold-on-dark transition-colors text-xs"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            <p className="text-cream/70 text-xs">
               Developed & Maintained by{" "}
               <a
                 className="underline text-secondary"
@@ -191,22 +237,6 @@ export function Footer() {
                 {developer.lastName}
               </a>
             </p>
-
-            <p className="text-cream/70 text-sm">
-              © {new Date().getFullYear()} {company.name}. All rights reserved.
-            </p>
-
-            <div className="flex gap-6">
-              {legal.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-cream/70 hover:text-gold-on-dark transition-colors text-sm"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </div>
