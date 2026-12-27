@@ -444,7 +444,7 @@ export function BookingForm({
             />
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             {offersEnabled && (
               <div className="flex items-start gap-3">
                 <input
@@ -458,10 +458,10 @@ export function BookingForm({
                   }
                 />
                 <div>
-                  <label htmlFor="marketingOptOut" className="block text-sm text-forest">
+                  <label htmlFor="marketingOptOut" className="block text-xs leading-5 text-forest">
                     {OFFERS_OPT_OUT_LABEL}
                   </label>
-                  <p id="marketingOptOutHelp" className="mt-1 text-sm text-muted-foreground">
+                  <p id="marketingOptOutHelp" className="mt-1 text-xs leading-5 text-muted-foreground">
                     {OFFERS_OPT_OUT_HELP}
                   </p>
                 </div>
@@ -480,7 +480,7 @@ export function BookingForm({
                   setFormData({ ...formData, termsAccepted: e.target.checked })
                 }
               />
-              <label htmlFor="termsAccepted" className="text-sm text-forest">
+              <label htmlFor="termsAccepted" className="text-xs leading-5 text-forest">
                 I have read and accept the{" "}
                 <Link href="/terms" target="_blank" className="underline hover:text-forest-light">
                   Terms &amp; Conditions
