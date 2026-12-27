@@ -25,7 +25,8 @@ const bookingSchema = z.object({
   checkInDate: optionalText(40),
   checkOutDate: optionalText(40),
   budget: optionalText(80),
-  marketingOptIn: z.boolean().default(false),
+  // Left undefined when absent, which counts as opted out.
+  marketingOptOut: z.boolean().optional(),
 });
 
 export const enquirySchema = bookingSchema;

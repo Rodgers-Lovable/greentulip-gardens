@@ -6,6 +6,7 @@ import {
   formatDate,
   whatsappNumber,
 } from "@/lib/enquiry";
+import { offersStatus } from "@/lib/marketing";
 import {
   DetailsTable,
   EmailLayout,
@@ -45,7 +46,7 @@ export function EnquiryNotification({
     { label: "Name", value: enquiry.fullName },
     { label: "Phone", value: enquiry.phone },
     { label: "Email", value: enquiry.email },
-    ...(offersEnabled ? [{ label: "Offers by email", value: enquiry.marketingOptIn ? "Yes" : "No" }] : []),
+    ...(offersEnabled ? [{ label: "Offers by email", value: offersStatus(enquiry) }] : []),
   ];
 
   return (

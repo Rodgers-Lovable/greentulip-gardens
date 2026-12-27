@@ -21,6 +21,6 @@ export default async function Page({
   const eventType = key && Object.hasOwn(eventTypeBySlug, key) ? eventTypeBySlug[key] : undefined
 
   return (
-    <BookNow key={eventType ?? 'none'} initialEventType={eventType} offersOptIn={marketingEnabled()} />
+    <BookNow key={eventType ?? 'none'} initialEventType={eventType} offersEnabled={marketingEnabled()} />
   )
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useSyncExternalStore } from "react";
-import Link from "next/link";
 import { addDays, format, parseISO } from "date-fns";
 
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
-import { CONSENT_TEXT } from "@/lib/marketing";
+import { OFFERS_OPT_OUT_HELP, OFFERS_OPT_OUT_LABEL } from "@/lib/marketing";
 
 const budgetRanges = [
   "Below KSh 10,000",
@@ -35,13 +34,15 @@ const subscribeNever = () => () => {};
 const getToday = () => toInputDate(new Date());
 const getServerToday = () => "";
 const dayAfter = (value: string) => toInputDate(addDays(parseISO(value), 1));
+const checkboxClass =
+  "mt-0.5 size-4 shrink-0 accent-forest ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 export function BookingForm({
   initialEventType = "",
-  offersOptIn = false,
+  offersEnabled = false,
 }: {
   initialEventType?: EventType | "";
-  offersOptIn?: boolean;
+  offersEnabled?: boolean;
 }) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -57,7 +58,7 @@ export function BookingForm({
     guests: "",
     budget: "",
     message: "",
-    marketingOptIn: false,
+    marketingOptOut: false,
   });
 
   // Set after mount so the pre-rendered page doesn't carry the build date.
@@ -93,7 +94,8 @@ export function BookingForm({
         guests: formData.guests,
         budget: formData.budget,
         message: formData.message,
-        marketingOptIn: formData.marketingOptIn,
+        // Left out when the box wasn't shown, so nobody is added unaware.
+        ...(offersEnabled && { marketingOptOut: formData.marketingOptOut }),
         website: new FormData(e.currentTarget as HTMLFormElement).get("website")?.toString() ?? "",
       };
 
@@ -134,7 +136,7 @@ export function BookingForm({
           guests: "",
           budget: "",
           message: "",
-          marketingOptIn: false,
+          marketingOptOut: false,
         });
       } else {
         // Track failed booking submission
@@ -438,30 +440,26 @@ export function BookingForm({
             />
           </div>
 
-          {offersOptIn && (
-            <div>
-              <div className="flex items-start gap-3">
-                <input
-                  id="marketingOptIn"
-                  type="checkbox"
-                  className="mt-0.5 size-4 shrink-0 accent-forest focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
-                  checked={formData.marketingOptIn}
-                  onChange={(e) =>
-                    setFormData({ ...formData, marketingOptIn: e.target.checked })
-                  }
-                />
-                <label htmlFor="marketingOptIn" className="text-sm text-forest">
-                  {CONSENT_TEXT}
+          {offersEnabled && (
+            <div className="flex items-start gap-3">
+              <input
+                id="marketingOptOut"
+                type="checkbox"
+                className={checkboxClass}
+                aria-describedby="marketingOptOutHelp"
+                checked={formData.marketingOptOut}
+                onChange={(e) =>
+                  setFormData({ ...formData, marketingOptOut: e.target.checked })
+                }
+              />
+              <div>
+                <label htmlFor="marketingOptOut" className="block text-sm text-forest">
+                  {OFFERS_OPT_OUT_LABEL}
                 </label>
+                <p id="marketingOptOutHelp" className="mt-1 text-sm text-muted-foreground">
+                  {OFFERS_OPT_OUT_HELP}
+                </p>
               </div>
-              {/* New tab so a half-filled form isn't lost. */}
-              <Link
-                href="/privacy"
-                target="_blank"
-                className="ml-7 mt-1 inline-block text-sm text-muted-foreground underline hover:text-forest"
-              >
-                Privacy policy
-              </Link>
             </div>
           )}
 

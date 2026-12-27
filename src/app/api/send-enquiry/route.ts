@@ -5,6 +5,7 @@ import { EnquiryConfirmation } from "@/emails/EnquiryConfirmation";
 import { EnquiryNotification } from "@/emails/EnquiryNotification";
 import { confirmationText, notificationText } from "@/emails/plainText";
 import { enquiryLabel as label, enquirySchema, formatDate } from "@/lib/enquiry";
+import { offersChoice } from "@/lib/marketing";
 import { marketingEnabled, saveMarketingContact } from "@/lib/marketing-contacts";
 import { SlidingWindowRateLimiter, clientIp, type RateLimiter } from "@/lib/rate-limit";
 
@@ -77,7 +78,7 @@ export async function POST(request: Request): Promise<Response> {
   const teamAddresses = to.split(",").map((address) => address.trim()).filter(Boolean);
   const resend = new Resend(apiKey);
   const offersEnabled = marketingEnabled();
-  const optedIn = offersEnabled && enquiry.marketingOptIn;
+  const willBeAdded = offersEnabled && offersChoice(enquiry) === "subscribe";
 
   // 1. Team notification. This one must succeed.
   const subjectBits = [enquiry.eventType, formatDate(enquiry.preferredDate)].filter(Boolean).join(", ");
@@ -101,8 +102,8 @@ export async function POST(request: Request): Promise<Response> {
     from,
     to: enquiry.email,
     subject: `We've received your ${label} | GreenTulip Gardens`,
-    html: await render(createElement(EnquiryConfirmation, { enquiry, optedIn })),
-    text: confirmationText(enquiry, optedIn),
+    html: await render(createElement(EnquiryConfirmation, { enquiry, willBeAdded })),
+    text: confirmationText(enquiry, willBeAdded),
     replyTo: teamAddresses,
   });
 
@@ -110,7 +111,7 @@ export async function POST(request: Request): Promise<Response> {
     console.error("send-enquiry: visitor confirmation failed", confirmation.error);
   }
 
-  if (optedIn) await saveMarketingContact(resend, enquiry);
+  await saveMarketingContact(resend, enquiry);
 
   return json({ ok: true });
 }
