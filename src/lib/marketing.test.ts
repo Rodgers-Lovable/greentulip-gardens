@@ -11,7 +11,7 @@ import {
   segmentFor,
 } from './marketing.ts'
 
-const base = { type: 'booking', fullName: 'Test Guest', phone: '0700000000', email: 'guest@example.com' }
+const base = { type: 'booking', fullName: 'Test Guest', phone: '0700000000', email: 'guest@example.com', termsAccepted: true }
 const now = new Date('2026-12-27T10:03:00.000Z')
 
 test('notice wording is tied to its version', () => {
@@ -40,6 +40,19 @@ test('team email status', () => {
   assert.equal(status({ marketingOptOut: true }), 'No, opted out')
   assert.equal(status({ marketingOptOut: false }), 'Yes, did not opt out')
   assert.equal(status({}), 'No')
+})
+
+test('terms must be accepted, and only true counts', () => {
+  assert.equal(enquirySchema.parse(base).termsAccepted, true)
+  for (const termsAccepted of [undefined, false, 'true', 1, null]) {
+    const result = enquirySchema.safeParse({ ...base, termsAccepted })
+    assert.equal(result.success, false)
+    assert.equal(result.error?.issues[0].path.join('.'), 'termsAccepted')
+  }
+})
+
+test('accepting terms says nothing about offers', () => {
+  assert.equal(offersChoice(enquirySchema.parse(base)), 'unknown')
 })
 
 test('segment choice', () => {

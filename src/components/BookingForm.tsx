@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { addDays, format, parseISO } from "date-fns";
 
 import { Button } from "@/components/ui/button";
@@ -59,6 +60,7 @@ export function BookingForm({
     budget: "",
     message: "",
     marketingOptOut: false,
+    termsAccepted: false,
   });
 
   // Set after mount so the pre-rendered page doesn't carry the build date.
@@ -94,6 +96,7 @@ export function BookingForm({
         guests: formData.guests,
         budget: formData.budget,
         message: formData.message,
+        termsAccepted: formData.termsAccepted,
         // Left out when the box wasn't shown, so nobody is added unaware.
         ...(offersEnabled && { marketingOptOut: formData.marketingOptOut }),
         website: new FormData(e.currentTarget as HTMLFormElement).get("website")?.toString() ?? "",
@@ -137,6 +140,7 @@ export function BookingForm({
           budget: "",
           message: "",
           marketingOptOut: false,
+          termsAccepted: false,
         });
       } else {
         // Track failed booking submission
@@ -440,38 +444,73 @@ export function BookingForm({
             />
           </div>
 
-          {offersEnabled && (
+          <div className="space-y-4">
+            {offersEnabled && (
+              <div className="flex items-start gap-3">
+                <input
+                  id="marketingOptOut"
+                  type="checkbox"
+                  className={checkboxClass}
+                  aria-describedby="marketingOptOutHelp"
+                  checked={formData.marketingOptOut}
+                  onChange={(e) =>
+                    setFormData({ ...formData, marketingOptOut: e.target.checked })
+                  }
+                />
+                <div>
+                  <label htmlFor="marketingOptOut" className="block text-sm text-forest">
+                    {OFFERS_OPT_OUT_LABEL}
+                  </label>
+                  <p id="marketingOptOutHelp" className="mt-1 text-sm text-muted-foreground">
+                    {OFFERS_OPT_OUT_HELP}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Links open in a new tab so a half-filled form isn't lost. */}
             <div className="flex items-start gap-3">
               <input
-                id="marketingOptOut"
+                id="termsAccepted"
                 type="checkbox"
+                required
                 className={checkboxClass}
-                aria-describedby="marketingOptOutHelp"
-                checked={formData.marketingOptOut}
+                checked={formData.termsAccepted}
                 onChange={(e) =>
-                  setFormData({ ...formData, marketingOptOut: e.target.checked })
+                  setFormData({ ...formData, termsAccepted: e.target.checked })
                 }
               />
-              <div>
-                <label htmlFor="marketingOptOut" className="block text-sm text-forest">
-                  {OFFERS_OPT_OUT_LABEL}
-                </label>
-                <p id="marketingOptOutHelp" className="mt-1 text-sm text-muted-foreground">
-                  {OFFERS_OPT_OUT_HELP}
-                </p>
-              </div>
+              <label htmlFor="termsAccepted" className="text-sm text-forest">
+                I have read and accept the{" "}
+                <Link href="/terms" target="_blank" className="underline hover:text-forest-light">
+                  Terms &amp; Conditions
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" target="_blank" className="underline hover:text-forest-light">
+                  Privacy Policy
+                </Link>
+                .
+              </label>
             </div>
-          )}
+          </div>
 
-          <Button
-            type="submit"
-            variant="gold"
-            size="xl"
-            className="w-full"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Submitting..." : "Submit Booking Enquiry"}
-          </Button>
+          <div className="space-y-2">
+            <Button
+              type="submit"
+              variant="gold"
+              size="xl"
+              className="w-full disabled:shadow-none disabled:saturate-50 disabled:after:hidden"
+              disabled={isSubmitting || !formData.termsAccepted}
+              aria-describedby={formData.termsAccepted ? undefined : "termsHint"}
+            >
+              {isSubmitting ? "Submitting..." : "Submit Booking Enquiry"}
+            </Button>
+            {!formData.termsAccepted && (
+              <p id="termsHint" className="text-center text-sm text-muted-foreground">
+                Accept the terms to send your enquiry.
+              </p>
+            )}
+          </div>
           <p className="text-center text-sm text-muted-foreground">
             We reply within 24 hours. Want to see the grounds first? Ask for a site visit.
           </p>

@@ -46,6 +46,7 @@ export function EnquiryNotification({
     { label: "Name", value: enquiry.fullName },
     { label: "Phone", value: enquiry.phone },
     { label: "Email", value: enquiry.email },
+    { label: "Terms accepted", value: "Yes" },
     ...(offersEnabled ? [{ label: "Offers by email", value: offersStatus(enquiry) }] : []),
   ];
 

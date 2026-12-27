@@ -13,6 +13,7 @@ export interface BookingEnquiryData {
   guests: string;
   budget: string;
   message: string;
+  termsAccepted: boolean;
   // Only sent when the box was shown.
   marketingOptOut?: boolean;
   website?: string;

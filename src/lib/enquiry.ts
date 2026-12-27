@@ -25,6 +25,9 @@ const bookingSchema = z.object({
   checkInDate: optionalText(40),
   checkOutDate: optionalText(40),
   budget: optionalText(80),
+  termsAccepted: z.literal(true, {
+    errorMap: () => ({ message: "Accept the Terms & Conditions and Privacy Policy to send your enquiry" }),
+  }),
   // Left undefined when absent, which counts as opted out.
   marketingOptOut: z.boolean().optional(),
 });
