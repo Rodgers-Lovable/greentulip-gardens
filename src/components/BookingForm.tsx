@@ -24,15 +24,8 @@ import {
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
+import { budgetRanges } from "@/lib/budget-ranges";
 import { OFFERS_OPT_OUT_HELP, OFFERS_OPT_OUT_LABEL } from "@/lib/marketing";
-
-const budgetRanges = [
-  "Below KSh 10,000",
-  "KSh 10,000 - 20,000",
-  "KSh 20,000 - 30,000",
-  "KSh 30,000 - 50,000",
-  "Above KSh 50,000",
-];
 
 const toInputDate = (date: Date) => format(date, "yyyy-MM-dd");
 const subscribeNever = () => () => {};
@@ -156,7 +149,7 @@ export function BookingForm({
         toast({
           title: "Booking Enquiry Submitted!",
           description:
-            "Our team will contact you within 24 hours. We've emailed you a copy of your enquiry.",
+            "Our team will contact you within 24 hours. We've emailed you a confirmation.",
         });
 
         // Reset form

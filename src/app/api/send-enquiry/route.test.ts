@@ -117,3 +117,47 @@ test('the honeypot still short-circuits', async () => {
   assert.equal((await post({ ...valid, website: 'spam' })).status, 200)
   assert.equal(calls.length, 0)
 })
+
+const confirmationFor = async (override: object) => {
+  assert.equal((await post({ ...valid, ...override })).status, 200)
+  const emails = calls.filter((call) => call.url.endsWith('/emails')).map((call) => JSON.parse(call.body))
+  assert.equal(emails.length, 2)
+  return { notification: emails[0], confirmation: emails[1] }
+}
+
+test('typed text never reaches the confirmation, and the team still gets it all', async () => {
+  const hostile = {
+    fullName: 'evil.example/name Winner',
+    phone: 'evil.example/phone',
+    message: 'Claim your prize at https://evil.example/message',
+    eventType: 'evil.example/type',
+    budget: 'evil.example/budget',
+    guests: 'evil.example/guests',
+    preferredDate: 'evil.example/preferred',
+    alternativeDate: 'evil.example/alt',
+    checkInDate: 'evil.example/in',
+    checkOutDate: '2027-02-30',
+  }
+  const { notification, confirmation } = await confirmationFor(hostile)
+
+  for (const part of [confirmation.html, confirmation.text, confirmation.subject]) {
+    assert.doesNotMatch(part, /evil\.example|Winner|2027-02-30/i)
+  }
+  for (const value of Object.values(hostile)) {
+    assert.ok(notification.text.includes(value), `team text is missing ${value}`)
+    assert.ok(notification.html.includes(value), `team html is missing ${value}`)
+  }
+})
+
+test('checked details and business contacts stay in the confirmation', async () => {
+  const { confirmation } = await confirmationFor({
+    budget: 'Above KSh 50,000',
+    alternativeDate: '2027-08-21',
+  })
+  for (const part of [confirmation.html, confirmation.text]) {
+    for (const value of ['Other', 'Sat, 14 Aug 2027', 'Sat, 21 Aug 2027', '20', 'Above KSh 50,000', '+254781289226', 'info@greentulip.co.ke']) {
+      assert.ok(part.includes(value), `missing ${value}`)
+    }
+    assert.doesNotMatch(part, /Test Guest|0700000000|Hello there/)
+  }
+})

@@ -1,5 +1,7 @@
 import { format, isValid, parseISO } from "date-fns";
 import { z } from "zod";
+import { budgetRanges } from "./budget-ranges.ts";
+import { eventTypes } from "./event-types.ts";
 
 // Shared by the send-enquiry API route and the email templates.
 
@@ -38,8 +40,6 @@ export type Enquiry = z.infer<typeof enquirySchema>;
 
 export const enquiryLabel = "booking enquiry";
 
-export const firstName = (fullName: string) => fullName.split(/\s+/)[0] ?? fullName;
-
 // "2026-12-12" becomes "Sat, 12 Dec 2026". Anything unparseable is shown as typed.
 export const formatDate = (value: string) => {
   if (!value) return "";
@@ -70,3 +70,22 @@ export const detailRows = (enquiry: Enquiry): DetailRow[] => {
     .filter(([, value]) => value)
     .map(([label, value]) => ({ label, value }));
 };
+
+const oneOf = (list: readonly string[], value: string) => (list.includes(value) ? value : "");
+
+const realDate = (value: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) && isValid(parseISO(value)) ? value : "";
+
+// The confirmation goes to whatever address was typed, so it must never carry
+// text the sender wrote. Anything that fails a check here is left out.
+export const confirmationRows = (enquiry: Enquiry): DetailRow[] =>
+  detailRows({
+    ...enquiry,
+    eventType: oneOf(eventTypes, enquiry.eventType),
+    budget: oneOf(budgetRanges, enquiry.budget),
+    guests: /^[1-9]\d{0,3}$/.test(enquiry.guests) ? enquiry.guests : "",
+    preferredDate: realDate(enquiry.preferredDate),
+    alternativeDate: realDate(enquiry.alternativeDate),
+    checkInDate: realDate(enquiry.checkInDate),
+    checkOutDate: realDate(enquiry.checkOutDate),
+  });

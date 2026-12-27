@@ -1,11 +1,10 @@
 import { Button, Section, Text } from "@react-email/components";
 import companyData from "@/data/company.json";
 import { OFFERS_EMAIL_NOTICE } from "@/lib/marketing";
-import { type Enquiry, detailRows, enquiryLabel, firstName, whatsappNumber } from "@/lib/enquiry";
+import { type Enquiry, confirmationRows, enquiryLabel, whatsappNumber } from "@/lib/enquiry";
 import {
   DetailsTable,
   EmailLayout,
-  MessageBox,
   SectionTitle,
   colors,
   fonts,
@@ -13,6 +12,7 @@ import {
 } from "./EmailLayout";
 
 // Automatic reply sent to the visitor who filled in the form.
+// Never add typed text (name, phone, message): anyone can enter someone else's address.
 
 const { company } = companyData;
 
@@ -24,32 +24,24 @@ const steps = [
 
 export function EnquiryConfirmation({ enquiry, willBeAdded }: { enquiry: Enquiry; willBeAdded: boolean }) {
   const label = enquiryLabel;
-  const rows = detailRows(enquiry);
+  const rows = confirmationRows(enquiry);
 
   return (
     <EmailLayout
       preview={`We have your ${label} and will be in touch within 24 hours.`}
       eyebrow="Request received"
-      heading={`Thank you, ${firstName(enquiry.fullName)}`}
+      heading="Thank you"
       subheading={`We have your ${label}.`}
     >
       <Text style={paragraph}>
         Thanks for getting in touch with {company.name}. Our team will get back to you within 24 hours, usually
-        by phone on {enquiry.phone}.
+        by phone.
       </Text>
-      <Text style={paragraph}>Here is a copy of what you sent, for your records.</Text>
 
       {rows.length ? (
         <>
           <SectionTitle>Your request</SectionTitle>
           <DetailsTable rows={rows} />
-        </>
-      ) : null}
-
-      {enquiry.message ? (
-        <>
-          <SectionTitle>Your message</SectionTitle>
-          <MessageBox>{enquiry.message}</MessageBox>
         </>
       ) : null}
 

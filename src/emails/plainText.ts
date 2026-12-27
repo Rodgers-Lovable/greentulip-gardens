@@ -1,5 +1,11 @@
 import companyData from "@/data/company.json";
-import { type Enquiry, detailRows, enquiryLabel, firstName, whatsappNumber } from "@/lib/enquiry";
+import {
+  type Enquiry,
+  confirmationRows,
+  detailRows,
+  enquiryLabel,
+  whatsappNumber,
+} from "@/lib/enquiry";
 import { OFFERS_EMAIL_NOTICE, offersStatus } from "@/lib/marketing";
 
 // Plain-text versions of the emails. Written by hand because the automatic
@@ -46,14 +52,13 @@ export function notificationText(enquiry: Enquiry, offersEnabled: boolean) {
 
 export function confirmationText(enquiry: Enquiry, willBeAdded: boolean) {
   const label = enquiryLabel;
-  const rows = detailRows(enquiry);
+  const rows = confirmationRows(enquiry);
   return [
-    `Thank you, ${firstName(enquiry.fullName)}.`,
+    "Thank you.",
     "",
-    `We have your ${label}. Our team will get back to you within 24 hours, usually by phone on ${enquiry.phone}.`,
+    `We have your ${label}. Our team will get back to you within 24 hours, usually by phone.`,
     "",
     ...(rows.length ? ["Your request:", lines(rows), ""] : []),
-    ...(enquiry.message ? ["Your message:", enquiry.message, ""] : []),
     "What happens next:",
     "1. We check availability for your date.",
     "2. We call or email you with options and pricing.",
