@@ -107,7 +107,7 @@ export function TurnstileWidget({ onToken }: { onToken: (token: string) => void 
   return (
     <div role="group" aria-label="Spam check" className="@container">
       {/* Height is reserved so the form doesn't jump when the widget arrives. */}
-      <div ref={containerRef} className="min-h-35 @min-[18.75rem]:min-h-16.25" />
+      <div ref={containerRef} className="min-h-36.5 @min-[18.75rem]:min-h-17.75" />
       <div role="status">
         {problem && (
           <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
