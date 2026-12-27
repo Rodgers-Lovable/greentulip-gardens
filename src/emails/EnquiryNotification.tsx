@@ -29,7 +29,13 @@ const button = (background: string, color: string) => ({
   margin: "0 6px 8px 0",
 });
 
-export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
+export function EnquiryNotification({
+  enquiry,
+  offersEnabled,
+}: {
+  enquiry: Enquiry;
+  offersEnabled: boolean;
+}) {
   const label = enquiryLabel;
   const summary = [enquiry.eventType, formatDate(enquiry.preferredDate || enquiry.checkInDate)]
     .filter(Boolean)
@@ -39,6 +45,7 @@ export function EnquiryNotification({ enquiry }: { enquiry: Enquiry }) {
     { label: "Name", value: enquiry.fullName },
     { label: "Phone", value: enquiry.phone },
     { label: "Email", value: enquiry.email },
+    ...(offersEnabled ? [{ label: "Offers by email", value: enquiry.marketingOptIn ? "Yes" : "No" }] : []),
   ];
 
   return (

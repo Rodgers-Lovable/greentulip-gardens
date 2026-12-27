@@ -1,5 +1,6 @@
 import { Button, Section, Text } from "@react-email/components";
 import companyData from "@/data/company.json";
+import { OPT_IN_NOTICE } from "@/lib/marketing";
 import { type Enquiry, detailRows, enquiryLabel, firstName, whatsappNumber } from "@/lib/enquiry";
 import {
   DetailsTable,
@@ -21,7 +22,7 @@ const steps = [
   "Once you are happy with the plan, we confirm your booking.",
 ];
 
-export function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
+export function EnquiryConfirmation({ enquiry, optedIn }: { enquiry: Enquiry; optedIn: boolean }) {
   const label = enquiryLabel;
   const rows = detailRows(enquiry);
 
@@ -102,6 +103,10 @@ export function EnquiryConfirmation({ enquiry }: { enquiry: Enquiry }) {
           Chat on WhatsApp
         </Button>
       </Section>
+
+      {optedIn ? (
+        <Text style={{ ...paragraph, margin: "20px 0 4px" }}>{OPT_IN_NOTICE}</Text>
+      ) : null}
 
       <Text style={{ ...paragraph, margin: "20px 0 4px" }}>
         Need to change something? Reply to this email and it will reach our team.

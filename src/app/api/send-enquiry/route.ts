@@ -5,6 +5,7 @@ import { EnquiryConfirmation } from "@/emails/EnquiryConfirmation";
 import { EnquiryNotification } from "@/emails/EnquiryNotification";
 import { confirmationText, notificationText } from "@/emails/plainText";
 import { enquiryLabel as label, enquirySchema, formatDate } from "@/lib/enquiry";
+import { marketingEnabled, saveMarketingContact } from "@/lib/marketing-contacts";
 import { SlidingWindowRateLimiter, clientIp, type RateLimiter } from "@/lib/rate-limit";
 
 // Server-only. RESEND_API_KEY never reaches the browser.
@@ -75,6 +76,8 @@ export async function POST(request: Request): Promise<Response> {
 
   const teamAddresses = to.split(",").map((address) => address.trim()).filter(Boolean);
   const resend = new Resend(apiKey);
+  const offersEnabled = marketingEnabled();
+  const optedIn = offersEnabled && enquiry.marketingOptIn;
 
   // 1. Team notification. This one must succeed.
   const subjectBits = [enquiry.eventType, formatDate(enquiry.preferredDate)].filter(Boolean).join(", ");
@@ -82,8 +85,8 @@ export async function POST(request: Request): Promise<Response> {
     from,
     to: teamAddresses,
     subject: `New ${label} from ${enquiry.fullName}${subjectBits ? ` (${subjectBits})` : ""}`,
-    html: await render(createElement(EnquiryNotification, { enquiry })),
-    text: notificationText(enquiry),
+    html: await render(createElement(EnquiryNotification, { enquiry, offersEnabled })),
+    text: notificationText(enquiry, offersEnabled),
     replyTo: enquiry.email,
   });
 
@@ -98,14 +101,16 @@ export async function POST(request: Request): Promise<Response> {
     from,
     to: enquiry.email,
     subject: `We've received your ${label} | GreenTulip Gardens`,
-    html: await render(createElement(EnquiryConfirmation, { enquiry })),
-    text: confirmationText(enquiry),
+    html: await render(createElement(EnquiryConfirmation, { enquiry, optedIn })),
+    text: confirmationText(enquiry, optedIn),
     replyTo: teamAddresses,
   });
 
   if (confirmation.error) {
     console.error("send-enquiry: visitor confirmation failed", confirmation.error);
   }
+
+  if (optedIn) await saveMarketingContact(resend, enquiry);
 
   return json({ ok: true });
 }

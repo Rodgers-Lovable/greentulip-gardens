@@ -1,5 +1,6 @@
 import companyData from "@/data/company.json";
 import { type Enquiry, detailRows, enquiryLabel, firstName, whatsappNumber } from "@/lib/enquiry";
+import { OPT_IN_NOTICE } from "@/lib/marketing";
 
 // Plain-text versions of the emails. Written by hand because the automatic
 // HTML-to-text conversion runs table cells together.
@@ -17,7 +18,7 @@ const footer = [
   company.contact.website,
 ].join("\n");
 
-export function notificationText(enquiry: Enquiry) {
+export function notificationText(enquiry: Enquiry, offersEnabled: boolean) {
   const label = enquiryLabel;
   const rows = detailRows(enquiry);
   return [
@@ -27,6 +28,7 @@ export function notificationText(enquiry: Enquiry) {
       { label: "Name", value: enquiry.fullName },
       { label: "Phone", value: enquiry.phone },
       { label: "Email", value: enquiry.email },
+      ...(offersEnabled ? [{ label: "Offers by email", value: enquiry.marketingOptIn ? "Yes" : "No" }] : []),
     ]),
     `WhatsApp: https://wa.me/${whatsappNumber(enquiry.phone)}`,
     "",
@@ -41,7 +43,7 @@ export function notificationText(enquiry: Enquiry) {
   ].join("\n");
 }
 
-export function confirmationText(enquiry: Enquiry) {
+export function confirmationText(enquiry: Enquiry, optedIn: boolean) {
   const label = enquiryLabel;
   const rows = detailRows(enquiry);
   return [
@@ -58,6 +60,7 @@ export function confirmationText(enquiry: Enquiry) {
     "",
     `Want to talk sooner? Message us on WhatsApp (https://wa.me/${whatsappNumber(company.contact.phone)}) or call ${company.contact.phone}.`,
     "",
+    ...(optedIn ? [OPT_IN_NOTICE, ""] : []),
     "Need to change something? Reply to this email and it will reach our team.",
     "",
     "Warm regards,",

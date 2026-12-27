@@ -5,6 +5,9 @@ export const CONSENT_TEXT =
   "Email me occasional offers and event news from GreenTulip Gardens. I can unsubscribe at any time.";
 export const CONSENT_VERSION = "booking-v1";
 
+export const OPT_IN_NOTICE =
+  "You asked to receive our offers by email. If this was a mistake, reply and we will remove you.";
+
 export type Segment = "weddings" | "corporate" | "general";
 
 export const segmentFor = (eventType: string): Segment => {
