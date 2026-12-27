@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -17,7 +17,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { sendBookingEnquiry, type BookingEnquiryData } from "@/services/emailService";
+import {
+  sendBookingEnquiry,
+  type BookingEnquiryData,
+} from "@/services/emailService";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
 import { OFFERS_OPT_OUT_HELP, OFFERS_OPT_OUT_LABEL } from "@/lib/marketing";
@@ -68,7 +71,7 @@ export function BookingForm({
 
   useEffect(() => {
     // Track page view for booking page
-    umami.trackEvent('booking-page-view');
+    umami.trackEvent("booking-page-view");
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -79,7 +82,7 @@ export function BookingForm({
     umami.trackBookingSubmission(
       formData.eventType,
       parseInt(formData.guests) || 0,
-      formData.budget
+      formData.budget,
     );
 
     try {
@@ -99,15 +102,18 @@ export function BookingForm({
         termsAccepted: formData.termsAccepted,
         // Left out when the box wasn't shown, so nobody is added unaware.
         ...(offersEnabled && { marketingOptOut: formData.marketingOptOut }),
-        website: new FormData(e.currentTarget as HTMLFormElement).get("website")?.toString() ?? "",
+        website:
+          new FormData(e.currentTarget as HTMLFormElement)
+            .get("website")
+            ?.toString() ?? "",
       };
 
       const result = await sendBookingEnquiry(emailData);
 
       if (result === "rate_limited") {
-        umami.trackEvent('booking-form-error', {
+        umami.trackEvent("booking-form-error", {
           event_type: formData.eventType,
-          error_type: 'rate_limited'
+          error_type: "rate_limited",
         });
 
         toast({
@@ -144,9 +150,9 @@ export function BookingForm({
         });
       } else {
         // Track failed booking submission
-        umami.trackEvent('booking-form-error', {
+        umami.trackEvent("booking-form-error", {
           event_type: formData.eventType,
-          error_type: 'email_send_failed'
+          error_type: "email_send_failed",
         });
 
         toast({
@@ -156,12 +162,12 @@ export function BookingForm({
         });
       }
     } catch (error) {
-      console.error('Booking submission error:', error);
+      console.error("Booking submission error:", error);
 
       // Track error
-      umami.trackEvent('booking-form-error', {
+      umami.trackEvent("booking-form-error", {
         event_type: formData.eventType,
-        error_type: 'exception'
+        error_type: "exception",
       });
 
       toast({
@@ -175,346 +181,336 @@ export function BookingForm({
   };
 
   return (
-      <div className="bg-background rounded-2xl p-4 sm:p-8 md:p-10 shadow-soft">
-        <h2 className="font-heading text-2xl text-forest mb-2">
-          Booking Enquiry Form
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          Tell us the date, the type of event and how many guests.
-        </p>
+    <div className="bg-background rounded-2xl p-4 sm:p-8 md:p-10 shadow-soft">
+      <h2 className="font-heading text-2xl text-forest mb-2">
+        Booking Enquiry Form
+      </h2>
+      <p className="text-muted-foreground mb-8">
+        Tell us the date, the type of event and how many guests.
+      </p>
 
-        <form onSubmit={handleSubmit} className="relative space-y-6">
-          {/* Honeypot: hidden from people, bots fill it in */}
-          <input
-            type="text"
-            name="website"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="absolute -left-2499.75 h-0 w-0 opacity-0"
-          />
-          {/* Personal Details */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="*:not-first:mt-2">
-              <Label
-                htmlFor="fullName"
-                className="text-forest font-medium"
-              >
-                Full Name <span className="text-gold-text">*</span>
-              </Label>
-              <Input
-                id="fullName"
-                required
-                placeholder="Your full name"
-                value={formData.fullName}
-                onChange={(e) =>
-                  setFormData({ ...formData, fullName: e.target.value })
-                }
-              />
-            </div>
-            <div className="*:not-first:mt-2">
-              <Label
-                htmlFor="phone"
-                className="text-forest font-medium"
-              >
-                Phone Number <span className="text-gold-text">*</span>
-              </Label>
-              <Input
-                id="phone"
-                type="tel"
-                required
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-              />
-            </div>
-          </div>
-
+      <form onSubmit={handleSubmit} className="relative space-y-6">
+        {/* Honeypot: hidden from people, bots fill it in */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-2499.75 h-0 w-0 opacity-0"
+        />
+        {/* Personal Details */}
+        <div className="grid md:grid-cols-2 gap-6">
           <div className="*:not-first:mt-2">
-            <Label htmlFor="email" className="text-forest font-medium">
-              Email Address <span className="text-gold-text">*</span>
+            <Label htmlFor="fullName" className="text-forest font-medium">
+              Full Name <span className="text-gold-text">*</span>
             </Label>
             <Input
-              id="email"
-              type="email"
+              id="fullName"
               required
-              placeholder="your@email.com"
-              value={formData.email}
+              placeholder="Your full name"
+              value={formData.fullName}
               onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
+                setFormData({ ...formData, fullName: e.target.value })
               }
             />
           </div>
-
-          {/* Event Details */}
           <div className="*:not-first:mt-2">
-            <Label
-              htmlFor="eventType"
-              className="text-forest font-medium"
-            >
-              Event Type <span className="text-gold-text">*</span>
+            <Label htmlFor="phone" className="text-forest font-medium">
+              Phone Number <span className="text-gold-text">*</span>
+            </Label>
+            <Input
+              id="phone"
+              type="tel"
+              required
+              value={formData.phone}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="*:not-first:mt-2">
+          <Label htmlFor="email" className="text-forest font-medium">
+            Email Address <span className="text-gold-text">*</span>
+          </Label>
+          <Input
+            id="email"
+            type="email"
+            required
+            placeholder="your@email.com"
+            value={formData.email}
+            onChange={(e) =>
+              setFormData({ ...formData, email: e.target.value })
+            }
+          />
+        </div>
+
+        {/* Event Details */}
+        <div className="*:not-first:mt-2">
+          <Label htmlFor="eventType" className="text-forest font-medium">
+            Event Type <span className="text-gold-text">*</span>
+          </Label>
+          <Select
+            value={formData.eventType}
+            onValueChange={(value) =>
+              setFormData({ ...formData, eventType: value })
+            }
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select event type" />
+            </SelectTrigger>
+            <SelectContent>
+              {eventTypes.map((type) => (
+                <SelectItem key={type} value={type}>
+                  {type}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {formData.eventType === "Accommodation" ? (
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="*:not-first:mt-2">
+              <Label htmlFor="checkInDate" className="text-forest font-medium">
+                Check-in Date <span className="text-gold-text">*</span>
+              </Label>
+              <Input
+                id="checkInDate"
+                type="date"
+                required
+                min={today || undefined}
+                value={formData.checkInDate}
+                onChange={(e) => {
+                  const checkInDate = e.target.value;
+                  setFormData({
+                    ...formData,
+                    checkInDate,
+                    // Clear a check-out that is no longer after check-in.
+                    checkOutDate:
+                      checkInDate && formData.checkOutDate <= checkInDate
+                        ? ""
+                        : formData.checkOutDate,
+                  });
+                }}
+              />
+            </div>
+            <div className="*:not-first:mt-2">
+              <Label htmlFor="checkOutDate" className="text-forest font-medium">
+                Check-out Date <span className="text-gold-text">*</span>
+              </Label>
+              <Input
+                id="checkOutDate"
+                type="date"
+                required
+                min={
+                  formData.checkInDate
+                    ? dayAfter(formData.checkInDate)
+                    : today
+                      ? dayAfter(today)
+                      : undefined
+                }
+                value={formData.checkOutDate}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    checkOutDate: e.target.value,
+                  })
+                }
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="*:not-first:mt-2">
+              <Label
+                htmlFor="preferredDate"
+                className="text-forest font-medium"
+              >
+                Preferred Date <span className="text-gold-text">*</span>
+              </Label>
+              <Input
+                id="preferredDate"
+                type="date"
+                required
+                min={today || undefined}
+                value={formData.preferredDate}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    preferredDate: e.target.value,
+                  })
+                }
+              />
+            </div>
+            <div className="*:not-first:mt-2">
+              <Label
+                htmlFor="alternativeDate"
+                className="text-forest font-medium"
+              >
+                Alternative Date
+              </Label>
+              <Input
+                id="alternativeDate"
+                type="date"
+                min={today || undefined}
+                value={formData.alternativeDate}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    alternativeDate: e.target.value,
+                  })
+                }
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="*:not-first:mt-2">
+            <Label htmlFor="guests" className="text-forest font-medium">
+              Estimated Guests <span className="text-gold-text">*</span>
+            </Label>
+            <Input
+              id="guests"
+              type="number"
+              required
+              min="1"
+              value={formData.guests}
+              onChange={(e) =>
+                setFormData({ ...formData, guests: e.target.value })
+              }
+            />
+          </div>
+          <div className="*:not-first:mt-2">
+            <Label htmlFor="budget" className="text-forest font-medium">
+              Budget Range{" "}
+              <span className="text-muted-foreground text-sm">(optional)</span>
             </Label>
             <Select
-              value={formData.eventType}
+              value={formData.budget}
               onValueChange={(value) =>
-                setFormData({ ...formData, eventType: value })
+                setFormData({ ...formData, budget: value })
               }
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select event type" />
+                <SelectValue placeholder="Select budget range" />
               </SelectTrigger>
               <SelectContent>
-                {eventTypes.map((type) => (
-                  <SelectItem key={type} value={type}>
-                    {type}
+                {budgetRanges.map((range) => (
+                  <SelectItem key={range} value={range}>
+                    {range}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
+        </div>
 
-          {formData.eventType === "Accommodation" ? (
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="*:not-first:mt-2">
-                <Label
-                  htmlFor="checkInDate"
-                  className="text-forest font-medium"
+        <div className="*:not-first:mt-2">
+          <Label htmlFor="message" className="text-forest font-medium">
+            Message / Special Requests
+          </Label>
+          <Textarea
+            id="message"
+            placeholder="Tell us more about your event, any special requirements, or questions you have..."
+            rows={5}
+            value={formData.message}
+            onChange={(e) =>
+              setFormData({ ...formData, message: e.target.value })
+            }
+          />
+        </div>
+
+        <div className="space-y-5">
+          {offersEnabled && (
+            <div className="flex items-start gap-3">
+              <input
+                id="marketingOptOut"
+                type="checkbox"
+                className={checkboxClass}
+                aria-describedby="marketingOptOutHelp"
+                checked={formData.marketingOptOut}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    marketingOptOut: e.target.checked,
+                  })
+                }
+              />
+              <div>
+                <label
+                  htmlFor="marketingOptOut"
+                  className="block text-xs leading-5 text-forest"
                 >
-                  Check-in Date <span className="text-gold-text">*</span>
-                </Label>
-                <Input
-                  id="checkInDate"
-                  type="date"
-                  required
-                  min={today || undefined}
-                  value={formData.checkInDate}
-                  onChange={(e) => {
-                    const checkInDate = e.target.value;
-                    setFormData({
-                      ...formData,
-                      checkInDate,
-                      // Clear a check-out that is no longer after check-in.
-                      checkOutDate:
-                        checkInDate && formData.checkOutDate <= checkInDate
-                          ? ""
-                          : formData.checkOutDate,
-                    });
-                  }}
-                />
-              </div>
-              <div className="*:not-first:mt-2">
-                <Label
-                  htmlFor="checkOutDate"
-                  className="text-forest font-medium"
+                  {OFFERS_OPT_OUT_LABEL}
+                </label>
+                <p
+                  id="marketingOptOutHelp"
+                  className="mt-1 text-xs leading-5 text-muted-foreground"
                 >
-                  Check-out Date <span className="text-gold-text">*</span>
-                </Label>
-                <Input
-                  id="checkOutDate"
-                  type="date"
-                  required
-                  min={
-                    formData.checkInDate
-                      ? dayAfter(formData.checkInDate)
-                      : today
-                        ? dayAfter(today)
-                        : undefined
-                  }
-                  value={formData.checkOutDate}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      checkOutDate: e.target.value,
-                    })
-                  }
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="*:not-first:mt-2">
-                <Label
-                  htmlFor="preferredDate"
-                  className="text-forest font-medium"
-                >
-                  Preferred Date <span className="text-gold-text">*</span>
-                </Label>
-                <Input
-                  id="preferredDate"
-                  type="date"
-                  required
-                  min={today || undefined}
-                  value={formData.preferredDate}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      preferredDate: e.target.value,
-                    })
-                  }
-                />
-              </div>
-              <div className="*:not-first:mt-2">
-                <Label
-                  htmlFor="alternativeDate"
-                  className="text-forest font-medium"
-                >
-                  Alternative Date
-                </Label>
-                <Input
-                  id="alternativeDate"
-                  type="date"
-                  min={today || undefined}
-                  value={formData.alternativeDate}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      alternativeDate: e.target.value,
-                    })
-                  }
-                />
+                  {OFFERS_OPT_OUT_HELP}
+                </p>
               </div>
             </div>
           )}
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="*:not-first:mt-2">
-              <Label
-                htmlFor="guests"
-                className="text-forest font-medium"
-              >
-                Estimated Guests <span className="text-gold-text">*</span>
-              </Label>
-              <Input
-                id="guests"
-                type="number"
-                required
-                min="1"
-                value={formData.guests}
-                onChange={(e) =>
-                  setFormData({ ...formData, guests: e.target.value })
-                }
-              />
-            </div>
-            <div className="*:not-first:mt-2">
-              <Label
-                htmlFor="budget"
-                className="text-forest font-medium"
-              >
-                Budget Range{" "}
-                <span className="text-muted-foreground text-sm">
-                  (optional)
-                </span>
-              </Label>
-              <Select
-                value={formData.budget}
-                onValueChange={(value) =>
-                  setFormData({ ...formData, budget: value })
-                }
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select budget range" />
-                </SelectTrigger>
-                <SelectContent>
-                  {budgetRanges.map((range) => (
-                    <SelectItem key={range} value={range}>
-                      {range}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="*:not-first:mt-2">
-            <Label
-              htmlFor="message"
-              className="text-forest font-medium"
-            >
-              Message / Special Requests
-            </Label>
-            <Textarea
-              id="message"
-              placeholder="Tell us more about your event, any special requirements, or questions you have..."
-              rows={5}
-              value={formData.message}
+          {/* Links open in a new tab so a half-filled form isn't lost. */}
+          <div className="flex items-start gap-3">
+            <input
+              id="termsAccepted"
+              type="checkbox"
+              required
+              className={checkboxClass}
+              checked={formData.termsAccepted}
               onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
+                setFormData({ ...formData, termsAccepted: e.target.checked })
               }
             />
-          </div>
-
-          <div className="space-y-5">
-            {offersEnabled && (
-              <div className="flex items-start gap-3">
-                <input
-                  id="marketingOptOut"
-                  type="checkbox"
-                  className={checkboxClass}
-                  aria-describedby="marketingOptOutHelp"
-                  checked={formData.marketingOptOut}
-                  onChange={(e) =>
-                    setFormData({ ...formData, marketingOptOut: e.target.checked })
-                  }
-                />
-                <div>
-                  <label htmlFor="marketingOptOut" className="block text-xs leading-5 text-forest">
-                    {OFFERS_OPT_OUT_LABEL}
-                  </label>
-                  <p id="marketingOptOutHelp" className="mt-1 text-xs leading-5 text-muted-foreground">
-                    {OFFERS_OPT_OUT_HELP}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Links open in a new tab so a half-filled form isn't lost. */}
-            <div className="flex items-start gap-3">
-              <input
-                id="termsAccepted"
-                type="checkbox"
-                required
-                className={checkboxClass}
-                checked={formData.termsAccepted}
-                onChange={(e) =>
-                  setFormData({ ...formData, termsAccepted: e.target.checked })
-                }
-              />
-              <label htmlFor="termsAccepted" className="text-xs leading-5 text-forest">
-                I have read and accept the{" "}
-                <Link href="/terms" target="_blank" className="underline hover:text-forest-light">
-                  Terms &amp; Conditions
-                </Link>{" "}
-                and{" "}
-                <Link href="/privacy" target="_blank" className="underline hover:text-forest-light">
-                  Privacy Policy
-                </Link>
-                .
-              </label>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Button
-              type="submit"
-              variant="gold"
-              size="xl"
-              className="w-full disabled:shadow-none disabled:saturate-50 disabled:after:hidden"
-              disabled={isSubmitting || !formData.termsAccepted}
-              aria-describedby={formData.termsAccepted ? undefined : "termsHint"}
+            <label
+              htmlFor="termsAccepted"
+              className="text-xs leading-5 text-forest"
             >
-              {isSubmitting ? "Submitting..." : "Submit Booking Enquiry"}
-            </Button>
-            {!formData.termsAccepted && (
-              <p id="termsHint" className="text-center text-sm text-muted-foreground">
-                Accept the terms to send your enquiry.
-              </p>
-            )}
+              I have read and accept the{" "}
+              <Link
+                href="/terms"
+                target="_blank"
+                className="underline hover:text-forest-light"
+              >
+                Terms &amp; Conditions
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                target="_blank"
+                className="underline hover:text-forest-light"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </label>
           </div>
-          <p className="text-center text-sm text-muted-foreground">
-            We reply within 24 hours. Want to see the grounds first? Ask for a site visit.
-          </p>
-        </form>
-      </div>
+        </div>
+
+        <div className="space-y-2">
+          <Button
+            type="submit"
+            variant="gold"
+            size="xl"
+            className="w-full disabled:shadow-none disabled:saturate-50 disabled:after:hidden"
+            disabled={isSubmitting || !formData.termsAccepted}
+            aria-describedby={formData.termsAccepted ? undefined : "termsHint"}
+          >
+            {isSubmitting ? "Submitting..." : "Submit Booking Enquiry"}
+          </Button>
+        </div>
+        <p className="text-center text-sm text-muted-foreground">
+          We reply within 24 hours. Want to see the grounds first? Ask for a
+          site visit.
+        </p>
+      </form>
+    </div>
   );
 }
