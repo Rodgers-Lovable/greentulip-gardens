@@ -8,8 +8,9 @@ import { enquiryLabel as label, enquirySchema, formatDate } from "@/lib/enquiry"
 import { offersChoice } from "@/lib/marketing";
 import { marketingEnabled, saveMarketingContact } from "@/lib/marketing-contacts";
 import { SlidingWindowRateLimiter, clientIp, type RateLimiter } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
-// Server-only. RESEND_API_KEY never reaches the browser.
+// Server-only. RESEND_API_KEY and TURNSTILE_SECRET_KEY never reach the browser.
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -18,7 +19,8 @@ const rateLimiter: RateLimiter = new SlidingWindowRateLimiter(5, 10 * 60 * 1000)
 
 export async function POST(request: Request): Promise<Response> {
   // Runs first so rejected callers never reach validation or Resend.
-  const limit = rateLimiter.check(clientIp(request.headers));
+  const ip = clientIp(request.headers);
+  const limit = rateLimiter.check(ip);
   if (!limit.allowed) {
     return Response.json(
       {
@@ -40,9 +42,11 @@ export async function POST(request: Request): Promise<Response> {
   const from = process.env.RESEND_FROM_EMAIL;
   const to = process.env.ENQUIRY_TO_EMAIL;
 
-  if (!apiKey || !from || !to) {
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+
+  if (!apiKey || !from || !to || !turnstileSecret) {
     console.error(
-      "send-enquiry: RESEND_API_KEY, RESEND_FROM_EMAIL and ENQUIRY_TO_EMAIL must be set",
+      "send-enquiry: RESEND_API_KEY, RESEND_FROM_EMAIL, ENQUIRY_TO_EMAIL and TURNSTILE_SECRET_KEY must be set",
     );
     return json({ message: "Email service is not configured" }, 500);
   }
@@ -73,6 +77,33 @@ export async function POST(request: Request): Promise<Response> {
   // Honeypot filled in: a bot. Pretend it worked so it doesn't retry.
   if (enquiry.website) {
     return json({ ok: true });
+  }
+
+  // Nothing is sent or saved unless this passes.
+  const verification = await verifyTurnstile(
+    (body as { turnstileToken?: unknown }).turnstileToken,
+    turnstileSecret,
+    ip === "unknown" ? undefined : ip,
+  );
+  if (verification === "rejected") {
+    return json(
+      {
+        message: "We couldn't confirm you're not a robot. Please complete the check and try again.",
+        issues: [],
+        code: "verification_failed",
+      },
+      403,
+    );
+  }
+  if (verification === "unavailable") {
+    return json(
+      {
+        message: "We couldn't run the spam check just now. Please try again, or call or WhatsApp us.",
+        issues: [],
+        code: "verification_unavailable",
+      },
+      503,
+    );
   }
 
   const teamAddresses = to.split(",").map((address) => address.trim()).filter(Boolean);

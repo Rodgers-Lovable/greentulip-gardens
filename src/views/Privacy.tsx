@@ -100,6 +100,27 @@ export default function Privacy() {
 
               <section className="mb-8">
                 <h2 className="font-heading text-2xl text-forest mb-4">
+                  Spam Protection
+                </h2>
+                <p className="text-muted-foreground mb-4">
+                  The booking form uses Cloudflare Turnstile to keep out
+                  automated spam. Cloudflare checks details about your browser
+                  and connection, such as your IP address, to tell people from
+                  bots. Its{" "}
+                  <a
+                    href="https://www.cloudflare.com/privacypolicy/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    privacy policy
+                  </a>{" "}
+                  explains how it handles that information.
+                </p>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="font-heading text-2xl text-forest mb-4">
                   Data Security
                 </h2>
                 <p className="text-muted-foreground mb-4">

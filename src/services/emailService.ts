@@ -17,11 +17,12 @@ export interface BookingEnquiryData {
   // Only sent when the box was shown.
   marketingOptOut?: boolean;
   website?: string;
+  turnstileToken: string;
 }
 
 type EnquiryPayload = { type: "booking" } & BookingEnquiryData;
 
-export type SendResult = "sent" | "rate_limited" | "failed";
+export type SendResult = "sent" | "rate_limited" | "verification_failed" | "failed";
 
 const sendEnquiry = async (payload: EnquiryPayload): Promise<SendResult> => {
   try {
@@ -36,7 +37,7 @@ const sendEnquiry = async (payload: EnquiryPayload): Promise<SendResult> => {
     if (!response.ok) {
       const error = await response.json().catch(() => null);
       console.error(`Failed to send ${payload.type} enquiry:`, error ?? response.status);
-      return "failed";
+      return error?.code === "verification_failed" ? "verification_failed" : "failed";
     }
 
     return "sent";

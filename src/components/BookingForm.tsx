@@ -21,6 +21,7 @@ import {
   sendBookingEnquiry,
   type BookingEnquiryData,
 } from "@/services/emailService";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { umami } from "@/config/umami";
 import { eventTypes, type EventType } from "@/lib/event-types";
 import { OFFERS_OPT_OUT_HELP, OFFERS_OPT_OUT_LABEL } from "@/lib/marketing";
@@ -50,6 +51,9 @@ export function BookingForm({
 }) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  // Tokens work once, so the widget is remounted after each attempt.
+  const [attempt, setAttempt] = useState(0);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -76,6 +80,17 @@ export function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!turnstileToken) {
+      toast({
+        title: "Spam Check Not Finished",
+        description:
+          "Please wait for the check above the button to finish. If it won't load, call or WhatsApp us.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
     // Track form submission attempt
@@ -106,6 +121,7 @@ export function BookingForm({
           new FormData(e.currentTarget as HTMLFormElement)
             .get("website")
             ?.toString() ?? "",
+        turnstileToken,
       };
 
       const result = await sendBookingEnquiry(emailData);
@@ -120,6 +136,17 @@ export function BookingForm({
           title: "Too Many Attempts",
           description:
             "You've sent a few enquiries in a short time. Please wait about 10 minutes and try again, or call or WhatsApp us.",
+          variant: "destructive",
+        });
+      } else if (result === "verification_failed") {
+        umami.trackEvent("booking-form-error", {
+          event_type: formData.eventType,
+          error_type: "verification_failed",
+        });
+
+        toast({
+          title: "Spam Check Failed",
+          description: "Please complete the check again and resend your enquiry.",
           variant: "destructive",
         });
       } else if (result === "sent") {
@@ -176,6 +203,7 @@ export function BookingForm({
         variant: "destructive",
       });
     } finally {
+      setAttempt((count) => count + 1);
       setIsSubmitting(false);
     }
   };
@@ -493,6 +521,8 @@ export function BookingForm({
             </label>
           </div>
         </div>
+
+        <TurnstileWidget key={attempt} onToken={setTurnstileToken} />
 
         <div className="space-y-2">
           <Button
