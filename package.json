@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test src/lib/seasons.test.ts"
+    "test": "node --test src/lib/seasons.test.ts src/lib/marketing.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.7",
