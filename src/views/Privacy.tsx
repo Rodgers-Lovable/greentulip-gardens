@@ -63,7 +63,7 @@ export default function Privacy() {
                   <li>Communicate with you about your event or reservation</li>
                   <li>Improve our services and website experience</li>
                   <li>
-                    Send you promotional materials (only with your consent)
+                    Send you offers and event news, unless you tell us not to
                   </li>
                 </ul>
               </section>
@@ -73,21 +73,28 @@ export default function Privacy() {
                   Offers by Email
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  When you send a booking enquiry you may see a box asking
-                  whether you want offers and event news by email. It starts
-                  unticked, and your enquiry works the same either way.
+                  When you send a booking enquiry, we add you to our mailing
+                  list so we can email you offers and event news a few times a
+                  year. The booking form tells you this and has a box marked
+                  "Don't send me offers or event news by email". The box starts
+                  unticked. If you do not want these emails, tick it before you
+                  send. Your enquiry works the same either way. If the form
+                  does not show the box, you are not added.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  If you tick it, we add you to our mailing list so we can
-                  invite you back. We save your name, email address, the type of
-                  event, the date you asked for, and when you agreed and to what
-                  wording. Your phone number, budget and message are not added
-                  to the list. The list is stored by Resend, the service we use
-                  to send email.
+                  For the list we save your name, email address, the type of
+                  event, the date you asked for, when you sent the enquiry and
+                  which version of this notice you saw. Your phone number,
+                  budget and message are not added to the list. The list is
+                  stored by Resend, the service we use to send email.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  Every offer email has an unsubscribe link. To have your details
-                  deleted from the list, email us at {company.contact.email}.
+                  To stop the emails, use the unsubscribe link in any offer
+                  email, or email us at {company.contact.email}. You can also
+                  tick the box on a new enquiry, and we will unsubscribe you if
+                  you are already on the list. Once you have unsubscribed,
+                  sending another enquiry does not subscribe you again. To have
+                  your details deleted from the list, email us.
                 </p>
               </section>
 
