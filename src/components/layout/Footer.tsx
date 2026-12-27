@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { LuMapPin, LuPhone, LuMail, LuClock, LuFacebook, LuInstagram } from 'react-icons/lu';
+import { FaGoogle } from "react-icons/fa";
 import companyLogo from "@/assets/logo-trimmed.png";
+import { REVIEW_PATH, reviewsEnabled } from "@/config/reviews";
+import { umamiEvents } from "@/config/umami";
 import { formatPhone } from "@/lib/phone";
 import companyData from "@/data/company.json";
 
@@ -156,6 +159,20 @@ export function Footer() {
                   Events: By Appointment
                 </span>
               </li>
+              {reviewsEnabled && (
+                <li>
+                  <a
+                    href={REVIEW_PATH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event={umamiEvents.REVIEW_CLICK}
+                    className="flex items-center gap-3 text-cream/80 hover:text-gold-on-dark transition-colors text-sm"
+                  >
+                    <FaGoogle aria-hidden="true" className="h-5 w-5 text-gold-on-dark shrink-0" />
+                    Leave us a Google review
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -128,6 +128,9 @@ The implementation includes these predefined events:
 'whatsapp-click'           // WhatsApp link clicked
 'directions-click'         // Get directions clicked
 
+// Reviews
+'review-click'             // Google review link clicked
+
 // Conversion goals
 'conversion-booking-enquiry' // Booking enquiry completed
 ```

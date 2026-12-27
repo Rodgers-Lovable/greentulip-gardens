@@ -3,7 +3,9 @@ import { FaWhatsapp } from "react-icons/fa";
 import { PageHeader } from "@/components/media/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { BookingForm } from "@/components/BookingForm";
+import { GoogleReviewCta } from "@/components/GoogleReviewCta";
 import { Button } from "@/components/ui/button";
+import { reviewsEnabled } from "@/config/reviews";
 import { umamiEvents } from "@/config/umami";
 import companyData from "@/data/company.json";
 import type { EventType } from "@/lib/event-types";
@@ -147,6 +149,16 @@ export default function BookNow({ initialEventType = "" }: { initialEventType?: 
                   <span className="text-gold-text font-semibold">24 hours</span>
                 </p>
               </div>
+
+              {reviewsEnabled && (
+                <div className="bg-gold/10 border border-gold/30 rounded-2xl p-6 text-center">
+                  <h3 className="font-heading text-xl text-forest mb-2">Visited us before?</h3>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    We welcome an honest review from every guest.
+                  </p>
+                  <GoogleReviewCta size="sm">Tell us about your visit</GoogleReviewCta>
+                </div>
+              )}
             </Reveal>
           </div>
         </div>

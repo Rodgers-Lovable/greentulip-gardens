@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Reveal } from '@/components/Reveal'
 import { Button } from "@/components/ui/button";
+import { GoogleReviewCta } from "@/components/GoogleReviewCta";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { ArchHero } from "@/components/media/ArchHero";
 import { ExperienceCard } from "@/components/media/ExperienceCard";
 import { FullBleedBand } from "@/components/media/FullBleedBand";
 import { PhotoCollage } from "@/components/media/PhotoCollage";
 import { SwipeStrip } from "@/components/media/SwipeStrip";
+import { reviewsEnabled } from "@/config/reviews";
 import { bookHref } from "@/lib/event-types";
 import heroImage from "@/assets/images/ceremony-tent-hedge.jpg";
 import bandImage from "@/assets/images/driveway-terraced-garden.jpg";
@@ -176,6 +178,15 @@ export default function Index() {
               </Reveal>
             ))}
           </div>
+
+          {reviewsEnabled && (
+            <Reveal className="mt-12 text-center">
+              <p className="text-muted-foreground mb-4">
+                Been to GreenTulip Gardens? We welcome your honest review.
+              </p>
+              <GoogleReviewCta size="lg">Share your experience</GoogleReviewCta>
+            </Reveal>
+          )}
         </div>
       </section>
 

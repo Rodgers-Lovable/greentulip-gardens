@@ -25,6 +25,7 @@ const umamiConfig = {
     PHONE_CLICK: 'phone-click',
     EMAIL_CLICK: 'email-click',
     WHATSAPP_CLICK: 'whatsapp-click',
+    REVIEW_CLICK: 'review-click',
     DIRECTIONS_CLICK: 'directions-click',
 
     FAQ_EXPAND: 'faq-expand',
