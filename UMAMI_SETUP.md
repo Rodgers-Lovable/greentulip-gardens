@@ -22,7 +22,7 @@ cd umami-analytics
 Create a `docker-compose.yml` file:
 
 ```yaml
-version: '3'
+version: "3"
 services:
   umami:
     image: ghcr.io/umami-software/umami:postgresql-latest
@@ -99,15 +99,18 @@ VITE_UMAMI_WEBSITE_ID=your-website-id-from-umami-dashboard
 ## 4. Key Metrics Being Tracked
 
 ### Conversion Events
+
 - **Booking Enquiries**: Full booking form submissions with event details
 - **Contact Interactions**: Phone calls, emails, WhatsApp, directions
 
 ### User Behavior
+
 - **Page Views**: Automatic tracking of all pages
 - **Form Interactions**: Which fields cause abandonment
 - **Content Engagement**: Gallery views, package interactions
 
 ### Business Insights
+
 - **Event Type Preferences**: Which events are most popular
 - **Budget Analysis**: Budget range selections
 - **Seasonal Patterns**: Booking request timing
@@ -119,20 +122,20 @@ The implementation includes these predefined events:
 
 ```javascript
 // Booking funnel
-'booking-form-submit'       // Booking form submission attempt
-'booking-form-success'      // Successful booking submission
+"booking-form-submit"; // Booking form submission attempt
+"booking-form-success"; // Successful booking submission
 
 // Contact interactions
-'phone-click'               // Phone number clicked
-'email-click'              // Email address clicked
-'whatsapp-click'           // WhatsApp link clicked
-'directions-click'         // Get directions clicked
+"phone-click"; // Phone number clicked
+"email-click"; // Email address clicked
+"whatsapp-click"; // WhatsApp link clicked
+"directions-click"; // Get directions clicked
 
 // Reviews
-'review-click'             // Google review link clicked
+"review-click"; // Google review link clicked
 
 // Conversion goals
-'conversion-booking-enquiry' // Booking enquiry completed
+"conversion-booking-enquiry"; // Booking enquiry completed
 ```
 
 ## 6. Setting Up Goals in Umami
@@ -148,16 +151,19 @@ The implementation includes these predefined events:
 Create custom dashboards for:
 
 ### Business Overview
+
 - Total visitors vs. conversions
 - Conversion rate by traffic source
 - Most popular event types
 
 ### Customer Journey
+
 - Entry pages leading to bookings
 - Form abandonment points
 - Time from first visit to booking
 
 ### Content Performance
+
 - Most visited pages
 - Gallery engagement rates
 - FAQ interaction patterns
@@ -165,6 +171,7 @@ Create custom dashboards for:
 ## 8. Privacy Compliance
 
 Umami is GDPR compliant by default:
+
 - No cookies required
 - No personal data collection
 - IP addresses are anonymized
@@ -173,6 +180,7 @@ Umami is GDPR compliant by default:
 ## 9. Troubleshooting
 
 ### Development Mode
+
 Events are logged to console in development mode for testing:
 
 ```javascript
@@ -181,6 +189,7 @@ Events are logged to console in development mode for testing:
 ```
 
 ### Production Issues
+
 - Verify environment variables are set correctly
 - Check browser developer tools for script loading errors
 - Ensure Umami instance is accessible from your domain
@@ -188,16 +197,19 @@ Events are logged to console in development mode for testing:
 ## 10. Analytics Insights You'll Gain
 
 ### Customer Behavior
+
 - Which pages drive the most bookings
 - Where users drop off in the booking process
 - Most popular event types and budget ranges
 
 ### Marketing Effectiveness
+
 - Which traffic sources convert best
 - Content that engages users most
 - Seasonal booking patterns
 
 ### Business Optimization
+
 - Form field optimization opportunities
 - Contact method preferences
 - Content gaps and improvements needed
@@ -214,6 +226,7 @@ Events are logged to console in development mode for testing:
 ## Support
 
 For Umami-specific issues, refer to:
+
 - [Umami Documentation](https://umami.is/docs)
 - [Umami GitHub](https://github.com/umami-software/umami)
 
